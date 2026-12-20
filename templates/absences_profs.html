@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "غياب الأساتذة" %}{% endblock %}
+{% block entete %}{% translate "غياب الأساتذة" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "غياب الأساتذة" %}</h1></div>
+</div>
+<ul class="nav nav-pills gap-2 mb-3">
+  <li class="nav-item"><a class="btn {% if statut == 'en_attente' %}btn-or{% else %}btn-fantome{% endif %}" href="?statut=en_attente">{% translate "في الانتظار" %} <span class="etiquette attente">{{ nb.en_attente }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'accepte' %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=accepte">{% translate "مقبول" %} <span class="etiquette ok">{{ nb.accepte }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'refuse' %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=refuse">{% translate "مرفوض" %} <span class="etiquette absent">{{ nb.refuse }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if not statut %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=">{% translate "الكل" %}</a></li>
+</ul>
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "الأستاذ" %}</th><th>{% translate "المدة" %}</th><th>{% translate "السبب" %}</th><th>{% translate "الأقسام المعنية" %}</th><th>{% translate "الوثيقة" %}</th><th>{% translate "الحالة" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for a in liste %}
+  <tr><td><div class="nom-eleve"><span class="avatar bleu">{{ a.prof.user.first_name|slice:":1" }}</span><div>{{ a.prof }}<br><small class="text-muted code">{{ a.envoye_le|date:"d/m/Y H:i" }}</small></div></div></td>
+    <td><span class="code">{{ a.date_debut|date:"d/m/Y" }} → {{ a.date_fin|date:"d/m/Y" }}</span><br>
+      <small class="text-muted">{% translate "عدد الأيام" %}: {{ a.nb_jours }}</small></td>
+    <td style="max-width:240px">{{ a.motif|linebreaksbr }}</td>
+    <td><div class="chips">{% for c in a.classes %}<span class="etiquette neutre">{{ c }}</span>{% empty %}<small class="text-muted">–</small>{% endfor %}</div></td>
+    <td><a class="btn btn-doux btn-sm" href="{% url 'absence_prof_fichier' a.pk %}" target="_blank"><i class="bi bi-paperclip"></i> {% translate "فتح" %}</a></td>
+    <td>{% include "_statut.html" with statut=a.statut %}
+      {% if a.traite_par %}<br><small class="text-muted">{{ a.traite_par.get_full_name|default:a.traite_par.username }} {{ a.traite_le|date:"d/m H:i" }}</small>{% endif %}
+      {% if a.remarque %}<br><small>{{ a.remarque }}</small>{% endif %}</td>
+    <td class="text-end">{% if a.statut == "en_attente" %}
+      <form method="post" class="d-flex flex-column gap-1" style="min-width:180px">{% csrf_token %}
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+        <input class="form-control form-control-sm" name="remarque" maxlength="200" placeholder="{% translate 'ملاحظة (اختياري)' %}">
+        <div class="d-flex gap-1">
+          <button class="btn btn-accepter btn-sm flex-fill" formaction="{% url 'absence_prof_accepter' a.pk %}"><i class="bi bi-check2"></i> {% translate "قبول" %}</button>
+          <button class="btn btn-refuser btn-sm flex-fill" formaction="{% url 'absence_prof_refuser' a.pk %}"><i class="bi bi-x-lg"></i> {% translate "رفض" %}</button>
+        </div></form>{% endif %}</td></tr>
+  {% empty %}
+  <tr><td colspan="7"><div class="vide"><i class="bi bi-calendar-check"></i>{% translate "لا توجد أي طلبات هنا." %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

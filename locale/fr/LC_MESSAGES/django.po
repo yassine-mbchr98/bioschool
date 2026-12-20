@@ -1,0 +1,3230 @@
+# Traductions françaises du site BioSchool ID
+msgid ""
+msgstr ""
+"Project-Id-Version: BioSchool ID\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 20:03+0000\n"
+"PO-Revision-Date: 2026-10-19 10:30+0100\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: ecole/assistant.py:111
+#, python-format
+msgid "إرسال مبرر لـ %(nom)s"
+msgstr "Envoyer un justificatif pour %(nom)s"
+
+#: ecole/assistant.py:127 templates/parent_accueil.html:34
+msgid "لا يوجد أي تلميذ مرتبط بحسابك. تواصل مع الإدارة."
+msgstr "Aucun élève n'est lié à votre compte. Contactez l'administration."
+
+#: ecole/assistant.py:130
+msgid "لإرسال مبرر (شهادة طبية أو أي وثيقة):"
+msgstr "Pour envoyer un justificatif (certificat médical ou tout document) :"
+
+#: ecole/assistant.py:131
+msgid "1. افتح «أبنائي» ثم اضغط «التفاصيل» عند اسم الابن."
+msgstr ""
+"1. Ouvrez « Mes enfants » puis cliquez sur « Détails » à côté du nom de "
+"l'enfant."
+
+#: ecole/assistant.py:132
+msgid "2. في خانة «المبرر»، اختر الملف واكتب السبب إن أردت، ثم اضغط «إرسال»."
+msgstr ""
+"2. Dans la partie « Justificatif », choisissez le fichier, écrivez le motif "
+"si vous voulez, puis cliquez sur « Envoyer »."
+
+#: ecole/assistant.py:133
+msgid "الملفات المقبولة: PDF أو صورة JPG أو PNG، بحجم 5 ميغا على الأكثر."
+msgstr "Fichiers acceptés : PDF ou image JPG ou PNG, 5 Mo maximum."
+
+#: ecole/assistant.py:134
+msgid ""
+"بعد قبول الإدارة للمبرر، يُعاد عدّاد الغياب إلى الصفر ويُفتح الباب للتلميذ."
+msgstr ""
+"Une fois le justificatif accepté par l'administration, le compteur "
+"d'absences revient à zéro et la porte s'ouvre pour l'élève."
+
+#: ecole/assistant.py:138
+#, python-format
+msgid "ملاحظة: مبرر %(nom)s في انتظار مراجعة الإدارة."
+msgstr ""
+"Remarque : le justificatif de %(nom)s attend l'examen de l'administration."
+
+#: ecole/assistant.py:139
+#, python-format
+msgid "ملاحظة: خانة الإرسال تظهر لـ %(nom)s عندما يبلغ %(max)s ساعات غياب."
+msgstr ""
+"Remarque : le formulaire d'envoi apparaît pour %(nom)s à partir de %(max)s "
+"absences."
+
+#: ecole/assistant.py:149
+#, python-format
+msgid "%(nom)s: %(nb)s ساعات غياب حالياً، و%(annee)s منذ بداية السنة."
+msgstr ""
+"%(nom)s : %(nb)s absence(s) actuellement, et %(annee)s depuis le début de "
+"l'année."
+
+#: ecole/assistant.py:152
+#, python-format
+msgid "آخر أيام الغياب: %(jours)s"
+msgstr "Derniers jours d'absence : %(jours)s"
+
+#: ecole/assistant.py:155
+msgid "بلغ الحد الأقصى: لن يُفتح له الباب حتى ترسل مبرراً وتقبله الإدارة."
+msgstr ""
+"Maximum atteint : la porte ne s'ouvrira pas tant qu'un justificatif n'est "
+"pas envoyé et accepté par l'administration."
+
+#: ecole/assistant.py:166
+#, python-format
+msgid "حصص %(nom)s يوم %(jour)s:"
+msgstr "Cours de %(nom)s le %(jour)s :"
+
+#: ecole/assistant.py:169
+#, python-format
+msgid "لا توجد حصص لـ %(nom)s يوم %(jour)s."
+msgstr "Pas de cours pour %(nom)s le %(jour)s."
+
+#: ecole/assistant.py:170
+#, python-format
+msgid "استعمال الزمن: %(nom)s"
+msgstr "Emploi du temps : %(nom)s"
+
+#: ecole/assistant.py:175
+#, python-format
+msgid ""
+"يدخل التلميذ بوضع بصمته على جهاز الباب. إذا تأخر، ينتظر قرار الإدارة. وإذا "
+"بلغ %(max)s ساعات غياب، يبقى الباب مغلقاً حتى يُقبل مبرر."
+msgstr ""
+"L'élève entre en posant son doigt sur le lecteur de la porte. S'il est en "
+"retard, il attend la décision de l'administration. S'il atteint %(max)s "
+"absences, la porte reste fermée jusqu'à l'acceptation d'un justificatif."
+
+#: ecole/assistant.py:180
+#, python-format
+msgid "%(nom)s ممنوع حالياً (%(nb)s ساعات غياب): أرسل مبرراً."
+msgstr ""
+"%(nom)s est bloqué(e) actuellement (%(nb)s absences) : envoyez un "
+"justificatif."
+
+#: ecole/assistant.py:183
+#, python-format
+msgid "%(nom)s غير ممنوع: يُفتح له الباب عادياً."
+msgstr "%(nom)s n'est pas bloqué(e) : la porte s'ouvre normalement."
+
+#: ecole/assistant.py:187
+#, python-format
+msgid ""
+"إذا وصل التلميذ بعد %(marge)s دقائق من بداية الحصة، يُعتبر متأخراً وينتظر "
+"أمام الباب حتى تسمح له الإدارة بالدخول أو ترفض."
+msgstr ""
+"Si l'élève arrive plus de %(marge)s minutes après le début du cours, il est "
+"en retard et attend devant la porte jusqu'à ce que l'administration accepte "
+"ou refuse son entrée."
+
+#: ecole/assistant.py:191 templates/_etat_eleve.html:1
+msgid "دخل اليوم"
+msgstr "Entré aujourd'hui"
+
+#: ecole/assistant.py:191 templates/_etat_eleve.html:2
+msgid "دخل متأخراً"
+msgstr "Entré en retard"
+
+#: ecole/assistant.py:191 templates/_etat_eleve.html:3
+msgid "لم يدخل بعد"
+msgstr "Pas encore entré"
+
+#: ecole/assistant.py:192 templates/_etat_eleve.html:4
+#: templates/prof_classe.html:28
+msgid "لا حصة اليوم"
+msgstr "Pas de cours aujourd'hui"
+
+#: ecole/assistant.py:201
+#, python-format
+msgid "الأستاذ(ة) %(prof)s غائب(ة) من %(debut)s إلى %(fin)s (%(nom)s)."
+msgstr ""
+"Le/la professeur(e) %(prof)s est absent(e) du %(debut)s au %(fin)s "
+"(%(nom)s)."
+
+#: ecole/assistant.py:203
+msgid "لا يوجد أي أستاذ غائب حالياً عند أبنائك."
+msgstr "Aucun professeur de vos enfants n'est absent actuellement."
+
+#: ecole/assistant.py:206
+msgid ""
+"تجد الإشعارات (الغياب، المبررات، غياب الأساتذة) في صفحة «أبنائي»، والجرس في "
+"الأعلى يعرض عدد الإشعارات الجديدة."
+msgstr ""
+"Les notifications (absences, justificatifs, absences des professeurs) sont "
+"sur la page « Mes enfants » ; la cloche en haut indique le nombre de "
+"nouvelles notifications."
+
+#: ecole/assistant.py:207 templates/base.html:81 templates/base.html:82
+#: templates/parent_accueil.html:38
+msgid "الإشعارات"
+msgstr "Notifications"
+
+#: ecole/assistant.py:210
+msgid ""
+"النقط والنتائج غير متوفرة في هذا الموقع. يمكنك الاطلاع عليها في منصة مسار "
+"(فضاء أولياء الأمور) أو بالتواصل مع إدارة المؤسسة."
+msgstr ""
+"Les notes et résultats ne sont pas disponibles sur ce site. Vous pouvez les "
+"consulter sur la plateforme Massar (espace parents) ou auprès de "
+"l'administration."
+
+#: ecole/assistant.py:214
+msgid ""
+"يمكنك تغيير كلمة المرور بنفسك: في الموقع من القائمة تحت اسمك «تغيير كلمة "
+"المرور»، وفي التطبيق من أيقونة الحساب في الأعلى. إذا نسيتها، تعطيك إدارة "
+"المؤسسة كلمة مرور جديدة. أما رقم الهاتف والأبناء المرتبطون بالحساب فتسيّرها "
+"الإدارة."
+msgstr ""
+"Vous pouvez changer votre mot de passe vous-même : sur le site, dans le menu"
+" sous votre nom « Changer le mot de passe », et dans l'application, depuis "
+"l'icône du compte en haut. Si vous l'oubliez, l'administration de "
+"l'établissement vous en donne un nouveau. Le numéro de téléphone et les "
+"enfants liés au compte sont gérés par l'administration."
+
+#: ecole/assistant.py:217 templates/base.html:61 templates/mot_de_passe.html:3
+#: templates/mot_de_passe.html:4 templates/mot_de_passe.html:7
+msgid "تغيير كلمة المرور"
+msgstr "Changer le mot de passe"
+
+#: ecole/assistant.py:220
+msgid ""
+"مرحباً! يمكنك سؤالي عن غياب أبنائك، إرسال مبرر، استعمال الزمن، أو الباب."
+msgstr ""
+"Bonjour ! Vous pouvez me poser des questions sur les absences de vos "
+"enfants, l'envoi d'un justificatif, l'emploi du temps ou la porte."
+
+#: ecole/assistant.py:222
+msgid "العفو! أنا هنا إذا احتجت أي شيء."
+msgstr "Avec plaisir ! Je suis là si vous avez besoin."
+
+#: ecole/assistant.py:227
+msgid ""
+"لم أفهم سؤالك جيداً. يمكنني مساعدتك في: إرسال مبرر، عدد الغيابات، استعمال "
+"الزمن، الباب والتأخر، غياب الأساتذة. لغير ذلك تواصل مع إدارة المؤسسة."
+msgstr ""
+"Je n'ai pas bien compris. Je peux vous aider pour : envoyer un justificatif,"
+" le nombre d'absences, l'emploi du temps, la porte et les retards, les "
+"absences des professeurs. Pour le reste, contactez l'administration."
+
+#: ecole/models.py:14 templates/rapport_absences.html:32
+msgid "المستوى"
+msgstr "Niveau"
+
+#: ecole/models.py:15
+msgid "اسم القسم"
+msgstr "Nom de la classe"
+
+#: ecole/models.py:25 ecole/views_parents.py:20 ecole/views_profs.py:14
+msgid "الاسم"
+msgstr "Prénom"
+
+#: ecole/models.py:26 ecole/views_parents.py:21 ecole/views_profs.py:15
+msgid "النسب"
+msgstr "Nom"
+
+#: ecole/models.py:27 templates/codes.html:45 templates/eleves.html:30
+#: templates/empreintes.html:17 templates/visages.html:70
+msgid "رقم مسار (CNE)"
+msgstr "Code Massar (CNE)"
+
+#: ecole/models.py:28 ecole/models.py:82 ecole/views_eleves.py:32
+#: ecole/views_rapports.py:48 templates/codes.html:26
+#: templates/dashboard.html:40 templates/eleves.html:30
+#: templates/pointages.html:16 templates/presence_profs.html:29
+#: templates/rapport_absences.html:54 templates/rapports.html:21
+#: templates/statistiques.html:81 templates/visages.html:33
+msgid "القسم"
+msgstr "Classe"
+
+#: ecole/models.py:29 templates/eleves.html:31 templates/empreintes.html:17
+msgid "رقم البصمة"
+msgstr "N° d'empreinte"
+
+#: ecole/models.py:30
+msgid "تاريخ الازدياد"
+msgstr "Date de naissance"
+
+#: ecole/models.py:31
+msgid "ذكر"
+msgstr "Masculin"
+
+#: ecole/models.py:31
+msgid "أنثى"
+msgstr "Féminin"
+
+#: ecole/models.py:32 templates/rapport_absences.html:54
+msgid "الجنس"
+msgstr "Sexe"
+
+#: ecole/models.py:34
+msgid "الغياب محسوب منذ"
+msgstr "Absences comptées depuis"
+
+#: ecole/models.py:36 ecole/models.py:66 templates/codes.html:45
+msgid "الرمز السري"
+msgstr "Code secret"
+
+#: ecole/models.py:63 ecole/views_profs.py:16 templates/codes.html:45
+#: templates/identifiants.html:55 templates/visages.html:70
+msgid "رقم التأجير (PPR)"
+msgstr "N° PPR"
+
+#: ecole/models.py:64 ecole/views_profs.py:17
+msgid "رقم البصمة (الباب)"
+msgstr "N° d'empreinte (porte)"
+
+#: ecole/models.py:80
+msgid "الإثنين"
+msgstr "Lundi"
+
+#: ecole/models.py:80
+msgid "الثلاثاء"
+msgstr "Mardi"
+
+#: ecole/models.py:80
+msgid "الأربعاء"
+msgstr "Mercredi"
+
+#: ecole/models.py:81
+msgid "الخميس"
+msgstr "Jeudi"
+
+#: ecole/models.py:81
+msgid "الجمعة"
+msgstr "Vendredi"
+
+#: ecole/models.py:81
+msgid "السبت"
+msgstr "Samedi"
+
+#: ecole/models.py:81
+msgid "الأحد"
+msgstr "Dimanche"
+
+#: ecole/models.py:83 templates/emploi.html:16 templates/parent_enfant.html:15
+#: templates/prof_classe.html:21
+msgid "اليوم"
+msgstr "Jour"
+
+#: ecole/models.py:84
+msgid "من"
+msgstr "De"
+
+#: ecole/models.py:85
+msgid "إلى"
+msgstr "À"
+
+#: ecole/models.py:86 templates/emploi.html:16 templates/parent_enfant.html:15
+#: templates/presence_profs.html:30
+msgid "المادة"
+msgstr "Matière"
+
+#: ecole/models.py:88 ecole/models.py:134 templates/absences_profs.html:16
+#: templates/emploi.html:16 templates/login.html:28
+#: templates/parent_enfant.html:15 templates/presence_profs.html:29
+#: templates/professeurs.html:10
+msgid "الأستاذ"
+msgstr "Professeur"
+
+#: ecole/models.py:89
+msgid "رقم القاعة"
+msgstr "N° de salle"
+
+#: ecole/models.py:106 ecole/models.py:209
+msgid "تأخر"
+msgstr "Retard"
+
+#: ecole/models.py:106
+msgid "غياب متكرر"
+msgstr "Absences répétées"
+
+#: ecole/models.py:107 ecole/models.py:133 ecole/models.py:233
+#: templates/_porte.html:26 templates/_statut.html:1
+#: templates/absences_profs.html:10 templates/demandes.html:13
+#: templates/demandes.html:25 templates/justificatifs.html:10
+#: templates/justificatifs.html:26 templates/parent_enfant.html:48
+msgid "في الانتظار"
+msgstr "En attente"
+
+#: ecole/models.py:107 ecole/models.py:133 ecole/models.py:233
+#: templates/_statut.html:2 templates/absences_profs.html:11
+#: templates/demandes.html:14 templates/demandes.html:26
+#: templates/justificatifs.html:11 templates/justificatifs.html:27
+#: templates/parent_enfant.html:49
+msgid "مقبول"
+msgstr "Accepté"
+
+#: ecole/models.py:107 ecole/models.py:133 ecole/models.py:233
+#: templates/_statut.html:3 templates/absences_profs.html:12
+#: templates/demandes.html:15 templates/demandes.html:27
+#: templates/justificatifs.html:12 templates/justificatifs.html:28
+#: templates/parent_enfant.html:50
+msgid "مرفوض"
+msgstr "Refusé"
+
+#: ecole/models.py:124 ecole/views_parents.py:22 templates/parents.html:10
+msgid "الهاتف"
+msgstr "Téléphone"
+
+#: ecole/models.py:125 ecole/views_parents.py:24
+#: templates/identifiants.html:55 templates/identifiants_fiches.html:64
+#: templates/parents.html:10
+msgid "الأبناء"
+msgstr "Enfants"
+
+#: ecole/models.py:135 ecole/models.py:272
+msgid "من تاريخ"
+msgstr "Du"
+
+#: ecole/models.py:136 ecole/models.py:273
+msgid "إلى تاريخ"
+msgstr "Au"
+
+#: ecole/models.py:137 ecole/models.py:237 templates/absences_profs.html:16
+#: templates/demandes.html:18 templates/justificatifs.html:16
+#: templates/prof_absences.html:31
+msgid "السبب"
+msgstr "Motif"
+
+#: ecole/models.py:138
+msgid "الوثيقة (شهادة طبية...)"
+msgstr "Document (certificat médical...)"
+
+#: ecole/models.py:141 ecole/models.py:242 templates/prof_absences.html:15
+msgid "ملاحظة الإدارة"
+msgstr "Remarque de l'administration"
+
+#: ecole/models.py:181
+msgid "غياب يوم واحد"
+msgstr "Absence d'un jour"
+
+#: ecole/models.py:181
+msgid "غياب يومين"
+msgstr "Absence de deux jours"
+
+#: ecole/models.py:182
+msgid "تكرار الغياب"
+msgstr "Absences répétées"
+
+#: ecole/models.py:182
+msgid "غياب أسبوع"
+msgstr "Absence d'une semaine"
+
+#: ecole/models.py:183
+msgid "الرجوع قبل اليوم العاشر"
+msgstr "Retour avant le dixième jour"
+
+#: ecole/models.py:183
+msgid "غياب أسبوعين"
+msgstr "Absence de deux semaines"
+
+#: ecole/models.py:184
+msgid "الرجوع قبل نهاية الأسبوع الثالث"
+msgstr "Retour avant la fin de la troisième semaine"
+
+#: ecole/models.py:184
+msgid "غياب 3 أسابيع متصلة"
+msgstr "Absence de 3 semaines consécutives"
+
+#: ecole/models.py:185
+msgid "غياب شهر"
+msgstr "Absence d'un mois"
+
+#: ecole/models.py:196
+msgid "ملاحظة"
+msgstr "Remarque"
+
+#: ecole/models.py:205
+msgid "غياب"
+msgstr "Absence"
+
+#: ecole/models.py:205
+msgid "مبرر مطلوب"
+msgstr "Justificatif demandé"
+
+#: ecole/models.py:206 templates/presence_profs.html:48
+msgid "مبرر مقبول"
+msgstr "Justificatif accepté"
+
+#: ecole/models.py:206
+msgid "مبرر مرفوض"
+msgstr "Justificatif refusé"
+
+#: ecole/models.py:207
+msgid "غياب أستاذ"
+msgstr "Absence d'un professeur"
+
+#: ecole/models.py:207
+msgid "الأستاذ لم يحضر"
+msgstr "Professeur non venu"
+
+#: ecole/models.py:209 templates/login.html:45
+msgid "دخول"
+msgstr "Se connecter"
+
+#: ecole/models.py:209
+msgid "ممنوع أمام الباب"
+msgstr "Bloqué devant la porte"
+
+#: ecole/models.py:210
+msgid "دخول مع إنذار"
+msgstr "Entrée avec avertissement"
+
+#: ecole/models.py:210
+msgid "دخول مرفوض"
+msgstr "Entrée refusée"
+
+#: ecole/models.py:211 templates/base.html:42 templates/parent_accueil.html:65
+#: templates/procedure_absences.html:3 templates/procedure_absences.html:4
+#: templates/rapport_absences.html:4
+msgid "مسطرة الغياب"
+msgstr "Procédure d'absence"
+
+#: ecole/models.py:234 templates/dashboard.html:40 templates/demandes.html:18
+#: templates/justificatifs.html:16 templates/pointages.html:16
+#: templates/procedure_absences.html:41 templates/procedure_absences.html:66
+#: templates/prof_classe.html:21 templates/rapport_absences.html:54
+msgid "التلميذ"
+msgstr "Élève"
+
+#: ecole/models.py:236 templates/justificatifs.html:16
+#: templates/parent_enfant.html:51 templates/procedure_absences.html:50
+msgid "الملف"
+msgstr "Fichier"
+
+#: ecole/models.py:271 templates/vacances.html:13
+msgid "العطلة"
+msgstr "Vacances"
+
+#: ecole/models.py:304
+msgid "الموقع"
+msgstr "Site"
+
+#: ecole/models.py:304
+msgid "التطبيق"
+msgstr "Application"
+
+#: ecole/outils.py:35
+msgid "نوع الملف غير مقبول: PDF أو JPG أو PNG فقط."
+msgstr "Type de fichier non accepté : PDF, JPG ou PNG uniquement."
+
+#: ecole/outils.py:37
+msgid "الملف كبير جداً (5 ميغا على الأكثر)."
+msgstr "Fichier trop volumineux (5 Mo maximum)."
+
+#: ecole/outils.py:49 ecole/views_eleves.py:151
+msgid "رقم البصمة مستعمل من قبل."
+msgstr "Ce n° d'empreinte est déjà utilisé."
+
+#: ecole/porte.py:22
+msgid "غير مسموح."
+msgstr "Non autorisé."
+
+#: ecole/porte.py:27
+msgid "فتح الباب للأساتذة والإدارة فقط."
+msgstr ""
+"L'ouverture de la porte est réservée aux professeurs et à l'administration."
+
+#: ecole/porte.py:32
+msgid ""
+"سجّل دخولك عند الباب اليوم أولاً (البصمة، الرمز السري أو الوجه)، ثم يمكنك "
+"فتحه من هنا."
+msgstr ""
+"Entrez d'abord par la porte aujourd'hui (empreinte, code ou visage), puis "
+"vous pourrez l'ouvrir d'ici."
+
+#: ecole/porte.py:75 templates/base.html:59 templates/login.html:27
+msgid "الإدارة"
+msgstr "Administration"
+
+#: ecole/procedure_absences.py:33
+msgid ""
+"توعية التلميذ وتنبيهه، وإخبار ولي الأمر. يستأنف الدراسة بعد تبرير غيابه."
+msgstr ""
+"Sensibiliser et avertir l'élève, informer le parent. L'élève reprend les "
+"cours après avoir justifié son absence."
+
+#: ecole/procedure_absences.py:34
+msgid "البحث في أسباب الغياب وتتبعه من طرف أحد الأطر، واستدعاء ولي الأمر."
+msgstr ""
+"Rechercher les causes de l'absence (suivi par un cadre) et convoquer le "
+"parent."
+
+#: ecole/procedure_absences.py:35
+msgid "استدعاء ولي الأمر من جديد وتوقيعه على التزام كتابي."
+msgstr ""
+"Convoquer à nouveau le parent et lui faire signer un engagement écrit."
+
+#: ecole/procedure_absences.py:36
+msgid ""
+"اجتماع لجنة تتبع الغياب بالتلميذ وولي أمره، وتوجيه رسالة عادية إلى ولي "
+"الأمر."
+msgstr ""
+"Réunion de la commission de suivi des absences avec l'élève et son parent, "
+"et lettre simple au parent."
+
+#: ecole/procedure_absences.py:37
+msgid "إنذار، وخصم 5 نقط من نقطة المواظبة والسلوك."
+msgstr ""
+"Avertissement, et retrait de 5 points de la note d'assiduité et de conduite."
+
+#: ecole/procedure_absences.py:38
+msgid "توجيه رسالة تذكيرية إلى ولي الأمر."
+msgstr "Envoyer une lettre de rappel au parent."
+
+#: ecole/procedure_absences.py:39
+msgid "توبيخ، وخصم 10 نقط من نقطة المواظبة والسلوك."
+msgstr "Blâme, et retrait de 10 points de la note d'assiduité et de conduite."
+
+#: ecole/procedure_absences.py:40
+msgid ""
+"اجتماع لجنة تتبع الغياب، وتوجيه رسالة مضمونة إلى ولي الأمر تنذره بالتشطيب "
+"إذا لم يلتحق التلميذ خلال أسبوع."
+msgstr ""
+"Réunion de la commission de suivi des absences, et lettre recommandée au "
+"parent l'avertissant de la radiation si l'élève ne revient pas dans la "
+"semaine."
+
+#: ecole/procedure_absences.py:42
+msgid ""
+"توجيه رسالة مضمونة إلى ولي الأمر تخبره بالتشطيب على التلميذ (يصبح نهائياً "
+"بقرار مجلس القسم في آخر السنة، ويمكن التراجع عنه)."
+msgstr ""
+"Lettre recommandée informant le parent de la radiation de l'élève (elle "
+"devient définitive par décision du conseil de classe en fin d'année, et peut"
+" être annulée)."
+
+#: ecole/views_absences_profs.py:32 ecole/views_app_admin.py:460
+#, python-format
+msgid "تم قبول غياب %(nom)s، وأُرسل إشعار إلى الأستاذ وأولياء الأمور."
+msgstr ""
+"Absence de %(nom)s acceptée : le professeur et les parents ont été notifiés."
+
+#: ecole/views_absences_profs.py:34 ecole/views_app_admin.py:462
+#, python-format
+msgid "تم رفض طلب غياب %(nom)s."
+msgstr "La demande d'absence de %(nom)s a été refusée."
+
+#: ecole/views_app.py:48
+msgid "انتهت صلاحية الدخول. سجّل الدخول من جديد."
+msgstr "Session expirée. Reconnectez-vous."
+
+#: ecole/views_app.py:50
+msgid "هذه الصفحة غير متاحة لحسابك."
+msgstr "Cette page n'est pas disponible pour votre compte."
+
+#: ecole/views_app.py:71
+msgid "تحقق من المعلومات."
+msgstr "Vérifiez les informations."
+
+#: ecole/views_app.py:161 ecole/views_compte.py:16
+msgid "محاولات كثيرة بكلمة مرور خاطئة. حاول بعد 15 دقيقة."
+msgstr ""
+"Trop de tentatives avec un mot de passe erroné. Réessayez dans 15 minutes."
+
+#: ecole/views_app.py:167 ecole/views_compte.py:23
+msgid "تم تغيير كلمة المرور."
+msgstr "Le mot de passe a été changé."
+
+#: ecole/views_app.py:189 ecole/views_porte.py:22 templates/_porte.html:38
+msgid "جاري فتح الباب..."
+msgstr "Ouverture de la porte..."
+
+#: ecole/views_app.py:197
+msgid "غير موجود."
+msgstr "Introuvable."
+
+#: ecole/views_app_admin.py:95 ecole/views_app_admin.py:125
+#: ecole/views_eleves.py:62
+msgid "تم حفظ التلميذ."
+msgstr "Élève enregistré."
+
+#: ecole/views_app_admin.py:119 ecole/views_app_admin.py:161
+#: ecole/views_app_admin.py:172 ecole/views_app_admin.py:626
+msgid "هذا التلميذ غير موجود."
+msgstr "Cet élève n'existe pas."
+
+#: ecole/views_app_admin.py:163 ecole/views_eleves.py:71
+msgid "تم حذف التلميذ."
+msgstr "Élève supprimé."
+
+#: ecole/views_app_admin.py:175 ecole/views_eleves.py:82
+#, python-format
+msgid "تم السماح لـ %(nom)s بالدخول."
+msgstr "%(nom)s peut de nouveau entrer."
+
+#: ecole/views_app_admin.py:188 ecole/views_eleves.py:119
+#, python-format
+msgid "%(classe)s: %(crees)s تلميذ جديد و %(maj)s تحديث."
+msgstr "%(classe)s : %(crees)s nouveaux élèves, %(maj)s mis à jour."
+
+#: ecole/views_app_admin.py:202
+#, python-format
+msgid "تمت إضافة القسم %(nom)s."
+msgstr "Classe %(nom)s ajoutée."
+
+#: ecole/views_app_admin.py:219 ecole/views_app_admin.py:236
+msgid "هذا القسم غير موجود."
+msgstr "Cette classe n'existe pas."
+
+#: ecole/views_app_admin.py:250 ecole/views_eleves.py:160
+msgid "تم حفظ أرقام البصمات."
+msgstr "Numéros d'empreinte enregistrés."
+
+#: ecole/views_app_admin.py:271
+msgid "تمت إضافة الأستاذ."
+msgstr "Professeur ajouté."
+
+#: ecole/views_app_admin.py:283 ecole/views_app_admin.py:635
+msgid "هذا الأستاذ غير موجود."
+msgstr "Ce professeur n'existe pas."
+
+#: ecole/views_app_admin.py:288 ecole/views_profs.py:86
+msgid "تم حفظ الأستاذ."
+msgstr "Professeur enregistré."
+
+#: ecole/views_app_admin.py:301
+msgid "تمت إضافة الحصة."
+msgstr "Séance ajoutée."
+
+#: ecole/views_app_admin.py:323 ecole/views_app_admin.py:711
+msgid "التاريخ غير صحيح."
+msgstr "Date incorrecte."
+
+#: ecole/views_app_admin.py:362
+msgid "تمت إضافة ولي الأمر."
+msgstr "Parent ajouté."
+
+#: ecole/views_app_admin.py:374
+msgid "ولي الأمر غير موجود."
+msgstr "Ce parent n'existe pas."
+
+#: ecole/views_app_admin.py:379 ecole/views_parents.py:89
+msgid "تم حفظ ولي الأمر."
+msgstr "Parent enregistré."
+
+#: ecole/views_app_admin.py:425
+msgid "هذا المبرر غير موجود."
+msgstr "Ce justificatif n'existe pas."
+
+#: ecole/views_app_admin.py:428 ecole/views_parents.py:113
+#, python-format
+msgid "تم قبول المبرر: أُعيد عداد غياب %(nom)s إلى الصفر."
+msgstr ""
+"Justificatif accepté : le compteur d'absences de %(nom)s est remis à zéro."
+
+#: ecole/views_app_admin.py:430 ecole/views_parents.py:115
+#, python-format
+msgid "تم رفض مبرر %(nom)s."
+msgstr "Le justificatif de %(nom)s a été refusé."
+
+#: ecole/views_app_admin.py:457
+msgid "هذا الطلب غير موجود."
+msgstr "Cette demande n'existe pas."
+
+#: ecole/views_app_admin.py:480 ecole/views_visages.py:56
+msgid "اختر صورة أولاً."
+msgstr "Choisissez d'abord une photo."
+
+#: ecole/views_app_admin.py:482 ecole/views_visages.py:59
+msgid "الصورة كبيرة جداً."
+msgstr "La photo est trop grande."
+
+#: ecole/views_app_admin.py:524 ecole/views_app_admin.py:568
+msgid "اختر التلميذ أو الأستاذ."
+msgstr "Choisissez l'élève ou le professeur."
+
+#: ecole/views_app_admin.py:539
+msgid "هذه الصورة غير موجودة."
+msgstr "Cette photo n'existe pas."
+
+#: ecole/views_app_admin.py:542 ecole/views_visages.py:175
+#, python-format
+msgid "تم حذف الصورة: %(nom)s."
+msgstr "Photo supprimée : %(nom)s."
+
+#: ecole/views_app_admin.py:587
+msgid "انتهت صلاحية هذه الصفحة. ارجع إلى التطبيق."
+msgstr "Cette page a expiré. Revenez à l'application."
+
+#: ecole/views_app_admin.py:643 ecole/views_pin.py:42
+#, python-format
+msgid "رمز سري جديد لـ %(nom)s: %(pin)s"
+msgstr "Nouveau code secret pour %(nom)s : %(pin)s"
+
+#: ecole/views_app_admin.py:670
+msgid "هذا الحساب غير موجود."
+msgstr "Ce compte n'existe pas."
+
+#: ecole/views_app_admin.py:672 ecole/views_identifiants.py:56
+#, python-format
+msgid "كلمة مرور جديدة لـ %(nom)s: %(m)s"
+msgstr "Nouveau mot de passe pour %(nom)s : %(m)s"
+
+#: ecole/views_app_admin.py:682 ecole/views_identifiants.py:66
+#, python-format
+msgid "تم إنشاء %(n)s كلمة مرور جديدة. يمكنك طباعتها الآن."
+msgstr ""
+"%(n)s nouveau(x) mot(s) de passe créé(s). Vous pouvez les imprimer "
+"maintenant."
+
+#: ecole/views_app_admin.py:743 templates/_vacances_a_venir.html:7
+#, python-format
+msgid "من %(d)s إلى %(f)s"
+msgstr "Du %(d)s au %(f)s"
+
+#: ecole/views_app_admin.py:756 ecole/views_app_admin.py:771
+#: ecole/views_presence_profs.py:71
+msgid "تم حفظ العطلة."
+msgstr "Vacances enregistrées."
+
+#: ecole/views_app_admin.py:766 ecole/views_app_admin.py:779
+msgid "هذه العطلة غير موجودة."
+msgstr "Ces vacances n'existent pas."
+
+#: ecole/views_app_admin.py:781 ecole/views_presence_profs.py:81
+msgid "تم حذف العطلة."
+msgstr "Vacances supprimées."
+
+#: ecole/views_app_espaces.py:95 ecole/views_espace_prof.py:85
+msgid "تم إرسال طلب الغياب، وستراجعه الإدارة."
+msgstr "La demande d'absence a été envoyée, l'administration va l'examiner."
+
+#: ecole/views_app_espaces.py:110 templates/_details_absences.html:3
+msgid "يوم كامل"
+msgstr "journée complète"
+
+#: ecole/views_app_espaces.py:110 templates/_details_absences.html:3
+msgid "نصف يوم (الصباح)"
+msgstr "demi-journée (matin)"
+
+#: ecole/views_app_espaces.py:111 templates/_details_absences.html:3
+msgid "نصف يوم (المساء)"
+msgstr "demi-journée (après-midi)"
+
+#: ecole/views_app_espaces.py:116 templates/_details_absences.html:5
+#, python-format
+msgid "%(h)s ساعات"
+msgstr "%(h)s h"
+
+#: ecole/views_app_espaces.py:127 templates/parent_accueil.html:55
+#, python-format
+msgid "%(nom)s تغيب %(h)s ساعات يوم %(jour)s."
+msgstr "%(nom)s a été absent(e) %(h)s heures le %(jour)s."
+
+#: ecole/views_app_espaces.py:129 templates/parent_accueil.html:56
+#, python-format
+msgid "%(nom)s بلغ الحد الأقصى لساعات الغياب: أرسل مبرراً."
+msgstr ""
+"%(nom)s a atteint le maximum d'heures d'absence : envoyez un justificatif."
+
+#: ecole/views_app_espaces.py:134 templates/parent_accueil.html:58
+#, python-format
+msgid ""
+"الأستاذ(ة) %(prof)s غائب(ة) من %(debut)s إلى %(fin)s: لن يدرس %(nom)s مادة "
+"%(matiere)s خلال هذه المدة."
+msgstr ""
+"Le/la professeur(e) %(prof)s est absent(e) du %(debut)s au %(fin)s : %(nom)s"
+" n'aura pas cours de %(matiere)s pendant cette période."
+
+#: ecole/views_app_espaces.py:142 templates/parent_accueil.html:62
+#, python-format
+msgid ""
+"%(nom)s لم يدرس حصة %(matiere)s (%(debut)s–%(fin)s) لأن الأستاذ(ة) %(prof)s "
+"لم يحضر. لن تُحسب هذه الحصة غياباً."
+msgstr ""
+"%(nom)s n'a pas eu la séance de %(matiere)s (%(debut)s–%(fin)s) car le "
+"professeur %(prof)s n'est pas venu. Cette séance ne compte pas comme "
+"absence."
+
+#: ecole/views_app_espaces.py:147 templates/parent_accueil.html:63
+#, python-format
+msgid "وصل متأخراً على الساعة %(h)s."
+msgstr "Arrivé(e) en retard à %(h)s."
+
+#: ecole/views_app_espaces.py:149 templates/parent_accueil.html:66
+#, python-format
+msgid "%(nom)s: %(j)s أيام غياب غير مبرر."
+msgstr "%(nom)s : %(j)s jours d'absence non justifiée."
+
+#: ecole/views_app_espaces.py:154 templates/parent_accueil.html:64
+#, python-format
+msgid "تم قبول مبرر %(nom)s. سيُفتح له الباب."
+msgstr ""
+"Le justificatif de %(nom)s a été accepté. La porte s'ouvrira de nouveau."
+
+#: ecole/views_app_espaces.py:156 templates/parent_accueil.html:68
+#, python-format
+msgid "%(nom)s دخل إلى المؤسسة في الوقت على الساعة %(heure)s."
+msgstr "%(nom)s est entré(e) à l'heure à %(heure)s."
+
+#: ecole/views_app_espaces.py:158 templates/parent_accueil.html:69
+#, python-format
+msgid ""
+"%(nom)s وصل متأخراً بـ %(m)s دقائق (الساعة %(heure)s). سمحت له الإدارة "
+"بالدخول."
+msgstr ""
+"%(nom)s est arrivé(e) avec %(m)s min de retard (%(heure)s). L'administration"
+" l'a laissé(e) entrer."
+
+#: ecole/views_app_espaces.py:161 ecole/views_app_espaces.py:167
+#: templates/parent_accueil.html:71 templates/parent_accueil.html:76
+#, python-format
+msgid "%(nom)s تغيب %(m)s ساعات:"
+msgstr "%(nom)s a été absent(e) %(m)s heures :"
+
+#: ecole/views_app_espaces.py:163 templates/parent_accueil.html:73
+#, python-format
+msgid ""
+"هو أمام الباب منذ الساعة %(heure)s، ولن يُفتح له حتى ترسلوا مبرراً وتقبله "
+"الإدارة. لم يتم الإدلاء بالمبرر بعد."
+msgstr ""
+"Il/elle attend devant la porte depuis %(heure)s : elle ne s'ouvrira pas tant"
+" que vous n'aurez pas envoyé un justificatif accepté par l'administration. "
+"Aucun justificatif n'a encore été envoyé."
+
+#: ecole/views_app_espaces.py:169 templates/parent_accueil.html:78
+#, python-format
+msgid ""
+"سمحت له الإدارة بالدخول على الساعة %(heure)s مع إنذار. المرة القادمة يجب "
+"إرسال مبرر."
+msgstr ""
+"L'administration l'a laissé(e) entrer à %(heure)s avec un avertissement. La "
+"prochaine fois, un justificatif sera exigé."
+
+#: ecole/views_app_espaces.py:172 templates/parent_accueil.html:79
+#, python-format
+msgid "رفضت الإدارة دخول %(nom)s على الساعة %(heure)s."
+msgstr "L'administration a refusé l'entrée de %(nom)s à %(heure)s."
+
+#: ecole/views_app_espaces.py:174 templates/parent_accueil.html:80
+#, python-format
+msgid "تم رفض مبرر %(nom)s. اطّلع على الملاحظة وأرسل مبرراً آخر."
+msgstr ""
+"Le justificatif de %(nom)s a été refusé. Consultez la remarque et envoyez-en"
+" un autre."
+
+#: ecole/views_app_espaces.py:226 ecole/views_app_espaces.py:248
+msgid "هذا التلميذ غير مرتبط بحسابك."
+msgstr "Cet élève n'est pas lié à votre compte."
+
+#: ecole/views_app_espaces.py:251
+msgid "لا حاجة لمبرر الآن: لم يبلغ الحد الأقصى، أو المبرر عند الإدارة."
+msgstr ""
+"Pas besoin de justificatif pour l'instant : le maximum n'est pas atteint, ou"
+" le justificatif est déjà à l'administration."
+
+#: ecole/views_app_espaces.py:259 ecole/views_espace_parent.py:78
+msgid "تم إرسال المبرر، وستراجعه الإدارة."
+msgstr "Le justificatif a été envoyé, l'administration va l'examiner."
+
+#: ecole/views_app_espaces.py:288 ecole/views_espace_parent.py:100
+msgid "اكتب سؤالك أولاً."
+msgstr "Écrivez d'abord votre question."
+
+#: ecole/views_app_espaces.py:292 ecole/views_espace_parent.py:104
+msgid "بلغت الحد الأقصى للأسئلة اليوم. حاول غداً."
+msgstr ""
+"Vous avez atteint le nombre maximum de questions pour aujourd'hui. Réessayez"
+" demain."
+
+#: ecole/views_app_procedure.py:59
+msgid "هذا الإجراء غير موجود (ربما أُلغي بعد قبول مبرر)."
+msgstr ""
+"Cette mesure n'existe pas (elle a peut-être été annulée après l'acceptation "
+"d'un justificatif)."
+
+#: ecole/views_app_procedure.py:61
+msgid "هذا الإجراء مسجل من قبل."
+msgstr "Cette mesure est déjà enregistrée."
+
+#: ecole/views_app_procedure.py:63 ecole/views_procedure.py:87
+msgid "تم تسجيل الإجراء في ملف التلميذ."
+msgstr "La mesure a été enregistrée dans le dossier de l'élève."
+
+#: ecole/views_app_procedure.py:75 templates/rapport_absences.html:33
+#, python-format
+msgid "المتغيبون لمدة %(d)s"
+msgstr "Absents pendant %(d)s"
+
+#: ecole/views_demandes.py:50
+#, python-format
+msgid "تم قبول %(nom)s: الباب يُفتح."
+msgstr "%(nom)s autorisé(e) : la porte s'ouvre."
+
+#: ecole/views_demandes.py:52
+#, python-format
+msgid "تم رفض %(nom)s: الباب يبقى مغلقاً."
+msgstr "%(nom)s refusé(e) : la porte reste fermée."
+
+#: ecole/views_eleves.py:30
+msgid "ملف Excel من مسار"
+msgstr "Fichier Excel de Massar"
+
+#: ecole/views_eleves.py:31
+msgid "كما في الملف"
+msgstr "Comme dans le fichier"
+
+#: ecole/views_eleves.py:92
+msgid "هذا الملف ليس لائحة تلاميذ من مسار."
+msgstr "Ce fichier n'est pas une liste d'élèves Massar."
+
+#: ecole/views_eleves.py:99
+msgid "لم نتعرف على القسم في الملف: اختره من اللائحة."
+msgstr "Classe non reconnue dans le fichier : choisissez-la dans la liste."
+
+#: ecole/views_eleves.py:102
+msgid "لا يوجد أي تلميذ في هذا الملف."
+msgstr "Aucun élève dans ce fichier."
+
+#: ecole/views_eleves.py:149
+msgid "رقم غير صحيح."
+msgstr "Numéro invalide."
+
+#: ecole/views_espace_parent.py:28 ecole/views_espace_prof.py:50
+msgid "PDF أو صورة (JPG، PNG)، 5 ميغا على الأكثر."
+msgstr "PDF ou image (JPG, PNG), 5 Mo maximum."
+
+#: ecole/views_espace_prof.py:64
+msgid "تاريخ النهاية يجب أن يكون بعد تاريخ البداية."
+msgstr "La date de fin doit être après la date de début."
+
+#: ecole/views_espace_prof.py:66
+msgid "لديك طلب غياب آخر في هذه المدة."
+msgstr "Vous avez déjà une demande d'absence sur cette période."
+
+#: ecole/views_parents.py:25
+msgid "Ctrl + نقرة لاختيار أكثر من تلميذ."
+msgstr "Ctrl + clic pour choisir plusieurs élèves."
+
+#: ecole/views_parents.py:26 ecole/views_profs.py:18
+#: templates/identifiants.html:56 templates/identifiants_fiches.html:66
+#: templates/login.html:41 templates/parents.html:10
+#: templates/professeurs.html:10
+msgid "اسم المستخدم"
+msgstr "Nom d'utilisateur"
+
+#: ecole/views_parents.py:27 ecole/views_profs.py:19
+#: templates/identifiants.html:56 templates/identifiants_fiches.html:67
+#: templates/login.html:43
+msgid "كلمة المرور"
+msgstr "Mot de passe"
+
+#: ecole/views_parents.py:35 ecole/views_profs.py:25
+msgid "اتركها فارغة لإنشاء كلمة مرور تلقائياً."
+msgstr "Laissez vide pour créer un mot de passe automatiquement."
+
+#: ecole/views_parents.py:37 ecole/views_profs.py:27
+msgid "اتركها فارغة إذا لم تتغير."
+msgstr "Laissez vide si inchangé."
+
+#: ecole/views_parents.py:42 ecole/views_profs.py:38
+msgid "اسم المستخدم مستعمل من قبل."
+msgstr "Ce nom d'utilisateur est déjà utilisé."
+
+#: ecole/views_parents.py:73
+#, python-format
+msgid "تمت إضافة ولي الأمر. اسم المستخدم: %(u)s، كلمة المرور: %(m)s"
+msgstr "Parent ajouté. Nom d'utilisateur : %(u)s, mot de passe : %(m)s"
+
+#: ecole/views_presence_profs.py:61
+msgid "تاريخ النهاية قبل تاريخ البداية."
+msgstr "La date de fin est avant la date de début."
+
+#: ecole/views_procedure.py:16
+msgctxt "شهر"
+msgid "يناير"
+msgstr "janvier"
+
+#: ecole/views_procedure.py:16
+msgctxt "شهر"
+msgid "فبراير"
+msgstr "février"
+
+#: ecole/views_procedure.py:16
+msgctxt "شهر"
+msgid "مارس"
+msgstr "mars"
+
+#: ecole/views_procedure.py:16
+msgctxt "شهر"
+msgid "أبريل"
+msgstr "avril"
+
+#: ecole/views_procedure.py:17
+msgctxt "شهر"
+msgid "ماي"
+msgstr "mai"
+
+#: ecole/views_procedure.py:17
+msgctxt "شهر"
+msgid "يونيو"
+msgstr "juin"
+
+#: ecole/views_procedure.py:17
+msgctxt "شهر"
+msgid "يوليوز"
+msgstr "juillet"
+
+#: ecole/views_procedure.py:17
+msgctxt "شهر"
+msgid "غشت"
+msgstr "août"
+
+#: ecole/views_procedure.py:18
+msgctxt "شهر"
+msgid "شتنبر"
+msgstr "septembre"
+
+#: ecole/views_procedure.py:18
+msgctxt "شهر"
+msgid "أكتوبر"
+msgstr "octobre"
+
+#: ecole/views_procedure.py:18
+msgctxt "شهر"
+msgid "نونبر"
+msgstr "novembre"
+
+#: ecole/views_procedure.py:18
+msgctxt "شهر"
+msgid "دجنبر"
+msgstr "décembre"
+
+#: ecole/views_procedure.py:161
+msgctxt "مدة الغياب"
+msgid "أسبوع"
+msgstr "une semaine"
+
+#: ecole/views_procedure.py:161
+msgctxt "مدة الغياب"
+msgid "أسبوعين"
+msgstr "deux semaines"
+
+#: ecole/views_procedure.py:162
+msgctxt "مدة الغياب"
+msgid "3 أسابيع"
+msgstr "3 semaines"
+
+#: ecole/views_procedure.py:162
+msgctxt "مدة الغياب"
+msgid "المشطب عليهم"
+msgstr "Radiés"
+
+#: ecole/views_procedure.py:189 templates/rapport_absences.html:34
+msgid "المجموع"
+msgstr "Total"
+
+#: ecole/views_profs.py:32
+msgid "رقم التأجير مستعمل من قبل."
+msgstr "Ce PPR est déjà utilisé."
+
+#: ecole/views_profs.py:71
+#, python-format
+msgid "تمت إضافة الأستاذ. اسم المستخدم: %(u)s، كلمة المرور: %(m)s"
+msgstr "Professeur ajouté. Nom d'utilisateur : %(u)s, mot de passe : %(m)s"
+
+#: ecole/views_rapports.py:46 templates/rapports.html:16
+#: templates/statistiques.html:25
+msgid "التأخرات"
+msgstr "Retards"
+
+#: ecole/views_rapports.py:48 templates/rapports.html:21
+msgid "عدد التأخرات"
+msgstr "Nombre de retards"
+
+#: ecole/views_rapports.py:48 templates/rapports.html:21
+msgid "مجموع الدقائق"
+msgstr "Total des minutes"
+
+#: ecole/views_rapports.py:48 templates/eleves.html:31
+#: templates/rapports.html:18 templates/rapports.html:21
+#: templates/statistiques.html:26
+msgid "ساعات الغياب"
+msgstr "Heures d'absence"
+
+#: ecole/views_visages.py:30
+msgid "هذا الملف ليس صورة."
+msgstr "Ce fichier n'est pas une image."
+
+#: ecole/views_visages.py:31
+msgid "لا يظهر أي وجه في الصورة. صوّر الوجه من الأمام وفي ضوء جيد."
+msgstr ""
+"Aucun visage n'apparaît sur la photo. Photographiez le visage de face, avec "
+"un bon éclairage."
+
+#: ecole/views_visages.py:32
+msgid "الوجه بعيد جداً في الصورة: اقترب أكثر."
+msgstr "Le visage est trop loin sur la photo : rapprochez-vous."
+
+#: ecole/views_visages.py:33
+msgid "تظهر عدة وجوه في الصورة: يجب أن يظهر وجه واحد فقط."
+msgstr ""
+"Plusieurs visages apparaissent sur la photo : un seul visage doit "
+"apparaître."
+
+#: ecole/views_visages.py:34
+msgid "الصورة غير صالحة."
+msgstr "Photo non valide."
+
+#: ecole/views_visages.py:40
+msgid ""
+"مكتبة OpenCV غير مثبتة. في الحاسوب: pip install -r requirements.txt ثم أعد "
+"تشغيل الموقع."
+msgstr ""
+"La bibliothèque OpenCV n'est pas installée. Sur l'ordinateur : pip install "
+"-r requirements.txt puis relancez le site."
+
+#: ecole/views_visages.py:41
+#, python-format
+msgid "الملف %(nom)s غير موجود في المجلد modeles_visage (بجانب manage.py)."
+msgstr ""
+"Le fichier %(nom)s est introuvable dans le dossier modeles_visage (à côté de"
+" manage.py)."
+
+#: ecole/views_visages.py:115
+#, python-format
+msgid "لم تتم الإضافة: هذا الوجه مسجل من قبل باسم %(nom)s."
+msgstr "Photo non ajoutée : ce visage est déjà enregistré au nom de %(nom)s."
+
+#: ecole/views_visages.py:117 ecole/views_visages.py:153
+#, python-format
+msgid "%(nom)s: %(n)s صور على الأكثر. احذف صورة قبل إضافة أخرى."
+msgstr ""
+"%(nom)s : %(n)s photos au maximum. Supprimez une photo avant d'en ajouter "
+"une autre."
+
+#: ecole/views_visages.py:122
+#, python-format
+msgid ""
+"تمت إضافة الصورة، ولكنها لا تشبه الصور الأخرى لـ %(nom)s: تأكد أنها نفس "
+"الشخص."
+msgstr ""
+"Photo ajoutée, mais elle ne ressemble pas aux autres photos de %(nom)s : "
+"vérifiez qu'il s'agit de la même personne."
+
+#: ecole/views_visages.py:125
+#, python-format
+msgid ""
+"تمت إضافة الصورة، ولكن هذا الوجه يشبه %(autre)s: قد يخلط الجهاز بينهما."
+msgstr ""
+"Photo ajoutée, mais ce visage ressemble à %(autre)s : l'appareil pourrait "
+"les confondre."
+
+#: ecole/views_visages.py:127
+#, python-format
+msgid "تمت إضافة صورة الوجه: %(nom)s."
+msgstr "Photo du visage ajoutée : %(nom)s."
+
+#: ecole/views_visages.py:133
+#, python-format
+msgid "لم يتم التعرف على هذا الوجه (أقرب تشابه: %(s)s%%)."
+msgstr "Visage non reconnu (ressemblance la plus proche : %(s)s %%)."
+
+#: ecole/views_visages.py:139
+#, python-format
+msgid "تم التعرف على: %(nom)s. التشابه: %(s)s%%."
+msgstr "Reconnu : %(nom)s. Ressemblance : %(s)s %%."
+
+#: templates/_alertes_prof.html:6
+#, python-format
+msgid ""
+"لم تسجل حضورك (البصمة عند الباب) لحصة %(matiere)s مع %(classe)s يوم %(jour)s"
+" (%(debut)s–%(fin)s). تم إشعار أولياء الأمور بأن التلاميذ لم يدرسوا."
+msgstr ""
+"Vous n'avez pas enregistré votre présence (empreinte à la porte) pour la "
+"séance de %(matiere)s avec %(classe)s le %(jour)s (%(debut)s–%(fin)s). Les "
+"parents ont été informés que les élèves n'ont pas eu cours."
+
+#: templates/_alertes_prof.html:7
+#, python-format
+msgid "انتهى أجل 24 ساعة (%(l)s): توجه إلى الإدارة في أقرب وقت."
+msgstr ""
+"Le délai de 24 heures est dépassé (%(l)s) : présentez-vous à "
+"l'administration au plus vite."
+
+#: templates/_alertes_prof.html:8
+#, python-format
+msgid "توجه إلى الإدارة وقدّم مبرراً داخل 24 ساعة (قبل %(l)s)."
+msgstr ""
+"Présentez-vous à l'administration et donnez un justificatif dans les 24 "
+"heures (avant le %(l)s)."
+
+#: templates/_alertes_prof.html:9
+msgid "تم رفض الطلب السابق لهذا اليوم."
+msgstr "La demande précédente pour ce jour a été refusée."
+
+#: templates/_alertes_prof.html:11
+msgid "تقديم مبرر"
+msgstr "Donner un justificatif"
+
+#: templates/_assistant.html:3 templates/_assistant.html:4
+#: templates/_assistant.html:6
+msgid "المساعد"
+msgstr "Assistant"
+
+#: templates/_assistant.html:7
+msgid "محادثة جديدة"
+msgstr "Nouvelle conversation"
+
+#: templates/_assistant.html:8
+msgid "إغلاق"
+msgstr "Fermer"
+
+#: templates/_assistant.html:11
+msgid "مرحباً! أنا مساعد BioSchool ID. كيف يمكنني مساعدتك بخصوص أبنائك؟"
+msgstr ""
+"Bonjour ! Je suis l'assistant BioSchool ID. Comment puis-je vous aider au "
+"sujet de vos enfants ?"
+
+#: templates/_assistant.html:15
+msgid "ابني غاب، أين أرسل المبرر؟"
+msgstr "Mon enfant était absent, où envoyer le justificatif ?"
+
+#: templates/_assistant.html:16
+msgid "كم عدد غيابات ابني؟"
+msgstr "Combien d'absences a mon enfant ?"
+
+#: templates/_assistant.html:17
+msgid "ما هي حصص الغد؟"
+msgstr "Quels sont les cours de demain ?"
+
+#: templates/_assistant.html:18
+msgid "لماذا لا يُفتح الباب لابني؟"
+msgstr "Pourquoi la porte ne s'ouvre pas pour mon enfant ?"
+
+#: templates/_assistant.html:21
+msgid "اكتب سؤالك..."
+msgstr "Écrivez votre question..."
+
+#: templates/_assistant.html:22 templates/parent_enfant.html:39
+msgid "إرسال"
+msgstr "Envoyer"
+
+#: templates/_assistant.html:25
+msgid "المساعد يكتب..."
+msgstr "L'assistant écrit..."
+
+#: templates/_assistant.html:25
+msgid "تعذر الاتصال بالمساعد. حاول بعد قليل."
+msgstr "Impossible de joindre l'assistant. Réessayez dans un instant."
+
+#: templates/_porte.html:5 templates/_porte.html:12 templates/_porte.html:13
+msgid "فتح الباب"
+msgstr "Ouvrir la porte"
+
+#: templates/_porte.html:7
+msgid "الباب متصل"
+msgstr "Porte connectée"
+
+#: templates/_porte.html:7
+msgid "الباب غير متصل الآن"
+msgstr "Porte non connectée"
+
+#: templates/_porte.html:12
+msgid "اضغط مرة أخرى للتأكيد"
+msgstr "Appuyez encore pour confirmer"
+
+#: templates/_porte.html:17
+msgid "يُفتح القفل 5 ثوانٍ. يُسجَّل اسمك في سجل الباب."
+msgstr "La serrure s'ouvre 5 secondes. Votre nom est enregistré."
+
+#: templates/_porte.html:22
+msgid "آخر عمليات الفتح عن بعد"
+msgstr "Dernières ouvertures à distance"
+
+#: templates/_porte.html:26
+msgid "فُتح"
+msgstr "Ouverte"
+
+#: templates/_porte.html:26
+msgid "لم يصل الأمر"
+msgstr "Non reçue"
+
+#: templates/_porte.html:38
+msgid "تم فتح الباب."
+msgstr "La porte a été ouverte."
+
+#: templates/_porte.html:39
+msgid "لم يستلم الباب الأمر: تأكد أن الجهاز متصل بالشبكة."
+msgstr ""
+"La porte n'a pas reçu l'ordre : vérifiez que l'appareil est connecté au "
+"réseau."
+
+#: templates/_porte.html:40
+msgid "تعذر الاتصال بالموقع."
+msgstr "Impossible de joindre le site."
+
+#: templates/_vacances_a_venir.html:3 templates/vacances.html:7
+msgid "العطل المدرسية"
+msgstr "Vacances scolaires"
+
+#: templates/_vacances_a_venir.html:6 templates/vacances.html:17
+msgid "جارية"
+msgstr "En cours"
+
+#: templates/absences_profs.html:3 templates/absences_profs.html:4
+#: templates/absences_profs.html:7 templates/base.html:43
+msgid "غياب الأساتذة"
+msgstr "Absences des professeurs"
+
+#: templates/absences_profs.html:13 templates/dashboard.html:66
+#: templates/demandes.html:12 templates/justificatifs.html:13
+#: templates/procedure_absences.html:62
+msgid "الكل"
+msgstr "Tous"
+
+#: templates/absences_profs.html:16 templates/prof_absences.html:31
+#: templates/vacances.html:13
+msgid "المدة"
+msgstr "Période"
+
+#: templates/absences_profs.html:16 templates/prof_absences.html:31
+msgid "الأقسام المعنية"
+msgstr "Classes concernées"
+
+#: templates/absences_profs.html:16 templates/prof_absences.html:36
+msgid "الوثيقة"
+msgstr "Document"
+
+#: templates/absences_profs.html:16 templates/dashboard.html:40
+#: templates/demandes.html:18 templates/justificatifs.html:16
+#: templates/pointages.html:16 templates/presence_profs.html:30
+#: templates/procedure_absences.html:66 templates/prof_absences.html:31
+msgid "الحالة"
+msgstr "Statut"
+
+#: templates/absences_profs.html:21 templates/prof_absences.html:35
+#: templates/vacances.html:13
+msgid "عدد الأيام"
+msgstr "Nombre de jours"
+
+#: templates/absences_profs.html:24 templates/justificatifs.html:25
+msgid "فتح"
+msgstr "Ouvrir"
+
+#: templates/absences_profs.html:31 templates/justificatifs.html:34
+#: templates/procedure_absences.html:85
+msgid "ملاحظة (اختياري)"
+msgstr "Remarque (facultatif)"
+
+#: templates/absences_profs.html:33 templates/justificatifs.html:36
+msgid "قبول"
+msgstr "Accepter"
+
+#: templates/absences_profs.html:34 templates/base.html:92
+#: templates/demandes.html:33 templates/justificatifs.html:37
+msgid "رفض"
+msgstr "Refuser"
+
+#: templates/absences_profs.html:37 templates/demandes.html:35
+msgid "لا توجد أي طلبات هنا."
+msgstr "Aucune demande ici."
+
+#: templates/base.html:21 templates/landing.html:30
+msgid "فضاء الإدارة"
+msgstr "Espace administration"
+
+#: templates/base.html:21 templates/landing.html:40 templates/login.html:35
+#: templates/parent_accueil.html:4 templates/parent_enfant.html:4
+msgid "فضاء ولي الأمر"
+msgstr "Espace parent"
+
+#: templates/base.html:21 templates/landing.html:35 templates/login.html:33
+#: templates/prof_absences.html:4 templates/prof_accueil.html:4
+#: templates/prof_classe.html:4
+msgid "فضاء الأستاذ"
+msgstr "Espace professeur"
+
+#: templates/base.html:25
+msgid "الرئيسية"
+msgstr "Accueil"
+
+#: templates/base.html:26 templates/dashboard.html:3
+#: templates/dashboard.html:4
+msgid "لوحة التحكم"
+msgstr "Tableau de bord"
+
+#: templates/base.html:27 templates/base.html:80 templates/demandes.html:3
+#: templates/demandes.html:4 templates/demandes.html:7
+msgid "طلبات الباب"
+msgstr "Demandes à la porte"
+
+#: templates/base.html:28
+msgid "التدبير"
+msgstr "Gestion"
+
+#: templates/base.html:29 templates/classes.html:20 templates/classes.html:23
+#: templates/eleve_form.html:4 templates/eleves.html:3 templates/eleves.html:4
+#: templates/eleves.html:7 templates/empreintes.html:10
+#: templates/import_massar.html:4 templates/prof_accueil.html:30
+msgid "التلاميذ"
+msgstr "Élèves"
+
+#: templates/base.html:30 templates/classes.html:3 templates/classes.html:4
+#: templates/classes.html:6 templates/empreintes.html:4
+msgid "الأقسام"
+msgstr "Classes"
+
+#: templates/base.html:31 templates/codes.html:23 templates/codes.html:28
+#: templates/codes.html:66 templates/identifiants.html:14
+#: templates/identifiants.html:19 templates/identifiants_fiches.html:53
+#: templates/professeur_form.html:4 templates/professeurs.html:3
+#: templates/professeurs.html:4 templates/professeurs.html:6
+#: templates/visages.html:30 templates/visages.html:35
+msgid "الأساتذة"
+msgstr "Professeurs"
+
+#: templates/base.html:32 templates/visages.html:3 templates/visages.html:4
+#: templates/visages.html:29
+msgid "التعرف بالوجه"
+msgstr "Reconnaissance faciale"
+
+#: templates/base.html:33 templates/codes.html:3 templates/codes.html:4
+#: templates/codes.html:22
+msgid "الرموز السرية"
+msgstr "Codes secrets"
+
+#: templates/base.html:34 templates/identifiants.html:3
+#: templates/identifiants.html:4 templates/identifiants.html:13
+msgid "حسابات الدخول"
+msgstr "Comptes de connexion"
+
+#: templates/base.html:35 templates/emploi.html:3 templates/emploi.html:4
+#: templates/emploi.html:7 templates/parent_accueil.html:31
+#: templates/parent_enfant.html:13
+msgid "استعمال الزمن"
+msgstr "Emploi du temps"
+
+#: templates/base.html:36 templates/identifiants.html:14
+#: templates/identifiants_fiches.html:53 templates/parent_form.html:4
+#: templates/parents.html:3 templates/parents.html:4 templates/parents.html:6
+msgid "أولياء الأمور"
+msgstr "Parents"
+
+#: templates/base.html:37
+msgid "المتابعة"
+msgstr "Suivi"
+
+#: templates/base.html:38 templates/dashboard.html:38
+#: templates/pointages.html:3 templates/pointages.html:4
+#: templates/pointages.html:7
+msgid "سجل الدخول"
+msgstr "Registre des entrées"
+
+#: templates/base.html:39 templates/statistiques.html:3
+#: templates/statistiques.html:4 templates/statistiques.html:18
+msgid "الإحصائيات"
+msgstr "Statistiques"
+
+#: templates/base.html:40 templates/rapports.html:3 templates/rapports.html:4
+#: templates/rapports.html:7
+msgid "التقارير"
+msgstr "Rapports"
+
+#: templates/base.html:41 templates/justificatifs.html:3
+#: templates/justificatifs.html:4 templates/justificatifs.html:7
+msgid "المبررات"
+msgstr "Justificatifs"
+
+#: templates/base.html:44 templates/presence_profs.html:3
+#: templates/presence_profs.html:4 templates/presence_profs.html:7
+#: templates/statistiques.html:80
+msgid "حضور الأساتذة"
+msgstr "Présence des professeurs"
+
+#: templates/base.html:45 templates/vacances.html:3 templates/vacances.html:4
+msgid "العطل"
+msgstr "Vacances"
+
+#: templates/base.html:47 templates/base.html:50
+msgid "فضائي"
+msgstr "Mon espace"
+
+#: templates/base.html:48 templates/parent_accueil.html:3
+#: templates/parent_enfant.html:8
+msgid "أبنائي"
+msgstr "Mes enfants"
+
+#: templates/base.html:51 templates/prof_accueil.html:3
+#: templates/prof_classe.html:8
+msgid "أقسامي"
+msgstr "Mes classes"
+
+#: templates/base.html:52 templates/prof_absences.html:3
+#: templates/prof_absences.html:7
+msgid "طلبات الغياب"
+msgstr "Demandes d'absence"
+
+#: templates/base.html:59 templates/identifiants_fiches.html:62
+#: templates/justificatifs.html:16 templates/login.html:29
+#: templates/parents.html:10
+msgid "ولي الأمر"
+msgstr "Parent"
+
+#: templates/base.html:59 templates/identifiants_fiches.html:62
+msgid "أستاذ(ة)"
+msgstr "Professeur"
+
+#: templates/base.html:69
+msgid "خروج"
+msgstr "Déconnexion"
+
+#: templates/base.html:92 templates/dashboard.html:71
+#: templates/demandes.html:31 templates/eleves.html:45
+msgid "السماح"
+msgstr "Autoriser"
+
+#: templates/base.html:93
+msgid "تلميذ أمام الباب"
+msgstr "Élève devant la porte"
+
+#: templates/base.html:93
+#, python-format
+msgid "متأخر %%m دقيقة"
+msgstr "Retard de %%m min"
+
+#: templates/base.html:94
+#, python-format
+msgid "ممنوع: %%n ساعات غياب"
+msgstr "Bloqué : %%n h d'absence"
+
+#: templates/base.html:94 templates/dashboard.html:30
+msgid "لا أحد ينتظر أمام الباب."
+msgstr "Aucun élève devant la porte."
+
+#: templates/base.html:95
+msgid "لم يتم الإدلاء بالمبرر من طرف ولي الأمر"
+msgstr "Le parent n'a pas envoyé de justificatif"
+
+#: templates/base.html:96
+msgid "المبرر في انتظار المراجعة"
+msgstr "Justificatif en attente de vérification"
+
+#: templates/base.html:97
+msgid "المبرر مرفوض"
+msgstr "Justificatif refusé"
+
+#: templates/base.html:98
+msgid "أستاذ لم يحضر"
+msgstr "Professeur absent"
+
+#: templates/base.html:98
+#, python-format
+msgid "%%p لم يحضر لحصة %%m (%%d) مع %%c."
+msgstr "%%p n'est pas venu(e) au cours de %%m (%%d) avec %%c."
+
+#: templates/base.html:99
+#, python-format
+msgid "وصل على الساعة %%h."
+msgstr "Arrivé(e) à %%h."
+
+#: templates/base.html:99
+msgid "حسناً"
+msgstr "D'accord"
+
+#: templates/base.html:99 templates/codes.html:30 templates/demandes.html:9
+#: templates/identifiants.html:23 templates/pointages.html:9
+#: templates/presence_profs.html:10 templates/rapports.html:11
+#: templates/visages.html:37
+msgid "عرض"
+msgstr "Afficher"
+
+#: templates/base.html:100
+#, python-format
+msgid "%%s: يُفتح الباب."
+msgstr "%%s : porte ouverte."
+
+#: templates/base.html:100
+#, python-format
+msgid "%%s: يبقى الباب مغلقاً."
+msgstr "%%s : la porte reste fermée."
+
+#: templates/bientot.html:10
+msgid "هذه الصفحة في طور الإنجاز."
+msgstr "Cette page est en cours de réalisation."
+
+#: templates/classes.html:7 templates/dashboard.html:9 templates/eleves.html:9
+#: templates/import_massar.html:3
+msgid "استيراد من مسار"
+msgstr "Importer depuis Massar"
+
+#: templates/classes.html:11 templates/emploi.html:30
+#: templates/parents.html:25 templates/professeurs.html:26
+msgid "إضافة"
+msgstr "Ajouter"
+
+#: templates/classes.html:22 templates/empreintes.html:3
+#: templates/empreintes.html:7 templates/import_massar.html:27
+msgid "أرقام البصمات"
+msgstr "Empreintes"
+
+#: templates/classes.html:27
+msgid "لا يوجد أي قسم."
+msgstr "Aucune classe."
+
+#: templates/codes.html:23
+#, python-format
+msgid "عدد الأساتذة: %(n)s"
+msgstr "Nombre de professeurs : %(n)s"
+
+#: templates/codes.html:23
+#, python-format
+msgid "عدد التلاميذ: %(n)s"
+msgstr "Nombre d'élèves : %(n)s"
+
+#: templates/codes.html:32
+msgid "طباعة ورقة لكل أستاذ"
+msgstr "Imprimer une fiche par professeur"
+
+#: templates/codes.html:32
+msgid "طباعة ورقة لكل تلميذ"
+msgstr "Imprimer une fiche par élève"
+
+#: templates/codes.html:38
+msgid ""
+"كل أستاذ عنده رمز سري من 6 أرقام. يكتبه في شاشة الباب فيُفتح له الباب "
+"دائماً."
+msgstr ""
+"Chaque professeur a un code secret à 6 chiffres. Il le tape sur l'écran de "
+"la porte et la porte s'ouvre toujours."
+
+#: templates/codes.html:38
+msgid ""
+"كل تلميذ عنده رمز سري من 6 أرقام. يكتبه في شاشة الباب إذا لم تعمل البصمة ولا"
+" الوجه، والحضور يُسجَّل بنفس القواعد."
+msgstr ""
+"Chaque élève a un code secret à 6 chiffres. Il le tape sur l'écran de la "
+"porte si l'empreinte et le visage ne marchent pas ; la présence est "
+"enregistrée avec les mêmes règles."
+
+#: templates/codes.html:40
+msgid ""
+"أعطِ كل تلميذ رمزه وحده: من يعرف رمز تلميذ آخر يستطيع تسجيل الحضور مكانه. "
+"إذا عرفه أحد، اضغط «رمز جديد»."
+msgstr ""
+"Donnez à chaque élève son code en privé : qui connaît le code d'un autre "
+"élève peut pointer à sa place. Si quelqu'un l'a vu, cliquez sur « Nouveau "
+"code »."
+
+#: templates/codes.html:44 templates/eleves.html:30
+#: templates/empreintes.html:17 templates/identifiants.html:54
+#: templates/visages.html:69
+msgid "الاسم الكامل"
+msgstr "Nom complet"
+
+#: templates/codes.html:54
+msgid "إعطاء رمز سري جديد لهذا الأستاذ؟ الرمز القديم لن يعمل."
+msgstr ""
+"Donner un nouveau code secret à ce professeur ? L'ancien code ne marchera "
+"plus."
+
+#: templates/codes.html:54
+msgid "إعطاء رمز سري جديد لهذا التلميذ؟ الرمز القديم لن يعمل."
+msgstr ""
+"Donner un nouveau code secret à cet élève ? L'ancien code ne marchera plus."
+
+#: templates/codes.html:56
+msgid "رمز جديد"
+msgstr "Nouveau code"
+
+#: templates/codes.html:60 templates/identifiants.html:75
+#: templates/professeurs.html:19 templates/visages.html:94
+msgid "لا يوجد أي أستاذ."
+msgstr "Aucun professeur."
+
+#: templates/codes.html:60 templates/eleves.html:52
+#: templates/empreintes.html:26 templates/prof_classe.html:34
+#: templates/visages.html:94
+msgid "لا يوجد أي تلميذ."
+msgstr "Aucun élève."
+
+#: templates/codes.html:67
+msgid "الرمز السري للباب: لا تعطه لأحد."
+msgstr "Code secret de la porte : ne le donne à personne."
+
+#: templates/dashboard.html:7 templates/parent_accueil.html:8
+#: templates/prof_accueil.html:8
+msgid "مرحباً"
+msgstr "Bienvenue"
+
+#: templates/dashboard.html:10 templates/eleve_form.html:3
+#: templates/eleve_form.html:6 templates/eleves.html:10
+msgid "إضافة تلميذ"
+msgstr "Ajouter un élève"
+
+#: templates/dashboard.html:14 templates/prof_accueil.html:35
+#: templates/prof_classe.html:11
+msgid "الحاضرون"
+msgstr "Présents"
+
+#: templates/dashboard.html:15 templates/prof_accueil.html:36
+#: templates/prof_classe.html:12
+msgid "الغائبون"
+msgstr "Absents"
+
+#: templates/dashboard.html:16 templates/prof_accueil.html:37
+#: templates/prof_classe.html:13
+msgid "المتأخرون"
+msgstr "En retard"
+
+#: templates/dashboard.html:17
+msgid "الممنوعون (3 ساعات غياب)"
+msgstr "Bloqués (3 h d'absence)"
+
+#: templates/dashboard.html:23
+msgid "أمام الباب الآن"
+msgstr "Devant la porte"
+
+#: templates/dashboard.html:24
+msgid "كل الطلبات"
+msgstr "Toutes les demandes"
+
+#: templates/dashboard.html:37
+msgid "آخر عمليات الدخول"
+msgstr "Dernières entrées"
+
+#: templates/dashboard.html:40 templates/demandes.html:18
+#: templates/emploi.html:16 templates/parent_enfant.html:15
+#: templates/pointages.html:16
+msgid "الساعة"
+msgstr "Heure"
+
+#: templates/dashboard.html:46 templates/demandes.html:24
+#: templates/pointages.html:21
+#, python-format
+msgid "متأخر %(m)s دقيقة"
+msgstr "Retard de %(m)s min"
+
+#: templates/dashboard.html:47 templates/pointages.html:22
+#: templates/statistiques.html:78
+msgid "في الوقت"
+msgstr "À l'heure"
+
+#: templates/dashboard.html:49
+msgid "لم يُسجَّل أي دخول اليوم."
+msgstr "Aucune entrée aujourd'hui."
+
+#: templates/dashboard.html:59
+msgid "نسبة الغياب حسب القسم (آخر 30 يوماً)"
+msgstr "Taux d'absence par classe (30 derniers jours)"
+
+#: templates/dashboard.html:65
+msgid "ممنوعون من الدخول"
+msgstr "Entrée bloquée"
+
+#: templates/dashboard.html:69 templates/demandes.html:23
+#: templates/justificatifs.html:22
+#, python-format
+msgid "%(n)s ساعات غياب"
+msgstr "%(n)s h d'absence"
+
+#: templates/dashboard.html:74
+msgid "لا يوجد أي تلميذ ممنوع."
+msgstr "Aucun élève bloqué."
+
+#: templates/eleve_form.html:3 templates/eleve_form.html:6
+msgid "تعديل تلميذ"
+msgstr "Modifier un élève"
+
+#: templates/eleve_form.html:11 templates/empreintes.html:30
+#: templates/mot_de_passe.html:16 templates/parent_form.html:9
+#: templates/professeur_form.html:9 templates/vacances.html:36
+msgid "حفظ"
+msgstr "Enregistrer"
+
+#: templates/eleve_form.html:12 templates/parent_form.html:10
+#: templates/professeur_form.html:10 templates/vacances.html:37
+msgid "إلغاء"
+msgstr "Annuler"
+
+#: templates/eleves.html:7
+msgid "العدد"
+msgstr "Nombre"
+
+#: templates/eleves.html:15
+#, python-format
+msgid "%(n)s تلميذ بدون رقم بصمة: لن يُفتح لهم الباب."
+msgstr ""
+"%(n)s élèves sans n° d'empreinte : la porte ne s'ouvrira pas pour eux."
+
+#: templates/eleves.html:16
+msgid "أضف الأرقام من صفحة الأقسام (زر «أرقام البصمات»)."
+msgstr "Ajoutez les numéros depuis la page Classes (bouton « Empreintes »)."
+
+#: templates/eleves.html:20
+msgid "بحث بالاسم أو رقم مسار…"
+msgstr "Rechercher par nom ou code Massar…"
+
+#: templates/eleves.html:22 templates/procedure_absences.html:32
+msgid "كل الأقسام"
+msgstr "Toutes les classes"
+
+#: templates/eleves.html:26
+msgid "الممنوعون فقط"
+msgstr "Bloqués seulement"
+
+#: templates/eleves.html:27
+msgid "بحث"
+msgstr "Rechercher"
+
+#: templates/eleves.html:39 templates/identifiants.html:63
+#: templates/parents.html:15 templates/professeurs.html:15
+msgid "بدون"
+msgstr "Aucun"
+
+#: templates/eleves.html:40 templates/parent_accueil.html:27
+#: templates/parent_enfant.html:35 templates/prof_classe.html:31
+#, python-format
+msgid "ممنوع: %(n)s ساعات غياب"
+msgstr "Bloqué : %(n)s h d'absence"
+
+#: templates/eleves.html:47
+msgid "تأكيد الحذف؟"
+msgstr "Confirmer la suppression ?"
+
+#: templates/emploi.html:16 templates/parent_enfant.html:15
+#: templates/prof_accueil.html:19
+msgid "القاعة"
+msgstr "Salle"
+
+#: templates/emploi.html:22 templates/parent_enfant.html:22
+msgid "لا توجد أي حصة لهذا القسم."
+msgstr "Aucune séance pour cette classe."
+
+#: templates/emploi.html:28
+msgid "إضافة حصة"
+msgstr "Ajouter une séance"
+
+#: templates/empreintes.html:8
+#, python-format
+msgid "%(n)s تلميذ بدون رقم."
+msgstr "%(n)s élèves sans numéro."
+
+#: templates/empreintes.html:9
+#, python-format
+msgid "أول رقم متاح: %(p)s"
+msgstr "Premier numéro libre : %(p)s"
+
+#: templates/empreintes.html:14
+msgid "ترقيم تلقائي للفارغين"
+msgstr "Numéroter les vides automatiquement"
+
+#: templates/identifiants.html:15
+#, python-format
+msgid "عدد الحسابات: %(n)s"
+msgstr "Nombre de comptes : %(n)s"
+
+#: templates/identifiants.html:18
+msgid "الحسابات"
+msgstr "Comptes"
+
+#: templates/identifiants.html:20
+msgid "أولياء الأمور: كل الأقسام"
+msgstr "Parents : toutes les classes"
+
+#: templates/identifiants.html:21
+#, python-format
+msgid "أولياء الأمور: %(c)s"
+msgstr "Parents : %(c)s"
+
+#: templates/identifiants.html:26
+#, python-format
+msgid "طباعة ورقة لكل واحد (%(n)s)"
+msgstr "Imprimer une fiche par compte (%(n)s)"
+
+#: templates/identifiants.html:28
+#, python-format
+msgid ""
+"إنشاء كلمة مرور جديدة لـ %(n)s حساب كلمة مرورهم غير معروفة؟ كلمات المرور "
+"القديمة لهذه الحسابات لن تعمل."
+msgstr ""
+"Créer un nouveau mot de passe pour %(n)s compte(s) dont le mot de passe est "
+"inconnu ? Leurs anciens mots de passe ne marcheront plus."
+
+#: templates/identifiants.html:31
+#, python-format
+msgid "كلمات مرور للحسابات الناقصة (%(n)s)"
+msgstr "Mots de passe pour les comptes manquants (%(n)s)"
+
+#: templates/identifiants.html:38
+msgid ""
+"يدخل كل أستاذ وكل ولي أمر إلى الموقع أو إلى تطبيق الهاتف باسم المستخدم وكلمة"
+" المرور. اطبع ورقة لكل واحد وسلّمها له يداً بيد."
+msgstr ""
+"Chaque professeur et chaque parent se connecte au site ou à l'application "
+"mobile avec son nom d'utilisateur et son mot de passe. Imprimez une fiche "
+"pour chacun et remettez-la-lui en main propre."
+
+#: templates/identifiants.html:40
+msgid ""
+"«غير معروفة»: الحسابات التي أُنشئت قبل هذه الصفحة (أو غُيّرت كلمة مرورها من "
+"صفحة admin) لا تُحفظ كلمة مرورها. اضغط «كلمة مرور جديدة» ثم اطبع الورقة."
+msgstr ""
+"« Inconnu » : les comptes créés avant cette page (ou dont le mot de passe a "
+"été changé dans la page admin) n'ont pas de mot de passe enregistré. Cliquez"
+" sur « Nouveau mot de passe » puis imprimez la fiche."
+
+#: templates/identifiants.html:41
+msgid ""
+"«اختارها صاحب الحساب»: غيّرها بنفسه، فلا تحتاج ورقة. إذا نسيها، أعطه كلمة "
+"مرور جديدة."
+msgstr ""
+"« Choisi par le titulaire » : il l'a changé lui-même, aucune fiche n'est "
+"nécessaire. S'il l'oublie, donnez-lui un nouveau mot de passe."
+
+#: templates/identifiants.html:43
+msgid ""
+"هذه الصفحة للإدارة فقط. لا تترك الأوراق في مكان يراها فيه الآخرون، وأعطِ "
+"كلمة مرور جديدة لكل من ضاعت ورقته."
+msgstr ""
+"Cette page est réservée à l'administration. Ne laissez pas les fiches à la "
+"vue de tous, et donnez un nouveau mot de passe à quiconque a perdu sa fiche."
+
+#: templates/identifiants.html:50
+msgid "إظهار كلمات المرور"
+msgstr "Afficher les mots de passe"
+
+#: templates/identifiants.html:62
+msgid "حساب موقوف"
+msgstr "Compte désactivé"
+
+#: templates/identifiants.html:65
+msgid "إذا نسيها، أعطه كلمة مرور جديدة."
+msgstr "S'il l'oublie, donnez-lui un nouveau mot de passe."
+
+#: templates/identifiants.html:65
+msgid "اختارها صاحب الحساب"
+msgstr "Choisi par le titulaire"
+
+#: templates/identifiants.html:65
+msgid "غير معروفة"
+msgstr "Inconnu"
+
+#: templates/identifiants.html:67
+msgid "طباعة الورقة"
+msgstr "Imprimer la fiche"
+
+#: templates/identifiants.html:69
+msgid "إعطاء كلمة مرور جديدة لهذا الحساب؟ كلمة المرور القديمة لن تعمل."
+msgstr ""
+"Donner un nouveau mot de passe à ce compte ? L'ancien mot de passe ne "
+"marchera plus."
+
+#: templates/identifiants.html:71
+msgid "كلمة مرور جديدة"
+msgstr "Nouveau mot de passe"
+
+#: templates/identifiants.html:75 templates/parents.html:18
+msgid "لا يوجد أي ولي أمر."
+msgstr "Aucun parent."
+
+#: templates/identifiants_fiches.html:7 templates/identifiants_fiches.html:52
+msgid "أوراق الدخول"
+msgstr "Fiches de connexion"
+
+#: templates/identifiants_fiches.html:55 templates/rapport_absences.html:23
+msgid "طباعة"
+msgstr "Imprimer"
+
+#: templates/identifiants_fiches.html:57
+#, python-format
+msgid ""
+"حساب واحد بدون ورقة لأن كلمة مروره غير معروفة: أعطه كلمة مرور جديدة في صفحة "
+"«حسابات الدخول»."
+msgid_plural ""
+"%(n)s حسابات بدون ورقة لأن كلمات مرورها غير معروفة: أعطها كلمات مرور جديدة "
+"في صفحة «حسابات الدخول»."
+msgstr[0] ""
+"Un compte sans fiche, car son mot de passe est inconnu : donnez-lui un "
+"nouveau mot de passe dans la page « Comptes de connexion »."
+msgstr[1] ""
+"%(n)s comptes sans fiche, car leurs mots de passe sont inconnus : donnez-"
+"leur de nouveaux mots de passe dans la page « Comptes de connexion »."
+
+#: templates/identifiants_fiches.html:69
+msgid "الدخول من الموقع:"
+msgstr "Connexion sur le site :"
+
+#: templates/identifiants_fiches.html:69
+msgid "أو من تطبيق الهاتف BioSchool ID بنفس الحساب."
+msgstr "Ou avec l'application mobile BioSchool ID, avec le même compte."
+
+#: templates/identifiants_fiches.html:70
+msgid ""
+"احتفظ بهذه الورقة ولا تعطِ كلمة المرور لأحد. إذا ضاعت، اطلب كلمة مرور جديدة "
+"من الإدارة."
+msgstr ""
+"Gardez cette fiche et ne donnez votre mot de passe à personne. En cas de "
+"perte, demandez un nouveau mot de passe à l'administration."
+
+#: templates/identifiants_fiches.html:73
+msgid ""
+"لا توجد أي ورقة للطباعة: كلمات المرور غير معروفة. أعطِ كلمات مرور جديدة في "
+"صفحة «حسابات الدخول»."
+msgstr ""
+"Aucune fiche à imprimer : les mots de passe sont inconnus. Donnez de "
+"nouveaux mots de passe dans la page « Comptes de connexion »."
+
+#: templates/import_massar.html:6
+msgid "استيراد قسم من مسار"
+msgstr "Importer une classe depuis Massar"
+
+#: templates/import_massar.html:12
+msgid "اختر ملف Excel أو اسحبه إلى هنا"
+msgstr "Choisissez un fichier Excel ou glissez-le ici"
+
+#: templates/import_massar.html:19
+msgid "استيراد"
+msgstr "Importer"
+
+#: templates/import_massar.html:23
+msgid "كيف؟"
+msgstr "Comment ?"
+
+#: templates/import_massar.html:25
+msgid "من مسار"
+msgstr "De Massar"
+
+#: templates/import_massar.html:25
+msgid "صدّر لائحة القسم (ملف Excel)، كما تفعل لإدخال النقط."
+msgstr ""
+"Exportez la liste de la classe (Excel), comme pour la saisie des notes."
+
+#: templates/import_massar.html:26
+msgid "هنا"
+msgstr "Ici"
+
+#: templates/import_massar.html:26
+msgid "التلاميذ الجدد يُضافون، والموجودون يُحدَّثون. رقم البصمة لا يتغير."
+msgstr ""
+"Les nouveaux élèves sont ajoutés, les autres mis à jour. Le n° d'empreinte "
+"ne change pas."
+
+#: templates/import_massar.html:27
+msgid "بعد الاستيراد تفتح صفحة القسم لتضع رقم البصمة لكل تلميذ."
+msgstr "Après l'import, la page de la classe s'ouvre pour les n° d'empreinte."
+
+#: templates/justificatifs.html:16 templates/procedure_absences.html:66
+#: templates/rapport_absences.html:54
+msgid "التاريخ"
+msgstr "Date"
+
+#: templates/justificatifs.html:20
+#, python-format
+msgid "داخل الأجل (%(n)s يوم)"
+msgstr "Dans le délai (%(n)s j)"
+
+#: templates/justificatifs.html:21
+#, python-format
+msgid "الأجل: %(m)s أيام من أول غياب. يمكن استثنائياً قبول شهادة طبية."
+msgstr ""
+"Délai : %(m)s jours après la première absence. Un certificat médical peut "
+"être accepté à titre exceptionnel."
+
+#: templates/justificatifs.html:21
+#, python-format
+msgid "خارج الأجل (%(n)s يوم)"
+msgstr "Hors délai (%(n)s j)"
+
+#: templates/justificatifs.html:40
+msgid "لا توجد أي مبررات هنا."
+msgstr "Aucun justificatif ici."
+
+#: templates/landing.html:26 templates/pointages.html:12
+msgid "الحضور"
+msgstr "La présence"
+
+#: templates/landing.html:26
+msgid "بالبصمة"
+msgstr "par empreinte"
+
+#: templates/landing.html:31 templates/landing.html:36
+#: templates/landing.html:41
+msgid "الدخول"
+msgstr "Entrées"
+
+#: templates/login.html:12 templates/login.html:31
+msgid "تسجيل الدخول"
+msgstr "Connexion"
+
+#: templates/login.html:24
+msgid "الرجوع"
+msgstr "Retour"
+
+#: templates/login.html:26
+msgid "الفضاء"
+msgstr "Espace"
+
+#: templates/login.html:33 templates/login.html:35
+msgid "هذه الصفحة خاصة بالإدارة."
+msgstr "Cette page est réservée à l'administration."
+
+#: templates/login.html:37
+msgid "اسم المستخدم أو كلمة المرور غير صحيحة."
+msgstr "Nom d'utilisateur ou mot de passe incorrect."
+
+#: templates/mot_de_passe.html:8
+msgid ""
+"اختر كلمة مرور لا يعرفها غيرك. بعد التغيير، يجب الدخول من جديد في الهواتف "
+"والحواسيب الأخرى."
+msgstr ""
+"Choisissez un mot de passe que vous seul connaissez. Après le changement, il"
+" faudra se reconnecter sur les autres téléphones et ordinateurs."
+
+#: templates/mot_de_passe.html:18
+msgid "إذا نسيت كلمة المرور، تواصل مع إدارة المؤسسة لتعطيك كلمة مرور جديدة."
+msgstr ""
+"Si vous oubliez votre mot de passe, contactez l'administration de "
+"l'établissement pour en obtenir un nouveau."
+
+#: templates/parent_accueil.html:13
+#, python-format
+msgid ""
+"بلغ %(n)s ساعات غياب. لن يُفتح له الباب حتى ترسل مبرراً وتقبله الإدارة."
+msgstr ""
+"A atteint %(n)s absences. La porte ne s'ouvrira pas tant que vous n'aurez "
+"pas envoyé un justificatif accepté par l'administration."
+
+#: templates/parent_accueil.html:14 templates/parent_accueil.html:57
+#: templates/parent_accueil.html:74
+msgid "إرسال مبرر"
+msgstr "Envoyer un justificatif"
+
+#: templates/parent_accueil.html:23 templates/prof_accueil.html:31
+msgid "التفاصيل"
+msgstr "Détails"
+
+#: templates/parent_accueil.html:28 templates/parent_enfant.html:36
+msgid "ساعات الغياب الحالية"
+msgstr "Heures d'absence actuelles"
+
+#: templates/parent_accueil.html:29 templates/prof_classe.html:21
+msgid "منذ بداية السنة"
+msgstr "Depuis le début de l'année"
+
+#: templates/parent_accueil.html:59
+msgid "الحصص التي لن تُدرَّس:"
+msgstr "Séances qui n'auront pas lieu :"
+
+#: templates/parent_accueil.html:70
+msgid "ممنوع من الدخول"
+msgstr "Entrée bloquée"
+
+#: templates/parent_accueil.html:75
+msgid "إنذار"
+msgstr "Avertissement"
+
+#: templates/parent_accueil.html:85
+msgid "لا توجد إشعارات."
+msgstr "Aucune notification."
+
+#: templates/parent_enfant.html:28
+msgid "الغياب (منذ بداية السنة)"
+msgstr "Absences (depuis le début de l'année)"
+
+#: templates/parent_enfant.html:29
+#, python-format
+msgid "%(h)s س"
+msgstr "%(h)s h"
+
+#: templates/parent_enfant.html:29 templates/statistiques.html:82
+msgid "لا يوجد أي غياب."
+msgstr "Aucune absence."
+
+#: templates/parent_enfant.html:34
+msgid "المبرر"
+msgstr "Justificatif"
+
+#: templates/parent_enfant.html:41
+msgid "تم إرسال المبرر، والإدارة تراجعه."
+msgstr "Le justificatif a été envoyé, l'administration l'examine."
+
+#: templates/parent_enfant.html:45
+msgid "المبررات المرسلة"
+msgstr "Justificatifs envoyés"
+
+#: templates/parent_enfant.html:54
+msgid "لا شيء."
+msgstr "Rien."
+
+#: templates/parent_form.html:3 templates/parent_form.html:6
+msgid "تعديل ولي أمر"
+msgstr "Modifier un parent"
+
+#: templates/parents.html:7 templates/professeurs.html:7
+msgid "طباعة الحسابات (اسم المستخدم وكلمة المرور)"
+msgstr "Imprimer les comptes (nom d'utilisateur et mot de passe)"
+
+#: templates/parents.html:23
+msgid "إضافة ولي أمر"
+msgstr "Ajouter un parent"
+
+#: templates/pointages.html:13
+msgid "التأخر"
+msgstr "Retards"
+
+#: templates/pointages.html:24
+msgid "لم يُسجَّل أي دخول في هذا اليوم."
+msgstr "Aucune entrée ce jour-là."
+
+#: templates/presence_profs.html:14 templates/prof_accueil.html:14
+#, python-format
+msgid "عطلة: %(t)s. لا توجد دراسة هذا اليوم."
+msgstr "Vacances : %(t)s. Pas de cours ce jour-là."
+
+#: templates/presence_profs.html:18
+msgid ""
+"يُسجَّل حضور الأستاذ عندما يفتح الباب (البصمة، الرمز السري أو الوجه). إذا "
+"مرت 15 دقيقة على بداية الحصة ولم يحضر، يصل إشعار للإدارة ولأولياء أمور "
+"تلاميذ القسم، وللأستاذ ليقدم مبرراً داخل 24 ساعة. تلك الحصة لا يُسجَّل فيها "
+"التلاميذ غائبين. إذا لم يُفتح الباب طوال اليوم يبقى النظام متوقفاً."
+msgstr ""
+"La présence du professeur est enregistrée quand il ouvre la porte "
+"(empreinte, code ou visage). S'il n'est pas là 15 minutes après le début de "
+"la séance, l'administration et les parents de la classe sont prévenus, ainsi"
+" que le professeur, qui doit se justifier dans les 24 heures. Pendant cette "
+"séance, les élèves ne sont pas comptés absents. Si la porte n'est ouverte "
+"par personne de la journée, le système reste à l'arrêt."
+
+#: templates/presence_profs.html:20 templates/presence_profs.html:40
+#: templates/prof_classe.html:25
+msgid "حاضر"
+msgstr "Présent"
+
+#: templates/presence_profs.html:21 templates/presence_profs.html:41
+#: templates/prof_classe.html:26 templates/statistiques.html:78
+msgid "متأخر"
+msgstr "En retard"
+
+#: templates/presence_profs.html:22 templates/presence_profs.html:42
+msgid "لم يحضر"
+msgstr "Absent"
+
+#: templates/presence_profs.html:23 templates/presence_profs.html:43
+msgid "غياب مقبول"
+msgstr "Absence acceptée"
+
+#: templates/presence_profs.html:29
+msgid "الحصة"
+msgstr "Séance"
+
+#: templates/presence_profs.html:30
+msgid "الوصول"
+msgstr "Arrivée"
+
+#: templates/presence_profs.html:44
+msgid "عطلة"
+msgstr "Vacances"
+
+#: templates/presence_profs.html:45
+msgid "لم تبدأ بعد"
+msgstr "Pas encore commencée"
+
+#: templates/presence_profs.html:46
+msgid "تم إشعار أولياء الأمور والأستاذ"
+msgstr "Parents et professeur prévenus"
+
+#: templates/presence_profs.html:49 templates/procedure_absences.html:48
+#: templates/procedure_absences.html:75
+msgid "مبرر في الانتظار"
+msgstr "Justificatif en attente"
+
+#: templates/presence_profs.html:50
+#, python-format
+msgid "بدون مبرر (الأجل: %(l)s)"
+msgstr "Sans justificatif (délai : %(l)s)"
+
+#: templates/presence_profs.html:51
+msgid "بدون مبرر – انتهى أجل 24 ساعة"
+msgstr "Sans justificatif – délai de 24 h dépassé"
+
+#: templates/presence_profs.html:52
+msgid "(أُرسل بعد الأجل)"
+msgstr "(envoyé après le délai)"
+
+#: templates/presence_profs.html:58
+msgid "لا توجد حصص في هذا اليوم."
+msgstr "Aucune séance ce jour-là."
+
+#: templates/presence_profs.html:63
+msgid "دخول الأساتذة من الباب"
+msgstr "Entrées des professeurs par la porte"
+
+#: templates/presence_profs.html:65
+msgid "لم يدخل أي أستاذ في هذا اليوم."
+msgstr "Aucun professeur n'est entré ce jour-là."
+
+#: templates/procedure_absences.html:7
+msgid "مسطرة معالجة الغياب غير المبرر"
+msgstr "Procédure de traitement des absences non justifiées"
+
+#: templates/procedure_absences.html:8
+msgid ""
+"حسب دليل الحياة المدرسية (2008، ص 98-101). يُحسب الغياب غير المبرر بالأيام "
+"منذ آخر مبرر مقبول: يوم كامل = 1، صباح أو مساء كامل = نصف يوم. «الأسبوع» = "
+"عدد أيام الدراسة في الأسبوع حسب استعمال زمن القسم."
+msgstr ""
+"Selon le Guide de la vie scolaire (2008, p. 98-101). Les absences non "
+"justifiées sont comptées en jours depuis le dernier justificatif accepté : "
+"journée entière = 1, matinée ou après-midi entier = une demi-journée. « "
+"Semaine » = nombre de jours de cours par semaine selon l'emploi du temps de "
+"la classe."
+
+#: templates/procedure_absences.html:9
+msgid "التقرير الشهري"
+msgstr "Rapport mensuel"
+
+#: templates/procedure_absences.html:13
+msgid "المرجع: الإجراءات حسب مدة الغياب"
+msgstr "Référence : mesures selon la durée de l'absence"
+
+#: templates/procedure_absences.html:15
+msgid "مدة الغياب غير المبرر"
+msgstr "Durée de l'absence non justifiée"
+
+#: templates/procedure_absences.html:15
+msgid "الإجراء"
+msgstr "Mesure"
+
+#: templates/procedure_absences.html:17
+msgid "يوم واحد (متقطع أو متصل)"
+msgstr "Un jour (discontinu ou continu)"
+
+#: templates/procedure_absences.html:17
+msgid "التوعية والتنبيه، يستأنف التلميذ الدراسة بعد التبرير، إخبار ولي الأمر."
+msgstr ""
+"Sensibilisation et avertissement ; l'élève reprend les cours après "
+"justification ; information du parent."
+
+#: templates/procedure_absences.html:18
+msgid "يومان"
+msgstr "Deux jours"
+
+#: templates/procedure_absences.html:18
+msgid ""
+"البحث في الأسباب وتتبعها من طرف أحد الأطر، واستدعاء ولي الأمر. عند التكرار: "
+"استدعاء ولي الأمر من جديد والتوقيع على التزام كتابي."
+msgstr ""
+"Recherche des causes et suivi par un cadre, convocation du parent. En cas de"
+" récidive : nouvelle convocation du parent et signature d'un engagement "
+"écrit."
+
+#: templates/procedure_absences.html:19
+msgid "أسبوع (متقطع أو متصل)"
+msgstr "Une semaine (discontinue ou continue)"
+
+#: templates/procedure_absences.html:19
+msgid ""
+"لجنة تتبع الغياب تلتقي التلميذ وولي أمره، ورسالة عادية إلى ولي الأمر. إذا "
+"رجع قبل اليوم العاشر: إنذار وخصم 5 نقط من نقطة المواظبة والسلوك."
+msgstr ""
+"La commission de suivi des absences reçoit l'élève et son parent, et une "
+"lettre simple est envoyée au parent. S'il revient avant le dixième jour : "
+"avertissement et retrait de 5 points de la note d'assiduité et de conduite."
+
+#: templates/procedure_absences.html:20
+msgid "أسبوعان"
+msgstr "Deux semaines"
+
+#: templates/procedure_absences.html:20
+msgid "رسالة تذكيرية. إذا رجع قبل نهاية الأسبوع الثالث: توبيخ وخصم 10 نقط."
+msgstr ""
+"Lettre de rappel. S'il revient avant la fin de la troisième semaine : blâme "
+"et retrait de 10 points."
+
+#: templates/procedure_absences.html:21
+msgid "3 أسابيع متصلة"
+msgstr "3 semaines consécutives"
+
+#: templates/procedure_absences.html:21
+msgid ""
+"اجتماع لجنة تتبع الغياب، ورسالة مضمونة تنذر بالتشطيب إذا لم يلتحق التلميذ "
+"خلال أسبوع."
+msgstr ""
+"Réunion de la commission de suivi des absences, et lettre recommandée "
+"avertissant de la radiation si l'élève ne revient pas dans la semaine."
+
+#: templates/procedure_absences.html:22
+msgid "شهر"
+msgstr "Un mois"
+
+#: templates/procedure_absences.html:22
+msgid ""
+"رسالة مضمونة تخبر بالتشطيب. يصبح نهائياً بقرار مجلس القسم في آخر السنة، "
+"ويمكن التراجع عنه."
+msgstr ""
+"Lettre recommandée annonçant la radiation. Elle devient définitive par "
+"décision du conseil de classe en fin d'année, et peut être annulée."
+
+#: templates/procedure_absences.html:23
+msgid "الغياب المبرر"
+msgstr "Absence justifiée"
+
+#: templates/procedure_absences.html:23
+msgid ""
+"يُبرَّر خلال الأيام الثلاثة الأولى من وقوعه. يمكن للإدارة استثنائياً قبول "
+"شهادة طبية بعد هذا الأجل. ويُطلب الإدلاء بشهادة طبية لاستئناف الدراسة بعد "
+"مرض معدٍ."
+msgstr ""
+"Elle est justifiée dans les trois premiers jours. L'administration peut "
+"exceptionnellement accepter un certificat médical après ce délai. Un "
+"certificat médical est exigé pour reprendre les cours après une maladie "
+"contagieuse."
+
+#: templates/procedure_absences.html:26
+msgid ""
+"تُحفظ جميع المراسلات في الملف المدرسي للتلميذ. قبول مبرر يلغي المراحل التي "
+"لم تُنجز بعد لنفس الفترة."
+msgstr ""
+"Tous les courriers sont conservés dans le dossier scolaire de l'élève. "
+"Accepter un justificatif annule les mesures non encore réalisées pour la "
+"même période."
+
+#: templates/procedure_absences.html:39
+msgid "تتبع التلاميذ (الفترة الحالية)"
+msgstr "Suivi des élèves (période en cours)"
+
+#: templates/procedure_absences.html:41
+msgid "أيام الغياب غير المبرر"
+msgstr "Jours d'absence non justifiée"
+
+#: templates/procedure_absences.html:41
+msgid "أيام متصلة الآن"
+msgstr "Jours consécutifs actuels"
+
+#: templates/procedure_absences.html:41
+msgid "آخر مرحلة"
+msgstr "Dernière étape"
+
+#: templates/procedure_absences.html:41
+msgid "النقط المخصومة"
+msgstr "Points retirés"
+
+#: templates/procedure_absences.html:45
+#, python-format
+msgid "منذ %(d)s"
+msgstr "depuis le %(d)s"
+
+#: templates/procedure_absences.html:46
+#, python-format
+msgid "أسبوع = %(w)s أيام"
+msgstr "semaine = %(w)s jours"
+
+#: templates/procedure_absences.html:53
+msgid "لا يوجد غياب غير مبرر بأيام كاملة حالياً."
+msgstr "Aucune absence non justifiée en jours entiers pour le moment."
+
+#: templates/procedure_absences.html:60
+msgid "إجراءات للإنجاز"
+msgstr "Mesures à réaliser"
+
+#: templates/procedure_absences.html:61
+msgid "منجزة"
+msgstr "Réalisées"
+
+#: templates/procedure_absences.html:66 templates/rapport_absences.html:54
+msgid "المرحلة"
+msgstr "Étape"
+
+#: templates/procedure_absences.html:66
+msgid "الإجراء المطلوب"
+msgstr "Mesure à prendre"
+
+#: templates/procedure_absences.html:72
+#, python-format
+msgid "%(n)s أيام غير مبررة"
+msgstr "%(n)s jours non justifiés"
+
+#: templates/procedure_absences.html:73
+msgid "نقط"
+msgstr "points"
+
+#: templates/procedure_absences.html:76
+msgid "منجز"
+msgstr "Réalisée"
+
+#: templates/procedure_absences.html:79
+msgid "للإنجاز"
+msgstr "À réaliser"
+
+#: templates/procedure_absences.html:81
+msgid "المراسلة"
+msgstr "Courrier"
+
+#: templates/procedure_absences.html:86
+msgid "تم"
+msgstr "Fait"
+
+#: templates/procedure_absences.html:91
+msgid "لا توجد إجراءات هنا."
+msgstr "Aucune mesure ici."
+
+#: templates/prof_absences.html:13
+#, python-format
+msgid "تم قبول طلب غيابك من %(debut)s إلى %(fin)s. تم إشعار أولياء الأمور."
+msgstr ""
+"Votre demande d'absence du %(debut)s au %(fin)s a été acceptée. Les parents "
+"ont été notifiés."
+
+#: templates/prof_absences.html:14
+#, python-format
+msgid "تم رفض طلب غيابك من %(debut)s إلى %(fin)s."
+msgstr "Votre demande d'absence du %(debut)s au %(fin)s a été refusée."
+
+#: templates/prof_absences.html:21
+msgid "طلب غياب جديد"
+msgstr "Nouvelle demande d'absence"
+
+#: templates/prof_absences.html:24
+msgid "إرسال الطلب"
+msgstr "Envoyer la demande"
+
+#: templates/prof_absences.html:29
+msgid "طلباتي"
+msgstr "Mes demandes"
+
+#: templates/prof_absences.html:37
+msgid "لا توجد حصص في هذه المدة."
+msgstr "Aucune séance pendant cette période."
+
+#: templates/prof_absences.html:41
+msgid "لم ترسل أي طلب غياب بعد."
+msgstr "Vous n'avez encore envoyé aucune demande d'absence."
+
+#: templates/prof_accueil.html:16
+msgid "حصصي اليوم"
+msgstr "Mes cours aujourd'hui"
+
+#: templates/prof_accueil.html:21
+msgid "لا توجد حصص اليوم."
+msgstr "Pas de cours aujourd'hui."
+
+#: templates/prof_accueil.html:39
+msgid "لا توجد حصص لهذا القسم اليوم."
+msgstr "Pas de cours pour cette classe aujourd'hui."
+
+#: templates/prof_accueil.html:41 templates/prof_classe.html:17
+msgid "غابوا في آخر حصة"
+msgstr "Absents au dernier cours"
+
+#: templates/prof_accueil.html:42 templates/prof_classe.html:18
+msgid "لا أحد"
+msgstr "Personne"
+
+#: templates/prof_accueil.html:45
+msgid "نسبة الغياب (آخر 30 يوماً)"
+msgstr "Taux d'absence (30 derniers jours)"
+
+#: templates/prof_accueil.html:47
+msgid "أيام الدراسة"
+msgstr "Jours de cours"
+
+#: templates/prof_accueil.html:47
+msgid "مجموع ساعات الغياب"
+msgstr "Total des heures d'absence"
+
+#: templates/prof_accueil.html:51
+msgid "لا توجد أقسام مرتبطة بحسابك في استعمال الزمن."
+msgstr "Aucune classe liée à votre compte dans l'emploi du temps."
+
+#: templates/prof_classe.html:14 templates/prof_classe.html:21
+msgid "ساعات الغياب (30 يوماً)"
+msgstr "Heures d'absence (30 jours)"
+
+#: templates/prof_classe.html:21
+msgid "مرات التأخر"
+msgstr "Retards"
+
+#: templates/prof_classe.html:27
+msgid "لم يدخل"
+msgstr "Pas entré"
+
+#: templates/professeur_form.html:3 templates/professeur_form.html:6
+msgid "تعديل أستاذ"
+msgstr "Modifier un professeur"
+
+#: templates/professeurs.html:10
+msgid "بصمة الباب"
+msgstr "Empreinte (porte)"
+
+#: templates/professeurs.html:10
+msgid "الحصص"
+msgstr "Séances"
+
+#: templates/professeurs.html:24
+msgid "إضافة أستاذ"
+msgstr "Ajouter un professeur"
+
+#: templates/rapport_absences.html:3
+msgid "التقرير الشهري للغياب"
+msgstr "Rapport mensuel des absences"
+
+#: templates/rapport_absences.html:17
+msgid "الإحصاء الشهري للتلاميذ المتغيبين والمشطب عليهم"
+msgstr "Statistique mensuelle des élèves absents et radiés"
+
+#: templates/rapport_absences.html:18
+#, python-format
+msgid ""
+"شهر %(m)s – يُرفع إلى النيابة الإقليمية (المرحلة الثالثة من المسطرة، نموذج ص"
+" 194)."
+msgstr ""
+"Mois de %(m)s – à transmettre à la direction provinciale (troisième étape de"
+" la procédure, modèle p. 194)."
+
+#: templates/rapport_absences.html:24
+msgid "المسطرة"
+msgstr "Procédure"
+
+#: templates/rapport_absences.html:28
+#, python-format
+msgid "تلميذ واحد بدون جنس محدد: يُحسب في المجموع فقط. حدده في بطاقة التلميذ."
+msgid_plural ""
+"%(n)s تلاميذ بدون جنس محدد: يُحسبون في المجموع فقط. حدده في بطاقة التلميذ."
+msgstr[0] ""
+"%(n)s élève sans sexe renseigné : compté seulement dans le total. "
+"Renseignez-le dans sa fiche."
+msgstr[1] ""
+"%(n)s élèves sans sexe renseigné : comptés seulement dans le total. "
+"Renseignez-le dans leur fiche."
+
+#: templates/rapport_absences.html:34
+msgid "ذكور"
+msgstr "Garçons"
+
+#: templates/rapport_absences.html:34
+msgid "إناث"
+msgstr "Filles"
+
+#: templates/rapport_absences.html:42
+msgid ""
+"كل تلميذ يُحسب مرة واحدة، في أعلى مرحلة وصلها خلال الشهر. الأسبوع = أيام "
+"الدراسة في الأسبوع حسب استعمال زمن القسم."
+msgstr ""
+"Chaque élève est compté une seule fois, à l'étape la plus haute atteinte "
+"pendant le mois. Semaine = jours de cours par semaine selon l'emploi du "
+"temps de la classe."
+
+#: templates/rapport_absences.html:46
+msgid "أسباب الغياب"
+msgstr "Causes des absences"
+
+#: templates/rapport_absences.html:47
+msgid "الإجراءات المتخذة"
+msgstr "Mesures prises"
+
+#: templates/rapport_absences.html:48
+msgid "المقترحات والتوصيات"
+msgstr "Propositions et recommandations"
+
+#: templates/rapport_absences.html:52
+msgid "التلاميذ المعنيون"
+msgstr "Élèves concernés"
+
+#: templates/rapport_absences.html:60
+msgid "لا يوجد أي تلميذ متغيب لمدة أسبوع أو أكثر خلال هذا الشهر."
+msgstr "Aucun élève absent une semaine ou plus ce mois-ci."
+
+#: templates/rapports.html:12
+msgid "تصدير إلى Excel"
+msgstr "Exporter vers Excel"
+
+#: templates/rapports.html:17
+msgid "دقائق التأخر"
+msgstr "Minutes de retard"
+
+#: templates/statistiques.html:19
+msgid "منذ بداية السنة الدراسية حتى البارحة. أيام العطل لا تُحسب."
+msgstr ""
+"Depuis le début de l'année scolaire jusqu'à hier. Les jours de vacances ne "
+"comptent pas."
+
+#: templates/statistiques.html:20
+msgid "التقارير الشهرية"
+msgstr "Rapports mensuels"
+
+#: templates/statistiques.html:24
+msgid "نسبة الحضور"
+msgstr "Taux de présence"
+
+#: templates/statistiques.html:27
+msgid "مبررات في الانتظار"
+msgstr "Justificatifs en attente"
+
+#: templates/statistiques.html:33 templates/statistiques.html:35
+msgid "نسبة الحضور كل أسبوع حسب القسم"
+msgstr "Taux de présence par semaine et par classe"
+
+#: templates/statistiques.html:34
+msgid "نسبة التلاميذ الذين دخلوا من الباب في أيام الدراسة."
+msgstr "Part des élèves entrés par la porte les jours de cours."
+
+#: templates/statistiques.html:36 templates/statistiques.html:42
+msgid "عرض الجدول"
+msgstr "Afficher le tableau"
+
+#: templates/statistiques.html:39 templates/statistiques.html:41
+msgid "الدخول حسب القسم"
+msgstr "Entrées par classe"
+
+#: templates/statistiques.html:40
+msgid "كل يوم دراسة لكل تلميذ: في الوقت، متأخر، أو غاب حصة على الأقل."
+msgstr ""
+"Chaque jour de cours pour chaque élève : à l'heure, en retard, ou absent à "
+"au moins une séance."
+
+#: templates/statistiques.html:48 templates/statistiques.html:49
+msgid "ساعات الغياب كل شهر"
+msgstr "Heures d'absence par mois"
+
+#: templates/statistiques.html:52 templates/statistiques.html:53
+msgid "التأخرات كل شهر"
+msgstr "Retards par mois"
+
+#: templates/statistiques.html:59 templates/statistiques.html:61
+msgid "وقت الوصول إلى الباب"
+msgstr "Heure d'arrivée à la porte"
+
+#: templates/statistiques.html:60
+#, python-format
+msgid ""
+"بالدقائق قبل أو بعد بداية الحصة الأولى. بعد %(m)s دقائق يكون التلميذ "
+"متأخراً."
+msgstr ""
+"En minutes avant ou après le début de la première séance. Après %(m)s "
+"minutes, l'élève est en retard."
+
+#: templates/statistiques.html:64 templates/statistiques.html:66
+msgid "ساعات الغياب حسب التلميذ"
+msgstr "Heures d'absence par élève"
+
+#: templates/statistiques.html:65
+msgid "التلاميذ الذين غابوا ولو ساعة واحدة."
+msgstr "Élèves absents au moins une heure."
+
+#: templates/statistiques.html:71 templates/statistiques.html:73
+msgid "حضور الأساتذة كل أسبوع"
+msgstr "Présence des professeurs par semaine"
+
+#: templates/statistiques.html:72
+msgid "نسبة الحصص التي فتح فيها الأستاذ الباب (دون الغياب المقبول)."
+msgstr ""
+"Part des séances où le professeur a ouvert la porte (hors absences "
+"acceptées)."
+
+#: templates/statistiques.html:79
+msgid "غاب حصة على الأقل"
+msgstr "Absent à au moins une séance"
+
+#: templates/statistiques.html:79
+msgid "أسبوع"
+msgstr "Semaine"
+
+#: templates/statistiques.html:79
+msgid "ساعات"
+msgstr "Heures"
+
+#: templates/statistiques.html:80
+msgid "تأخرات"
+msgstr "Retards"
+
+#: templates/statistiques.html:80
+msgid "تلاميذ"
+msgstr "Élèves"
+
+#: templates/statistiques.html:81
+msgid "دقيقة"
+msgstr "Minute"
+
+#: templates/statistiques.html:81
+msgid "قبل البداية"
+msgstr "Avant le début"
+
+#: templates/statistiques.html:82
+msgid "بعد البداية"
+msgstr "Après le début"
+
+#: templates/vacances.html:8
+msgid ""
+"تظهر لأولياء الأمور وللأساتذة. في أيام العطلة لا يُحسب الغياب ولا يُرسل "
+"إشعار غياب الأستاذ."
+msgstr ""
+"Visibles par les parents et les professeurs. Pendant les vacances, les "
+"absences ne sont pas comptées et aucune alerte d'absence de professeur n'est"
+" envoyée."
+
+#: templates/vacances.html:22
+msgid "حذف هذه العطلة؟"
+msgstr "Supprimer ces vacances ?"
+
+#: templates/vacances.html:26
+msgid "لا توجد أي عطلة."
+msgstr "Aucune période de vacances."
+
+#: templates/vacances.html:32
+msgid "تعديل العطلة"
+msgstr "Modifier les vacances"
+
+#: templates/vacances.html:32
+msgid "إضافة عطلة"
+msgstr "Ajouter des vacances"
+
+#: templates/visages.html:31
+#, python-format
+msgid "%(n)s من %(t)s لديهم صورة الوجه."
+msgstr "%(n)s sur %(t)s ont une photo du visage."
+
+#: templates/visages.html:43
+msgid "التعرف بالوجه غير جاهز بعد."
+msgstr "La reconnaissance faciale n'est pas encore prête."
+
+#: templates/visages.html:48
+msgid "كيف يعمل؟"
+msgstr "Comment ça marche ?"
+
+#: templates/visages.html:50
+msgid ""
+"أضف صورة واضحة لوجه كل تلميذ وكل أستاذ: من الأمام، في ضوء جيد، وبدون نظارات "
+"شمسية. صورتان أفضل من واحدة."
+msgstr ""
+"Ajoutez une photo nette du visage de chaque élève et de chaque professeur : "
+"de face, avec un bon éclairage, sans lunettes de soleil. Deux photos valent "
+"mieux qu'une."
+
+#: templates/visages.html:51
+msgid "في الباب، يضغط التلميذ على «الدخول بالوجه» في شاشة الهاتف ويصوّر وجهه."
+msgstr ""
+"À la porte, l'élève appuie sur « الدخول بالوجه » (entrer avec le visage) sur"
+" l'écran du téléphone et se prend en photo."
+
+#: templates/visages.html:52
+msgid ""
+"يُسجَّل الحضور بنفس قواعد البصمة: في الوقت، متأخر (قرار الإدارة)، أو ممنوع."
+msgstr ""
+"La présence est enregistrée avec les mêmes règles que l'empreinte : à "
+"l'heure, en retard (décision de l'administration) ou interdit."
+
+#: templates/visages.html:55
+msgid ""
+"الصور محفوظة في هذا الموقع فقط ولا تراها إلا الإدارة. البصمة تبقى أدق من "
+"الوجه."
+msgstr ""
+"Les photos restent uniquement sur ce site et seule l'administration peut les"
+" voir. L'empreinte reste plus fiable que le visage."
+
+#: templates/visages.html:58
+msgid "جرّب التعرف"
+msgstr "Tester la reconnaissance"
+
+#: templates/visages.html:59
+msgid "صوّر وجهاً لترى من يتعرف عليه الجهاز. لا يُسجَّل أي حضور."
+msgstr ""
+"Photographiez un visage pour voir qui l'appareil reconnaît. Aucune présence "
+"n'est enregistrée."
+
+#: templates/visages.html:63
+msgid "صوّر وجهاً"
+msgstr "Photographier un visage"
+
+#: templates/visages.html:71
+msgid "صور الوجه"
+msgstr "Photos du visage"
+
+#: templates/visages.html:79
+msgid "حذف هذه الصورة؟"
+msgstr "Supprimer cette photo ?"
+
+#: templates/visages.html:82
+msgid "حذف"
+msgstr "Supprimer"
+
+#: templates/visages.html:83
+msgid "بدون صورة"
+msgstr "Sans photo"
+
+#: templates/visages.html:89 templates/visages.html:90
+msgid "إضافة صورة"
+msgstr "Ajouter une photo"
+
+msgid ""
+"الحساب وكلمة المرور ورقم الهاتف تُسيّرها إدارة المؤسسة. تواصل معها لأي "
+"تغيير."
+msgstr ""
+"Le compte, le mot de passe et le numéro de téléphone sont gérés par "
+"l'administration. Contactez-la pour tout changement."
+
+#, python-format
+msgid ""
+"الأستاذ(ة) %(prof)s لم يحضر لحصة %(matiere)s (%(debut)s–%(fin)s) مع %(nom)s."
+msgstr ""
+"Le/la professeur(e) %(prof)s n'est pas venu(e) au cours de %(matiere)s "
+"(%(debut)s–%(fin)s) avec %(nom)s."
+
+msgid "الأقسام حسب المستوى. الاستيراد من مسار ينشئ القسم وحده."
+msgstr "Classes par niveau. L'import Massar crée la classe tout seul."
+
+msgid "دخلوا اليوم"
+msgstr "Entrés aujourd'hui"
+
+msgid "لم يدخلوا بعد"
+msgstr "Pas encore entrés"
+
+msgid "متأخرون اليوم"
+msgstr "En retard aujourd'hui"
+
+msgid "ممنوعون (3 ساعات غياب)"
+msgstr "Bloqués (3 h d'absence)"
+
+msgid ""
+"التلاميذ المتأخرون والممنوعون ينتظرون قرارك. الضوء الأصفر يشتعل عندهم حتى "
+"تجيب."
+msgstr ""
+"Les élèves en retard ou bloqués attendent votre décision. Leur voyant reste "
+"allumé jusqu'à votre réponse."
+
+msgid ""
+"من غاب 3 مرات لا يُفتح له الباب: الإدارة تقرر. «السماح» يعيد عدّاد الغياب "
+"إلى الصفر."
+msgstr ""
+"Après 3 absences, la porte ne s'ouvre plus : l'administration décide. « "
+"Autoriser » remet le compteur à zéro."
+
+msgid "التلاميذ المتأخرون والممنوعون: السماح يفتح الباب ويسجل الدخول."
+msgstr ""
+"Élèves en retard ou bloqués : « Autoriser » ouvre la porte et enregistre "
+"l'entrée."
+
+msgid "يمكنك أيضاً استيراد قسم كامل من ملف مسار."
+msgstr ""
+"Vous pouvez aussi importer une classe entière depuis un fichier Massar."
+
+msgid ""
+"هو الرقم الذي تُسجَّل به بصمة التلميذ في جهاز الباب. يمكن تركه فارغاً ثم "
+"إضافته لاحقاً."
+msgstr ""
+"C'est le numéro de l'empreinte dans le boîtier de la porte. Il peut être "
+"ajouté plus tard."
+
+msgid "بداية كل حصة هي المرجع لحساب التأخر (هامش 5 دقائق)."
+msgstr ""
+"Le début de chaque séance sert à calculer le retard (marge de 5 minutes)."
+
+msgid ""
+"لائحة Excel التي تصدّرها من مسار: نأخذ رقم مسار والاسم وتاريخ الازدياد، "
+"والنقط لا تهمنا."
+msgstr ""
+"La liste Excel exportée de Massar : code Massar, nom et date de naissance. "
+"Les notes sont ignorées."
+
+msgid "اتركه «كما في الملف»: القسم يُقرأ من الملف ويُنشأ إن لم يكن موجوداً."
+msgstr ""
+"Laissez « Comme dans le fichier » : la classe est lue dans le fichier et "
+"créée si besoin."
+
+msgid ""
+"يضع التلميذ بصمته فيُفتح الباب ويُسجَّل حضوره. التأخر والغياب المتكرر يمرّان"
+" عبر الإدارة في الحين."
+msgstr ""
+"L'élève pose son doigt : la porte s'ouvre et sa présence est enregistrée. "
+"Retards et absences répétées passent par l'administration, en direct."
+
+msgid "أقسامك: من حضر ومن غاب، وإحصائيات الغياب لكل قسم."
+msgstr ""
+"Vos classes : qui est présent, qui est absent, et les statistiques "
+"d'absence."
+
+msgid "متأخر: ينتظر الإدارة"
+msgstr "En retard : attend l'administration"
+
+msgid "3 ساعات غياب: ممنوع حتى تسمح الإدارة"
+msgstr "3 h d'absence : bloqué jusqu'à l'accord de l'administration"
+
+msgid "نظام الحضور بالبصمة: الباب، الإدارة والأساتذة في مكان واحد."
+msgstr ""
+"La présence par empreinte : la porte, l'administration et les professeurs "
+"réunis."
+
+msgid "التلميذ يدخل ببصمته، والدخول يُسجَّل وحده"
+msgstr "L'élève entre avec son empreinte, l'entrée s'enregistre seule"
+
+msgid "إشعار فوري للإدارة عند كل تأخر"
+msgstr "Alerte immédiate à l'administration à chaque retard"
+
+msgid "إحصائيات الغياب لكل قسم"
+msgstr "Statistiques d'absence par classe"
+
+msgid "كل من فُتح له الباب: في الوقت، أو بعد قبول الإدارة."
+msgstr "Toutes les entrées : à l'heure, ou après accord de l'administration."
+
+msgid "قبل أن تدخل القسم: من غاب في آخر حصة، ومن دخل اليوم."
+msgstr ""
+"Avant d'entrer en classe : les absents du dernier cours, et les entrées du "
+"jour."
+
+msgid "حاضرون"
+msgstr "Présents"
+
+msgid "لم يدخلوا"
+msgstr "Pas entrés"
+
+msgid "متأخرون"
+msgstr "En retard"
+
+msgid "حساب لفضاء الأستاذ، ورقم بصمة ليفتح الباب متى شاء."
+msgstr ""
+"Un compte pour l'espace professeur, et une empreinte pour ouvrir la porte à "
+"tout moment."
+
+msgid "التأخرات والغيابات لكل قسم في الشهر."
+msgstr "Retards et absences par classe sur le mois."
+
+msgid ""
+"عند قبول الطلب، يتوصل الأستاذ وأولياء أمور التلاميذ المعنيين بإشعار يتضمن "
+"مدة الغياب."
+msgstr ""
+"Quand la demande est acceptée, le professeur et les parents des élèves "
+"concernés reçoivent une notification avec la durée de l'absence."
+
+msgid "متأخر %m دقيقة"
+msgstr "En retard de %m min"
+
+msgid "ممنوع: %n ساعات غياب"
+msgstr "Bloqué : %n h d'absence"
+
+msgid "%s: يبقى الباب مغلقاً."
+msgstr "%s : la porte reste fermée."
+
+msgid "قبول المبرر يرجع عداد الغياب للصفر، والباب يُفتح للتلميذ من جديد."
+msgstr ""
+"Accepter un justificatif remet le compteur d'absences à zéro et la porte "
+"s'ouvre de nouveau pour l'élève."
+
+msgid "تابع حضور أبنائك واستعمال الزمن الخاص بهم وإشعارات الغياب."
+msgstr ""
+"Suivez la présence de vos enfants, leur emploi du temps et les notifications"
+" d'absence."
+
+msgid "%(nom)s غاب يوم %(jour)s."
+msgstr "%(nom)s était absent(e) le %(jour)s."
+
+msgid ""
+"أرسل شهادة طبية أو أي وثيقة تبرر الغياب. عندما تقبلها الإدارة، سيُفتح الباب "
+"للتلميذ."
+msgstr ""
+"Envoyez un certificat médical ou tout document justifiant l'absence. Une "
+"fois accepté par l'administration, la porte s'ouvrira pour l'élève."
+
+msgid "يُطلب المبرر فقط عندما يبلغ التلميذ الحد الأقصى للغيابات."
+msgstr ""
+"Un justificatif n'est demandé que lorsque l'élève atteint le maximum "
+"d'absences."
+
+msgid "حساب لكل ولي أمر: يتابع غياب أبنائه، استعمال الزمن، ويرسل المبررات."
+msgstr ""
+"Un compte par parent : il suit les absences de ses enfants, l'emploi du "
+"temps, et envoie les justificatifs."
+
+msgid "عند قبول الطلب، يتوصل أولياء أمور تلاميذك بإشعار يتضمن مدة الغياب."
+msgstr ""
+"Quand la demande est acceptée, les parents de vos élèves reçoivent une "
+"notification avec la durée de l'absence."
+
+msgid "اللغة العربية"
+msgstr "Arabe"
+
+msgid "اللغة الفرنسية"
+msgstr "Français"
+
+msgid "اللغة الانجليزية"
+msgstr "Anglais"
+
+msgid "اللغة الإنجليزية"
+msgstr "Anglais"
+
+msgid "الرياضيات"
+msgstr "Mathématiques"
+
+msgid "الاجتماعيات"
+msgstr "Histoire-géographie"
+
+msgid "علوم الحياة والارض"
+msgstr "SVT"
+
+msgid "علوم الحياة والأرض"
+msgstr "SVT"
+
+msgid "التربية الاسلامية"
+msgstr "Éducation islamique"
+
+msgid "التربية الإسلامية"
+msgstr "Éducation islamique"
+
+msgid "التربية البدنية"
+msgstr "Éducation physique"
+
+msgid "التربية التشكيلية"
+msgstr "Arts plastiques"
+
+msgid "التربية الأسرية"
+msgstr "Éducation familiale"
+
+msgid "التكنولوجيا"
+msgstr "Technologie"
+
+msgid ""
+"اسأل عن غياب أبنائك، استعمال الزمن، غياب الأساتذة، أو طريقة إرسال مبرر."
+msgstr ""
+"Posez vos questions sur les absences de vos enfants, l'emploi du temps, les "
+"absences des professeurs ou l'envoi d'un justificatif."
+
+msgid "المساعد غير مفعّل حالياً. تواصل مع الإدارة."
+msgstr ""
+"L'assistant n'est pas activé pour le moment. Contactez l'administration."
+
+msgid "كيف أرسل مبرراً؟"
+msgstr "Comment envoyer un justificatif ?"
+
+msgid "لا يمكنني الإجابة عن هذا السؤال. تواصل مع إدارة المؤسسة."
+msgstr ""
+"Je ne peux pas répondre à cette question. Contactez l'administration de "
+"l'établissement."
+
+msgid "غائبون"
+msgstr "Absents"
+
+msgid ""
+"يُسجَّل حضور الأستاذ عندما يفتح الباب (البصمة، الرمز السري أو الوجه). إذا "
+"مرت 15 دقيقة على بداية الحصة ولم يحضر، يصل إشعار للإدارة ولأولياء أمور "
+"تلاميذ القسم."
+msgstr ""
+"La présence du professeur est enregistrée quand il ouvre la porte "
+"(empreinte, code secret ou visage). S'il n'est pas venu 15 minutes après le "
+"début de la séance, l'administration et les parents des élèves de la classe "
+"reçoivent une alerte."
+
+msgid "تم إشعار أولياء الأمور"
+msgstr "Parents prévenus"
+
+msgid "هذا ما يجري اليوم في المؤسسة."
+msgstr "Voici la journée dans l'établissement."
+
+msgid "آخر الدخولات"
+msgstr "Dernières entrées"
+
+msgid "الفيزياء والكيمياء"
+msgstr "Physique-chimie"
+
+msgid "نفس الرقم الذي تُسجَّل به البصمة في جهاز الباب. لا يتكرر."
+msgstr "Le numéro de l'empreinte dans le boîtier de la porte. Unique."
+
+msgid "%s: يُفتح الباب."
+msgstr "%s : la porte s'ouvre."

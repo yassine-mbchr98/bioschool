@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{{ eleve }}{% endblock %}
+{% block entete %}{% translate "فضاء ولي الأمر" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{{ eleve }}</h1><p>{{ eleve.classe }} | {% include "_etat_eleve.html" with etat=aujourdhui %}</p></div>
+  <a class="btn btn-fantome" href="{% url 'parent_accueil' %}"><i class="bi bi-arrow-{% if LANG == 'ar' %}right{% else %}left{% endif %}"></i> {% translate "أبنائي" %}</a>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="carte mb-3" id="emploi">
+      <div class="carte-titre"><h2><i class="bi bi-calendar3-week"></i> {% translate "استعمال الزمن" %}</h2></div>
+      <div class="table-responsive"><table class="tableau">
+        <thead><tr><th>{% translate "اليوم" %}</th><th>{% translate "الساعة" %}</th><th>{% translate "المادة" %}</th><th>{% translate "الأستاذ" %}</th><th>{% translate "القاعة" %}</th></tr></thead>
+        <tbody>
+        {% for s in seances %}
+        <tr><td>{% ifchanged s.jour %}<b>{{ s.get_jour_display }}</b>{% endifchanged %}</td>
+          <td><span class="code">{{ s.debut|time:"H:i" }} – {{ s.fin|time:"H:i" }}</span></td>
+          <td>{% translate s.matiere %}</td><td>{{ s.prof|default:"–" }}</td><td><span class="etiquette neutre">{{ s.salle }}</span></td></tr>
+        {% empty %}
+        <tr><td colspan="5"><div class="vide"><i class="bi bi-calendar-x"></i>{% translate "لا توجد أي حصة لهذا القسم." %}</div></td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+    <div class="carte">
+      <div class="carte-titre"><h2><i class="bi bi-person-dash"></i> {% translate "الغياب (منذ بداية السنة)" %}</h2></div>
+      <div class="chips">{% for j, h in jours_absence %}<span class="etiquette absent">{{ j|date:"l j F" }} ({% blocktranslate with h=h %}{{ h }} س{% endblocktranslate %})</span>{% empty %}<span class="etiquette ok">{% translate "لا يوجد أي غياب." %}</span>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="carte mb-3" id="mobarrir">
+      <div class="carte-titre"><h2><i class="bi bi-file-earmark-medical"></i> {% translate "المبرر" %}</h2></div>
+      <p class="small">{% if bloque %}<span class="etiquette bloque"><i class="bi bi-slash-circle"></i> {% blocktranslate with n=absences %}ممنوع: {{ n }} ساعات غياب{% endblocktranslate %}</span>
+        {% else %}{% translate "ساعات الغياب الحالية" %}: <b>{{ absences }}</b>{% endif %}</p>
+      {% if requis %}
+      <form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "champs.html" %}
+        <button class="btn btn-primary w-100"><i class="bi bi-upload"></i> {% translate "إرسال" %}</button></form>
+      {% elif bloque %}
+      <p class="small text-muted">{% translate "تم إرسال المبرر، والإدارة تراجعه." %}</p>
+      {% endif %}
+    </div>
+    <div class="carte">
+      <div class="carte-titre"><h2><i class="bi bi-clock-history"></i> {% translate "المبررات المرسلة" %}</h2></div>
+      {% for j in justificatifs %}
+      <div class="seance"><span class="heure code">{{ j.envoye_le|date:"d/m/Y" }}</span>
+        <div>{% if j.statut == "en_attente" %}<span class="etiquette attente">{% translate "في الانتظار" %}</span>
+          {% elif j.statut == "accepte" %}<span class="etiquette ok">{% translate "مقبول" %}</span>
+          {% else %}<span class="etiquette absent">{% translate "مرفوض" %}</span>{% endif %}
+          <a class="small" href="{% url 'justif_fichier' j.pk %}" target="_blank"><i class="bi bi-paperclip"></i> {% translate "الملف" %}</a>
+          {% if j.remarque %}<br><small class="text-muted">{{ j.remarque }}</small>{% endif %}</div></div>
+      {% empty %}
+      <div class="vide"><i class="bi bi-inbox"></i>{% translate "لا شيء." %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

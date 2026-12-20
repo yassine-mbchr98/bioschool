@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "حضور الأساتذة" %}{% endblock %}
+{% block entete %}{% translate "حضور الأساتذة" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "حضور الأساتذة" %}</h1>
+    <p>{{ jour|date:"l j F Y" }}</p></div>
+  <form class="d-flex gap-2" method="get"><input class="form-control" type="date" name="date" value="{{ jour|date:'Y-m-d' }}">
+    <button class="btn btn-doux">{% translate "عرض" %}</button></form>
+</div>
+
+{% if vacance %}
+<div class="carte mb-3"><p class="mb-0"><i class="bi bi-umbrella"></i> {% blocktranslate with t=vacance.titre %}عطلة: {{ t }}. لا توجد دراسة هذا اليوم.{% endblocktranslate %}</p></div>
+{% else %}
+<div class="carte mb-3">
+  <p class="mb-2"><i class="bi bi-fingerprint"></i>
+    {% translate "يُسجَّل حضور الأستاذ عندما يفتح الباب (البصمة، الرمز السري أو الوجه). إذا مرت 15 دقيقة على بداية الحصة ولم يحضر، يصل إشعار للإدارة ولأولياء أمور تلاميذ القسم، وللأستاذ ليقدم مبرراً داخل 24 ساعة. تلك الحصة لا يُسجَّل فيها التلاميذ غائبين. إذا لم يُفتح الباب طوال اليوم يبقى النظام متوقفاً." %}</p>
+  <div class="chips">
+    <span class="etiquette ok">{% translate "حاضر" %}: {{ nb.present }}</span>
+    <span class="etiquette retard">{% translate "متأخر" %}: {{ nb.retard }}</span>
+    <span class="etiquette absent">{% translate "لم يحضر" %}: {{ nb.absent }}</span>
+    <span class="etiquette neutre">{% translate "غياب مقبول" %}: {{ nb.excuse }}</span>
+  </div>
+</div>
+{% endif %}
+
+<div class="carte mb-3"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "الحصة" %}</th><th>{% translate "الأستاذ" %}</th><th>{% translate "القسم" %}</th>
+    <th class="d-none d-md-table-cell">{% translate "المادة" %}</th><th>{% translate "الوصول" %}</th><th>{% translate "الحالة" %}</th></tr></thead>
+  <tbody>
+  {% for l in lignes %}
+  <tr>
+    <td><span class="code">{{ l.seance.debut|time:"H:i" }} – {{ l.seance.fin|time:"H:i" }}</span></td>
+    <td><div class="nom-eleve"><span class="avatar bleu">{{ l.seance.prof.user.first_name|slice:":1" }}</span>{{ l.seance.prof }}</div></td>
+    <td>{{ l.seance.classe }}</td>
+    <td class="d-none d-md-table-cell">{% translate l.seance.matiere %}</td>
+    <td><span class="code">{% if l.arrivee %}{{ l.arrivee|time:"H:i" }}{% else %}–{% endif %}</span></td>
+    <td>
+      {% if l.etat == "present" %}<span class="etiquette ok"><i class="bi bi-check2"></i> {% translate "حاضر" %}</span>
+      {% elif l.etat == "retard" %}<span class="etiquette retard"><i class="bi bi-clock-history"></i> {% translate "متأخر" %}</span>
+      {% elif l.etat == "absent" %}<span class="etiquette absent"><i class="bi bi-person-x"></i> {% translate "لم يحضر" %}</span>
+      {% elif l.etat == "excuse" %}<span class="etiquette neutre">{% translate "غياب مقبول" %}</span>
+      {% elif l.etat == "vacances" %}<span class="etiquette neutre">{% translate "عطلة" %}</span>
+      {% else %}<span class="etiquette bleu">{% translate "لم تبدأ بعد" %}</span>{% endif %}
+      {% if l.alerte %}<br><small class="text-muted"><i class="bi bi-bell"></i> {% translate "تم إشعار أولياء الأمور والأستاذ" %}</small>
+        {% with j=l.justif %}{% if j %}<br>
+        {% if j.etat == "accepte" %}<span class="etiquette ok">{% translate "مبرر مقبول" %}</span>
+        {% elif j.etat == "en_attente" %}<a class="etiquette attente" href="{% url 'absences_profs' %}">{% translate "مبرر في الانتظار" %}</a>
+        {% elif j.etat == "a_justifier" %}<span class="etiquette retard">{% blocktranslate with l=j.limite|date:"d/m H:i" %}بدون مبرر (الأجل: {{ l }}){% endblocktranslate %}</span>
+        {% elif j.etat == "hors_delai" %}<span class="etiquette absent">{% translate "بدون مبرر – انتهى أجل 24 ساعة" %}</span>{% endif %}
+        {% if j.tardif %}<small class="text-danger">{% translate "(أُرسل بعد الأجل)" %}</small>{% endif %}
+        {% endif %}{% endwith %}
+      {% endif %}
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6"><div class="vide"><i class="bi bi-calendar"></i>{% translate "لا توجد حصص في هذا اليوم." %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+
+<div class="carte"><div class="carte-titre"><h2><i class="bi bi-door-open"></i> {% translate "دخول الأساتذة من الباب" %}</h2></div>
+  {% for p in entrees %}<div class="seance"><span class="heure code">{{ p.date_heure|time:"H:i" }}</span><div>{{ p.prof }}</div></div>
+  {% empty %}<div class="vide"><i class="bi bi-door-closed"></i>{% translate "لم يدخل أي أستاذ في هذا اليوم." %}</div>{% endfor %}
+</div>
+{% endblock %}

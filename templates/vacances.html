@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "العطل" %}{% endblock %}
+{% block entete %}{% translate "العطل" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "العطل المدرسية" %}</h1>
+    <p>{% translate "تظهر لأولياء الأمور وللأساتذة. في أيام العطلة لا يُحسب الغياب ولا يُرسل إشعار غياب الأستاذ." %}</p></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8"><div class="carte"><div class="table-responsive"><table class="tableau">
+    <thead><tr><th>{% translate "العطلة" %}</th><th>{% translate "المدة" %}</th><th>{% translate "عدد الأيام" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for v in liste %}
+    <tr{% if v.date_fin < aujourdhui %} class="text-muted"{% endif %}>
+      <td><b>{{ v.titre }}</b>{% if v.date_debut <= aujourdhui and aujourdhui <= v.date_fin %} <span class="etiquette ok">{% translate "جارية" %}</span>{% endif %}</td>
+      <td><span class="code">{{ v.date_debut|date:"d/m/Y" }}{% if v.date_fin != v.date_debut %} → {{ v.date_fin|date:"d/m/Y" }}{% endif %}</span></td>
+      <td>{{ v.nb_jours }}</td>
+      <td class="text-end text-nowrap">
+        <a class="btn btn-fantome btn-sm" href="{% url 'vacance_modifier' v.pk %}"><i class="bi bi-pencil"></i></a>
+        <form method="post" action="{% url 'vacance_supprimer' v.pk %}" class="d-inline" data-confirmer="{% translate 'حذف هذه العطلة؟' %}">{% csrf_token %}
+          <button class="btn btn-fantome btn-sm"><i class="bi bi-trash"></i></button></form></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4"><div class="vide"><i class="bi bi-umbrella"></i>{% translate "لا توجد أي عطلة." %}</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div></div></div>
+
+  <div class="col-lg-4"><div class="carte">
+    <div class="carte-titre"><h2>{% if vacance %}{% translate "تعديل العطلة" %}{% else %}{% translate "إضافة عطلة" %}{% endif %}</h2></div>
+    <form method="post">{% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for f in form %}<div class="mb-3"><label class="form-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}
+      <button class="btn btn-or w-100"><i class="bi bi-check2"></i> {% translate "حفظ" %}</button>
+      {% if vacance %}<a class="btn btn-fantome w-100 mt-2" href="{% url 'vacances' %}">{% translate "إلغاء" %}</a>{% endif %}
+    </form>
+  </div></div>
+</div>
+{% endblock %}

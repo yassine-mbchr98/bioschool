@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "تغيير كلمة المرور" %}{% endblock %}
+{% block entete %}{% translate "تغيير كلمة المرور" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "تغيير كلمة المرور" %}</h1>
+    <p>{% translate "اختر كلمة مرور لا يعرفها غيرك. بعد التغيير، يجب الدخول من جديد في الهواتف والحواسيب الأخرى." %}</p></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="carte">
+      {% if bloque %}<div class="alert alert-danger small">{{ bloque }}</div>{% endif %}
+      {% if form.non_field_errors %}<div class="alert alert-danger small">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+      <form method="post">{% csrf_token %}{% include "champs.html" %}
+        <button class="btn btn-or"><i class="bi bi-check2"></i> {% translate "حفظ" %}</button>
+      </form>
+      {% if not user.is_staff %}<p class="text-muted small mt-3 mb-0"><i class="bi bi-info-circle"></i> {% translate "إذا نسيت كلمة المرور، تواصل مع إدارة المؤسسة لتعطيك كلمة مرور جديدة." %}</p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

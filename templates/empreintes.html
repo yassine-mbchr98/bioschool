@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "أرقام البصمات" %}{% endblock %}
+{% block entete %}{% translate "الأقسام" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "أرقام البصمات" %}: {{ classe }}</h1>
+    <p>{% blocktranslate with n=manquants %}{{ n }} تلميذ بدون رقم.{% endblocktranslate %}
+       {% blocktranslate with p=prochain %}أول رقم متاح: {{ p }}{% endblocktranslate %}</p></div>
+  <a class="btn btn-fantome" href="{% url 'eleves' %}?classe={{ classe.pk }}"><i class="bi bi-people"></i> {% translate "التلاميذ" %}</a>
+</div>
+<form method="post" class="carte">{% csrf_token %}
+  <div class="d-flex flex-wrap gap-2 justify-content-end align-items-center mb-3">
+    <button class="btn btn-or" name="auto" value="1"><i class="bi bi-magic"></i> {% translate "ترقيم تلقائي للفارغين" %}</button>
+  </div>
+  <div class="table-responsive"><table class="tableau">
+    <thead><tr><th>#</th><th>{% translate "الاسم الكامل" %}</th><th>{% translate "رقم مسار (CNE)" %}</th><th>{% translate "رقم البصمة" %}</th></tr></thead>
+    <tbody>
+    {% for e, erreur in lignes %}
+    <tr><td class="text-muted">{{ forloop.counter }}</td>
+      <td><div class="nom-eleve"><span class="avatar bleu">{{ e.prenom|slice:":1" }}</span>{{ e.prenom }} {{ e.nom }}</div></td>
+      <td class="code">{{ e.cne }}</td>
+      <td><input class="form-control num-empreinte{% if erreur %} is-invalid{% endif %}" name="e{{ e.pk }}" value="{{ e.empreinte_id|default_if_none:'' }}" inputmode="numeric">
+        {% if erreur %}<div class="text-danger small">{{ erreur }}</div>{% endif %}</td></tr>
+    {% empty %}
+    <tr><td colspan="4"><div class="vide"><i class="bi bi-people"></i>{% translate "لا يوجد أي تلميذ." %}</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <button class="btn btn-primary mt-3"><i class="bi bi-check2"></i> {% translate "حفظ" %}</button>
+</form>
+{% endblock %}

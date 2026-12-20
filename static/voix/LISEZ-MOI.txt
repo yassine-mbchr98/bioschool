@@ -1,0 +1,56 @@
+﻿BioIDSchool – أصوات التلاميذ لشاشة الباب (النسخة v13)
+
+ماذا تسمع عند الباب:
+  الجملة بالعربية (صوت التلاميذ) ← اسم التلميذ (صوت الهاتف) ← الجملة بالفرنسية (صوت التلاميذ).
+
+التركيب:
+1) الأصوات: انسخي محتوى المجلد «voix» إلى مجلد الموقع:
+     C:\Users\PCPACK\Desktop\bioschool\static\voix\
+   واقبلي استبدال الملفات. المجلد «fr» يكون داخله: ...\static\voix\fr\
+   لا حاجة لإعادة تشغيل الموقع.
+2) البرنامج: في مجلد «pointage» عندكِ (الذي فيه secrets.h)، ضعي pointage.ino الجديد مكان القديم،
+   واتركي secrets.h كما هو، ثم ارفعيه إلى ESP32 من Arduino IDE (Upload).
+3) في هاتف الباب: حدّثي الصفحة، واضغطي «شغّل الصوت» مرة واحدة.
+   للتجربة: اكتبي sons في Serial Monitor، أو اضغطي زر التجربة في إعدادات الصوت.
+
+كل الأصوات بنفس القوة، بلا صمت في أولها وآخرها، وبصيغة MP3.
+
+الملفات (الاسم — العربية — الفرنسية):
+  presence.mp3   تم تسجيل الحضور   |   fr/presence.mp3   Présence enregistrée
+  deja.mp3   الحضور مسجل من قبل   |   fr/deja.mp3   Présence déjà enregistrée
+  retard.mp3   متأخر: انتظر قرار الإدارة   |   fr/retard.mp3   En retard, attendez la décision de l'administration
+  autorise.mp3   سمحت الإدارة بالدخول   |   fr/autorise.mp3   L'administration a autorisé l'entrée
+  sansreponse.mp3   لا يوجد رد من الإدارة   |   fr/sansreponse.mp3   Aucune réponse de l'administration
+  bonjour.mp3   مرحباً   |   fr/bonjour.mp3   Bienvenue
+  ouverte.mp3   الباب مفتوح   |   fr/ouverte.mp3   La porte est ouverte
+  inconnue.mp3   بصمة غير معروفة   |   fr/inconnue.mp3   Empreinte inconnue
+  nonsite.mp3   هذه البصمة غير مسجلة في الموقع   |   fr/nonsite.mp3   Empreinte non enregistrée sur le site
+  code.mp3   الرمز السري غير صحيح   |   fr/code.mp3   Code secret incorrect
+  visage.mp3   لم يتم التعرف على الوجه   |   fr/visage.mp3   Visage non reconnu
+  reessayer.mp3   أعد المحاولة   |   fr/reessayer.mp3   Réessayez
+  aucunvisage.mp3   لا يظهر أي وجه في الصورة   |   fr/aucunvisage.mp3   Aucun visage visible sur l'image
+  loin.mp3   الوجه بعيد عن الكاميرا   |   fr/loin.mp3   Le visage est trop loin de la caméra
+  plusieurs.mp3   تظهر عدة وجوه في الصورة   |   fr/plusieurs.mp3   Plusieurs visages apparaissent sur l'image
+  reseau.mp3   لا يوجد اتصال بالشبكة   |   fr/reseau.mp3   Pas de connexion au réseau
+  site.mp3   لا يوجد اتصال بالموقع   |   fr/site.mp3   Pas de connexion au site
+  erreursite.mp3   خطأ في الموقع   |   fr/erreursite.mp3   Erreur du site
+  occupe.mp3   الباب مشغول، انتظر قليلاً   |   fr/occupe.mp3   Porte occupée, veuillez patienter
+  doigt.mp3   ضع إصبعك على الحساس   |   fr/doigt.mp3   Posez votre doigt sur le capteur
+  leve.mp3   ارفع إصبعك   |   fr/leve.mp3   Retirez votre doigt
+  meme.mp3   ضع نفس الإصبع مرة أخرى   |   fr/meme.mp3   Posez à nouveau le même doigt
+  enregistree.mp3   تم تسجيل البصمة   |   fr/enregistree.mp3   Empreinte enregistrée
+  nonenregistree.mp3   لم يتم تسجيل البصمة   |   fr/nonenregistree.mp3   Échec de l'enregistrement de l'empreinte
+  dejadoigt.mp3   هذا الإصبع مسجل من قبل   |   fr/dejadoigt.mp3   Ce doigt est déjà enregistré
+
+جمل لم يسجّلها التلاميذ بعد (تبقى بالصوت القديم بالعربية، والهاتف يقرأ الفرنسية):
+  interdit.mp3   الدخول ممنوع: انتظر قرار الإدارة   |   Entrée interdite, attendez la décision de l'administration
+  refuse.mp3   لم تسمح الإدارة بالدخول   |   L'administration refuse l'entrée
+  administration.mp3   توجه إلى الإدارة   |   Présentez-vous à l'administration
+  photo.mp3   الصورة غير صالحة   |   Photo non valide
+  empreinte.mp3   استعمل البصمة   |   Utilisez l'empreinte
+  prof.mp3   انتظر وصول الأستاذ   |   Attendez l'arrivée du professeur
+  pasdecours.mp3   لا توجد حصة الآن   |   Pas de cours maintenant
+
+لإضافة جملة: سجّليها بالعربية ثم بالفرنسية، وسمّي الملفين بنفس الاسم:
+  static\voix\<الاسم>.mp3 للعربية، و static\voix\fr\<الاسم>.mp3 للفرنسية.
+  إذا كانت الجملة من القائمة الثانية، فالتسجيل الفرنسي يحتاج أيضاً إضافة اسمها إلى FRV في pointage.ino.

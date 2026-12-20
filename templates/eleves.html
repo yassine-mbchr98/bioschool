@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "التلاميذ" %}{% endblock %}
+{% block entete %}{% translate "التلاميذ" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "التلاميذ" %}</h1><p>{% translate "العدد" %}: {{ lignes|length }}</p></div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-or" href="{% url 'importer_massar' %}"><i class="bi bi-file-earmark-arrow-up"></i> {% translate "استيراد من مسار" %}</a>
+    <a class="btn btn-primary" href="{% url 'eleve_ajouter' %}"><i class="bi bi-person-plus"></i> {% translate "إضافة تلميذ" %}</a>
+  </div>
+</div>
+{% if sans_empreinte %}
+<div class="alert alert-warning d-flex align-items-center gap-2"><i class="bi bi-fingerprint fs-5"></i>
+  <div>{% blocktranslate with n=sans_empreinte %}{{ n }} تلميذ بدون رقم بصمة: لن يُفتح لهم الباب.{% endblocktranslate %}
+  {% translate "أضف الأرقام من صفحة الأقسام (زر «أرقام البصمات»)." %}</div></div>
+{% endif %}
+<form class="carte mb-3 d-flex flex-wrap gap-2 align-items-center" method="get">
+  <div class="champ-icone flex-grow-1" style="min-width:220px"><i class="bi bi-search"></i>
+    <input class="form-control" name="q" value="{{ q }}" placeholder="{% translate 'بحث بالاسم أو رقم مسار…' %}"></div>
+  <select class="form-select w-auto" name="classe">
+    <option value="">{% translate "كل الأقسام" %}</option>
+    {% for c in classes %}<option value="{{ c.pk }}" {% if classe == c.pk|stringformat:"s" %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <div class="form-check mx-2"><input class="form-check-input" type="checkbox" name="bloques" value="1" id="bloques" {% if bloques %}checked{% endif %}>
+    <label class="form-check-label" for="bloques">{% translate "الممنوعون فقط" %}</label></div>
+  <button class="btn btn-doux"><i class="bi bi-funnel"></i> {% translate "بحث" %}</button>
+</form>
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "الاسم الكامل" %}</th><th>{% translate "رقم مسار (CNE)" %}</th><th>{% translate "القسم" %}</th>
+    <th>{% translate "رقم البصمة" %}</th><th>{% translate "ساعات الغياب" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for e, n, est_bloque in lignes %}
+  <tr>
+    <td><div class="nom-eleve"><span class="avatar bleu">{{ e.prenom|slice:":1" }}</span>{{ e.prenom }} {{ e.nom }}</div></td>
+    <td class="code">{{ e.cne }}</td>
+    <td>{{ e.classe }}</td>
+    <td>{% if e.empreinte_id %}<span class="etiquette bleu"><i class="bi bi-fingerprint"></i> {{ e.empreinte_id }}</span>
+        {% else %}<span class="etiquette neutre">{% translate "بدون" %}</span>{% endif %}</td>
+    <td>{% if est_bloque %}<span class="etiquette bloque"><i class="bi bi-slash-circle"></i> {% blocktranslate with n=n %}ممنوع: {{ n }} ساعات غياب{% endblocktranslate %}</span>
+        {% elif n %}<span class="etiquette absent">{{ n }}</span>{% else %}<span class="etiquette ok">0</span>{% endif %}</td>
+    <td class="text-end text-nowrap">
+      {% if est_bloque %}<form class="d-inline" method="post" action="{% url 'eleve_debloquer' e.pk %}">{% csrf_token %}
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+        <button class="btn btn-doux btn-sm"><i class="bi bi-unlock"></i> {% translate "السماح" %}</button></form>{% endif %}
+      <a class="btn btn-fantome btn-sm" href="{% url 'eleve_modifier' e.pk %}"><i class="bi bi-pencil"></i></a>
+      <form class="d-inline" method="post" action="{% url 'eleve_supprimer' e.pk %}" data-confirmer="{% translate 'تأكيد الحذف؟' %}">{% csrf_token %}
+        <button class="btn btn-refuser btn-sm"><i class="bi bi-trash"></i></button></form>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6"><div class="vide"><i class="bi bi-people"></i>{% translate "لا يوجد أي تلميذ." %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

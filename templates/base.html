@@ -1,0 +1,106 @@
+{% load i18n static %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if LANG == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#0D1526">
+  <link rel="stylesheet" href="{% if LANG == 'ar' %}{% static 'css/bootstrap.rtl.min.css' %}{% else %}{% static 'css/bootstrap.min.css' %}{% endif %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+  <link rel="icon" href="{% static 'img/favicon.png' %}">
+  <title>{% block titre %}{% endblock %} | BioSchool ID</title>
+</head>
+<body{% if user.is_staff %} data-notifications="{% url 'notifications' %}"{% endif %}>
+<div class="app">
+  <aside class="side offcanvas-lg offcanvas-start" id="menu" tabindex="-1">
+    <div class="offcanvas-body">
+      <div class="side-brand">
+        <img src="{% static 'img/logo.png' %}" alt="BioSchool ID">
+        <div><b>BioSchool <span>ID</span></b>
+          <small>{% if user.is_staff %}{% translate "فضاء الإدارة" %}{% elif est_parent %}{% translate "فضاء ولي الأمر" %}{% else %}{% translate "فضاء الأستاذ" %}{% endif %}</small></div>
+      </div>
+      <nav class="side-nav">
+        {% if user.is_staff %}
+        <div class="side-label">{% translate "الرئيسية" %}</div>
+        <a href="{% url 'tableau_de_bord' %}" {% if request.path == "/" %}class="actif"{% endif %}><i class="bi bi-grid-1x2"></i>{% translate "لوحة التحكم" %}</a>
+        <a href="{% url 'demandes' %}" {% if "/demandes/" in request.path %}class="actif"{% endif %}><i class="bi bi-door-open"></i>{% translate "طلبات الباب" %}<span class="side-badge" data-compteur hidden>0</span></a>
+        <div class="side-label">{% translate "التدبير" %}</div>
+        <a href="{% url 'eleves' %}" {% if "/eleves/" in request.path %}class="actif"{% endif %}><i class="bi bi-people"></i>{% translate "التلاميذ" %}</a>
+        <a href="{% url 'classes' %}" {% if "/classes/" in request.path %}class="actif"{% endif %}><i class="bi bi-collection"></i>{% translate "الأقسام" %}</a>
+        <a href="{% url 'professeurs' %}" {% if "/professeurs/" in request.path %}class="actif"{% endif %}><i class="bi bi-person-badge"></i>{% translate "الأساتذة" %}</a>
+        <a href="{% url 'visages' %}" {% if "/visages/" in request.path %}class="actif"{% endif %}><i class="bi bi-person-bounding-box"></i>{% translate "التعرف بالوجه" %}</a>
+        <a href="{% url 'codes' %}" {% if "/codes/" in request.path %}class="actif"{% endif %}><i class="bi bi-key"></i>{% translate "الرموز السرية" %}</a>
+        <a href="{% url 'identifiants' %}" {% if "/identifiants/" in request.path %}class="actif"{% endif %}><i class="bi bi-person-vcard"></i>{% translate "حسابات الدخول" %}</a>
+        <a href="{% url 'emploi' %}" {% if "/emploi/" in request.path %}class="actif"{% endif %}><i class="bi bi-calendar3-week"></i>{% translate "استعمال الزمن" %}</a>
+        <a href="{% url 'parents' %}" {% if "/parents/" in request.path %}class="actif"{% endif %}><i class="bi bi-people-fill"></i>{% translate "أولياء الأمور" %}</a>
+        <div class="side-label">{% translate "المتابعة" %}</div>
+        <a href="{% url 'pointages' %}" {% if "/pointages/" in request.path %}class="actif"{% endif %}><i class="bi bi-fingerprint"></i>{% translate "سجل الدخول" %}</a>
+        <a href="{% url 'statistiques' %}" {% if "/statistiques/" in request.path %}class="actif"{% endif %}><i class="bi bi-graph-up"></i>{% translate "الإحصائيات" %}</a>
+        <a href="{% url 'rapports' %}" {% if "/rapports/" in request.path %}class="actif"{% endif %}><i class="bi bi-bar-chart-line"></i>{% translate "التقارير" %}</a>
+        <a href="{% url 'justificatifs' %}" {% if "/justificatifs/" in request.path %}class="actif"{% endif %}><i class="bi bi-file-earmark-medical"></i>{% translate "المبررات" %}{% if nb_justificatifs %}<span class="side-badge">{{ nb_justificatifs }}</span>{% endif %}</a>
+        <a href="{% url 'procedure_absences' %}" {% if "/procedure-absences/" in request.path %}class="actif"{% endif %}><i class="bi bi-journal-check"></i>{% translate "مسطرة الغياب" %}</a>
+        <a href="{% url 'absences_profs' %}" {% if "/absences-profs/" in request.path %}class="actif"{% endif %}><i class="bi bi-person-x"></i>{% translate "غياب الأساتذة" %}{% if nb_absences_profs %}<span class="side-badge">{{ nb_absences_profs }}</span>{% endif %}</a>
+        <a href="{% url 'presence_profs' %}" {% if "/presence-profs/" in request.path %}class="actif"{% endif %}><i class="bi bi-person-check"></i>{% translate "حضور الأساتذة" %}</a>
+        <a href="{% url 'vacances' %}" {% if "/vacances/" in request.path %}class="actif"{% endif %}><i class="bi bi-umbrella"></i>{% translate "العطل" %}</a>
+        {% elif est_parent %}
+        <div class="side-label">{% translate "فضائي" %}</div>
+        <a href="{% url 'parent_accueil' %}" {% if "/parent/" in request.path %}class="actif"{% endif %}><i class="bi bi-house-heart"></i>{% translate "أبنائي" %}{% if nb_notifications %}<span class="side-badge">{{ nb_notifications }}</span>{% endif %}</a>
+        {% else %}
+        <div class="side-label">{% translate "فضائي" %}</div>
+        <a href="{% url 'prof_accueil' %}" {% if "/prof/" in request.path and "/prof/absences/" not in request.path %}class="actif"{% endif %}><i class="bi bi-easel2"></i>{% translate "أقسامي" %}</a>
+        <a href="{% url 'prof_absences' %}" {% if "/prof/absences/" in request.path %}class="actif"{% endif %}><i class="bi bi-calendar-x"></i>{% translate "طلبات الغياب" %}{% if nb_decisions %}<span class="side-badge">{{ nb_decisions }}</span>{% endif %}</a>
+        {% endif %}
+      </nav>
+      <div class="side-foot">
+        <div class="side-user">
+          <span class="avatar{% if not user.is_staff %} bleu{% endif %}">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+          <div><b>{{ user.get_full_name|default:user.username }}</b>
+            <small>{% if user.is_staff %}{% translate "الإدارة" %}{% elif est_parent %}{% translate "ولي الأمر" %}{% else %}{% translate "أستاذ(ة)" %}{% endif %}</small></div>
+        </div>
+        <a class="btn btn-side w-100 mb-2" href="{% url 'mot_de_passe' %}"><i class="bi bi-key"></i> {% translate "تغيير كلمة المرور" %}</a>
+        <div class="d-flex gap-2">
+          {% with classe_btn="btn-side" %}<form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANG == "ar" %}<button class="btn {{ classe_btn }}" name="language" value="fr">Français</button>
+        {% else %}<button class="btn {{ classe_btn }}" name="language" value="ar">العربية</button>{% endif %}
+      </form>{% endwith %}
+          <form action="{% url 'logout' %}" method="post" class="d-inline flex-fill">{% csrf_token %}
+            <button class="btn btn-side w-100"><i class="bi bi-box-arrow-left"></i> {% translate "خروج" %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="btn btn-fantome d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="menu"><i class="bi bi-list"></i></button>
+      <div class="topbar-titre">{% block entete %}{% endblock %}</div>
+      <span class="topbar-date"><i class="bi bi-calendar-event"></i> {% now "l j F Y" %}</span>
+      {% if user.is_staff %}<a class="cloche" href="{% url 'demandes' %}?statut=en_attente" title="{% translate 'طلبات الباب' %}"><i class="bi bi-bell"></i><span data-compteur hidden>0</span></a>
+      {% elif est_parent %}<a class="cloche" href="{% url 'parent_accueil' %}#notifications" title="{% translate 'الإشعارات' %}"><i class="bi bi-bell"></i>{% if nb_notifications %}<span>{{ nb_notifications }}</span>{% endif %}</a>
+      {% elif user.professeur %}<a class="cloche" href="{% url 'prof_absences' %}" title="{% translate 'الإشعارات' %}"><i class="bi bi-bell"></i>{% if nb_decisions %}<span>{{ nb_decisions }}</span>{% endif %}</a>{% endif %}
+    </header>
+    <div class="contenu">
+      {% block contenu %}{% endblock %}
+    </div>
+  </main>
+</div>
+<div class="toasts" id="toasts">
+  {% for m in messages %}<div class="toast-msg {{ m.tags }}"><i class="bi bi-{% if m.tags == 'success' %}check-circle{% else %}exclamation-triangle{% endif %}"></i>{{ m }}</div>{% endfor %}
+</div>
+<script id="textes-js" type="application/json">{"accepter": "{% translate 'السماح' %}", "refuser": "{% translate 'رفض' %}",
+ "devant": "{% translate 'تلميذ أمام الباب' %}", "retard": "{% translate 'متأخر %m دقيقة' %}",
+ "absences": "{% translate 'ممنوع: %n ساعات غياب' %}", "personne": "{% translate 'لا أحد ينتظر أمام الباب.' %}",
+ "justif_non_envoye": "{% translate 'لم يتم الإدلاء بالمبرر من طرف ولي الأمر' %}",
+ "justif_en_attente": "{% translate 'المبرر في انتظار المراجعة' %}",
+ "justif_refuse": "{% translate 'المبرر مرفوض' %}",
+ "prof_absent": "{% translate 'أستاذ لم يحضر' %}", "prof_texte": "{% translate '%p لم يحضر لحصة %m (%d) مع %c.' %}",
+ "prof_arrive": "{% translate 'وصل على الساعة %h.' %}", "compris": "{% translate 'حسناً' %}", "voir": "{% translate 'عرض' %}",
+ "ouvert": "{% translate '%s: يُفتح الباب.' %}", "ferme": "{% translate '%s: يبقى الباب مغلقاً.' %}"}</script>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+{% block scripts %}{% endblock %}
+<script src="{% static 'js/app.js' %}?v=4"></script>
+{% if est_parent %}{% include "_assistant.html" %}{% endif %}
+</body>
+</html>

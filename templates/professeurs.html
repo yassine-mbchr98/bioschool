@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "الأساتذة" %}{% endblock %}
+{% block entete %}{% translate "الأساتذة" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete"><div><h1>{% translate "الأساتذة" %}</h1></div>
+  <a class="btn btn-doux" href="{% url 'identifiants' %}?voir=profs"><i class="bi bi-printer"></i> {% translate "طباعة الحسابات (اسم المستخدم وكلمة المرور)" %}</a></div>
+<div class="row g-3">
+  <div class="col-xl-8"><div class="carte"><div class="table-responsive"><table class="tableau">
+    <thead><tr><th>{% translate "الأستاذ" %}</th><th>PPR</th><th>{% translate "اسم المستخدم" %}</th><th>{% translate "بصمة الباب" %}</th><th>{% translate "الحصص" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for p in profs %}
+    <tr><td><div class="nom-eleve"><span class="avatar">{{ p.user.first_name|slice:":1" }}</span>{{ p }}</div></td>
+      <td class="code">{{ p.ppr }}</td><td class="code">{{ p.user.username }}</td>
+      <td>{% if p.empreinte_id %}<span class="etiquette bleu"><i class="bi bi-fingerprint"></i> {{ p.empreinte_id }}</span>{% else %}<span class="etiquette neutre">{% translate "بدون" %}</span>{% endif %}</td>
+      <td>{{ p.horaire_set.count }}</td>
+      <td class="text-end"><a class="btn btn-fantome btn-sm" href="{% url 'professeur_modifier' p.pk %}"><i class="bi bi-pencil"></i></a></td></tr>
+    {% empty %}
+    <tr><td colspan="6"><div class="vide"><i class="bi bi-person-badge"></i>{% translate "لا يوجد أي أستاذ." %}</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div></div></div>
+  <div class="col-xl-4"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-person-plus"></i> {% translate "إضافة أستاذ" %}</h2></div>
+    <form method="post">{% csrf_token %}{% include "champs.html" %}
+      <button class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i> {% translate "إضافة" %}</button></form>
+  </div></div>
+</div>
+{% endblock %}

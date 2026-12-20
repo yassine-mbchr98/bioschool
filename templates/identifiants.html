@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "حسابات الدخول" %}{% endblock %}
+{% block entete %}{% translate "حسابات الدخول" %}{% endblock %}
+{% block contenu %}
+<style>
+  .mdp { font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace; font-size: 1.05rem; font-weight: 700;
+         letter-spacing: .08em; direction: ltr; unicode-bidi: isolate; }
+  .cache-mdp .mdp { filter: blur(6px); user-select: none; }
+</style>
+
+<div class="page-tete">
+  <div><h1>{% translate "حسابات الدخول" %}</h1>
+    <p>{% if voir == "profs" %}{% translate "الأساتذة" %}{% else %}{% translate "أولياء الأمور" %}{% if classe %} · {{ classe }}{% endif %}{% endif %}
+      · {% blocktranslate with n=liste|length %}عدد الحسابات: {{ n }}{% endblocktranslate %}</p></div>
+  <div class="d-flex gap-2 flex-wrap align-items-start">
+    <form method="get">
+      <select class="form-select" style="min-width:220px" name="voir" onchange="this.form.submit()" aria-label="{% translate 'الحسابات' %}">
+        <option value="profs"{% if choix == "profs" %} selected{% endif %}>{% translate "الأساتذة" %}</option>
+        <option value="parents"{% if choix == "parents" %} selected{% endif %}>{% translate "أولياء الأمور: كل الأقسام" %}</option>
+        {% for c in classes %}<option value="c{{ c.pk }}"{% if classe and c.pk == classe.pk %} selected{% endif %}>{% blocktranslate with c=c %}أولياء الأمور: {{ c }}{% endblocktranslate %}</option>{% endfor %}
+      </select>
+      <noscript><button class="btn btn-doux mt-2">{% translate "عرض" %}</button></noscript>
+    </form>
+    {% if nb_connus %}<a class="btn btn-or" href="{% url 'identifiants_imprimer' %}?{{ params }}" target="_blank" rel="noopener">
+      <i class="bi bi-printer"></i> {% blocktranslate with n=nb_connus %}طباعة ورقة لكل واحد ({{ n }}){% endblocktranslate %}</a>{% endif %}
+    {% if nb_inconnus %}<form method="post" action="{% url 'identifiants_nouveaux' %}"
+        data-confirmer="{% blocktranslate with n=nb_inconnus %}إنشاء كلمة مرور جديدة لـ {{ n }} حساب كلمة مرورهم غير معروفة؟ كلمات المرور القديمة لهذه الحسابات لن تعمل.{% endblocktranslate %}">{% csrf_token %}
+      <input type="hidden" name="voir" value="{{ voir }}">{% if classe %}<input type="hidden" name="classe" value="{{ classe.pk }}">{% endif %}
+      <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+      <button class="btn btn-doux"><i class="bi bi-magic"></i> {% blocktranslate with n=nb_inconnus %}كلمات مرور للحسابات الناقصة ({{ n }}){% endblocktranslate %}</button>
+    </form>{% endif %}
+  </div>
+</div>
+
+<div class="carte mb-3">
+  <p class="mb-1"><i class="bi bi-person-vcard"></i>
+    {% translate "يدخل كل أستاذ وكل ولي أمر إلى الموقع أو إلى تطبيق الهاتف باسم المستخدم وكلمة المرور. اطبع ورقة لكل واحد وسلّمها له يداً بيد." %}</p>
+  <p class="mb-1 text-muted small"><i class="bi bi-question-circle"></i>
+    {% translate "«غير معروفة»: الحسابات التي أُنشئت قبل هذه الصفحة (أو غُيّرت كلمة مرورها من صفحة admin) لا تُحفظ كلمة مرورها. اضغط «كلمة مرور جديدة» ثم اطبع الورقة." %}
+    {% translate "«اختارها صاحب الحساب»: غيّرها بنفسه، فلا تحتاج ورقة. إذا نسيها، أعطه كلمة مرور جديدة." %}</p>
+  <p class="text-muted small mb-0"><i class="bi bi-shield-lock"></i>
+    {% translate "هذه الصفحة للإدارة فقط. لا تترك الأوراق في مكان يراها فيه الآخرون، وأعطِ كلمة مرور جديدة لكل من ضاعت ورقته." %}</p>
+</div>
+
+<div class="carte cache-mdp" id="tableau-ids">
+  <div class="d-flex justify-content-end mb-2">
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="voir-mdp" onchange="document.getElementById('tableau-ids').classList.toggle('cache-mdp', !this.checked)">
+      <label class="form-check-label" for="voir-mdp">{% translate "إظهار كلمات المرور" %}</label>
+    </div>
+  </div>
+  <div class="table-responsive"><table class="tableau">
+  <thead><tr><th class="d-none d-sm-table-cell">#</th><th>{% translate "الاسم الكامل" %}</th>
+    <th class="d-none d-md-table-cell">{% if voir == "profs" %}{% translate "رقم التأجير (PPR)" %}{% else %}{% translate "الأبناء" %}{% endif %}</th>
+    <th>{% translate "اسم المستخدم" %}</th><th>{% translate "كلمة المرور" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for d in liste %}
+  <tr id="i{{ d.genre }}{{ d.id }}">
+    <td class="text-muted d-none d-sm-table-cell">{{ forloop.counter }}</td>
+    <td><div class="nom-eleve"><span class="avatar{% if voir != 'profs' %} bleu{% endif %}">{{ d.nom|slice:":1" }}</span>{{ d.nom }}</div>
+      {% if not d.actif %}<span class="etiquette absent">{% translate "حساب موقوف" %}</span>{% endif %}</td>
+    <td class="d-none d-md-table-cell">{% if voir == "profs" %}<span class="code">{{ d.ppr }}</span>{% else %}{% for e in d.enfants %}<span class="etiquette bleu">{{ e.nom }} ({{ e.classe }})</span> {% empty %}<span class="etiquette neutre">{% translate "بدون" %}</span>{% endfor %}{% endif %}</td>
+    <td class="code">{{ d.username }}</td>
+    <td>{% if d.mot_de_passe %}<span class="mdp">{{ d.mot_de_passe }}</span>{% elif d.personnel %}<span class="etiquette ok" title="{% translate 'إذا نسيها، أعطه كلمة مرور جديدة.' %}">{% translate "اختارها صاحب الحساب" %}</span>{% else %}<span class="etiquette attente">{% translate "غير معروفة" %}</span>{% endif %}</td>
+    <td class="text-end text-nowrap">
+      {% if d.mot_de_passe %}<a class="btn btn-fantome btn-sm" href="{% url 'identifiants_imprimer' %}?voir={{ voir }}&ids={{ d.id }}" target="_blank" rel="noopener" title="{% translate 'طباعة الورقة' %}"><i class="bi bi-printer"></i></a>{% endif %}
+      <form method="post" class="d-inline" action="{% url 'identifiant_nouveau' d.genre d.id %}"
+            data-confirmer="{% translate 'إعطاء كلمة مرور جديدة لهذا الحساب؟ كلمة المرور القديمة لن تعمل.' %}">{% csrf_token %}
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}#i{{ d.genre }}{{ d.id }}">
+        <button class="btn btn-fantome btn-sm"><i class="bi bi-arrow-repeat"></i><span class="d-none d-sm-inline"> {% translate "كلمة مرور جديدة" %}</span></button>
+      </form></td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6"><div class="vide"><i class="bi bi-people"></i>{% if voir == "profs" %}{% translate "لا يوجد أي أستاذ." %}{% else %}{% translate "لا يوجد أي ولي أمر." %}{% endif %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

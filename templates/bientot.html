@@ -1,0 +1,13 @@
+{% load i18n static %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if LANG == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioSchool ID</title>
+</head>
+<body style="font-family: Tahoma, sans-serif; padding: 40px">
+  <h1>BioSchool ID</h1>
+  <p>{% translate "هذه الصفحة في طور الإنجاز." %}</p>
+  <p><a href="/admin/">/admin/</a></p>
+</body>
+</html>

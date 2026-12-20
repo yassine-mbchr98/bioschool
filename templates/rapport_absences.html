@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "التقرير الشهري للغياب" %}{% endblock %}
+{% block entete %}{% translate "مسطرة الغياب" %}{% endblock %}
+{% block contenu %}
+<style>
+  @media print {
+    .side, .topbar, header, nav, .no-print { display: none !important; }
+    .carte { box-shadow: none !important; border: 1px solid #999 !important; }
+    textarea { border: 1px solid #999 !important; }
+  }
+  .rapport th, .rapport td { text-align: center; }
+  .rapport td:first-child, .rapport th:first-child { text-align: start; }
+  .rapport tr.total td { font-weight: 700; background: rgba(0,0,0,.04); }
+</style>
+<div class="page-tete">
+  <div><h1>{% translate "الإحصاء الشهري للتلاميذ المتغيبين والمشطب عليهم" %}</h1>
+    <p>{% blocktranslate with m=mois_nom %}شهر {{ m }} – يُرفع إلى النيابة الإقليمية (المرحلة الثالثة من المسطرة، نموذج ص 194).{% endblocktranslate %}</p></div>
+  <div class="d-flex gap-2 no-print">
+    <form method="get"><select class="form-select" name="mois" onchange="this.form.submit()">
+      {% for v, l in mois_choix %}<option value="{{ v }}" {% if v == mois %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select></form>
+    <button class="btn btn-or" onclick="window.print()"><i class="bi bi-printer"></i> {% translate "طباعة" %}</button>
+    <a class="btn btn-fantome" href="{% url 'procedure_absences' %}"><i class="bi bi-arrow-right"></i> {% translate "المسطرة" %}</a>
+  </div>
+</div>
+
+{% if sans_sexe %}<div class="alert alert-warning no-print">{% blocktranslate count n=sans_sexe %}تلميذ واحد بدون جنس محدد: يُحسب في المجموع فقط. حدده في بطاقة التلميذ.{% plural %}{{ n }} تلاميذ بدون جنس محدد: يُحسبون في المجموع فقط. حدده في بطاقة التلميذ.{% endblocktranslate %}</div>{% endif %}
+
+<div class="carte mb-3"><div class="table-responsive"><table class="tableau rapport">
+  <thead>
+    <tr><th rowspan="2">{% translate "المستوى" %}</th>
+      {% for c, l in categories %}<th colspan="3">{% if forloop.last %}{{ l }}{% else %}{% blocktranslate with d=l %}المتغيبون لمدة {{ d }}{% endblocktranslate %}{% endif %}</th>{% endfor %}</tr>
+    <tr>{% for c in categories %}<th>{% translate "ذكور" %}</th><th>{% translate "إناث" %}</th><th>{% translate "المجموع" %}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+  {% for l in lignes %}
+  <tr{% if l.total %} class="total"{% endif %}><td>{{ l.niveau }}</td>{% for x in l.cellules %}<td>{{ x }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="text-muted small mb-0">{% translate "كل تلميذ يُحسب مرة واحدة، في أعلى مرحلة وصلها خلال الشهر. الأسبوع = أيام الدراسة في الأسبوع حسب استعمال زمن القسم." %}</p>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="carte h-100"><h2 class="h6">{% translate "أسباب الغياب" %}</h2><textarea class="form-control" rows="6"></textarea></div></div>
+  <div class="col-md-4"><div class="carte h-100"><h2 class="h6">{% translate "الإجراءات المتخذة" %}</h2><textarea class="form-control" rows="6"></textarea></div></div>
+  <div class="col-md-4"><div class="carte h-100"><h2 class="h6">{% translate "المقترحات والتوصيات" %}</h2><textarea class="form-control" rows="6"></textarea></div></div>
+</div>
+
+<div class="carte no-print">
+  <div class="carte-titre"><h2>{% translate "التلاميذ المعنيون" %}</h2></div>
+  <div class="table-responsive"><table class="tableau">
+    <thead><tr><th>{% translate "التلميذ" %}</th><th>{% translate "القسم" %}</th><th>{% translate "الجنس" %}</th><th>{% translate "المرحلة" %}</th><th>{% translate "التاريخ" %}</th></tr></thead>
+    <tbody>
+    {% for m in details %}
+    <tr><td><a href="{% url 'procedure_absences' %}?statut=tout&eleve={{ m.eleve.pk }}">{{ m.eleve }}</a></td><td>{{ m.eleve.classe }}</td>
+      <td>{{ m.eleve.get_sexe_display|default:"–" }}</td><td>{{ m.get_etape_display }}</td><td class="code">{{ m.jour|date:"d/m/Y" }}</td></tr>
+    {% empty %}
+    <tr><td colspan="5"><div class="vide"><i class="bi bi-emoji-smile"></i>{% translate "لا يوجد أي تلميذ متغيب لمدة أسبوع أو أكثر خلال هذا الشهر." %}</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

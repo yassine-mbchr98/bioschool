@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n static l10n porte %}
+{% block titre %}{% translate "أقسامي" %}{% endblock %}
+{% block entete %}{% translate "فضاء الأستاذ" %}{% endblock %}
+{% block contenu %}
+<div class="bienvenue">
+  <img src="{% static 'img/logo.png' %}" alt="">
+  <div><h1>{% translate "مرحباً" %} {{ user.get_full_name|default:user.username }}</h1></div>
+</div>
+{% include "_alertes_prof.html" %}
+<div class="row g-3">
+  <div class="col-xl-4">
+    {% bouton_porte %}
+    {% if vacance %}<div class="carte mb-3"><p class="mb-0"><i class="bi bi-umbrella"></i> {% blocktranslate with t=vacance.titre %}عطلة: {{ t }}. لا توجد دراسة هذا اليوم.{% endblocktranslate %}</p></div>{% endif %}
+    <div class="carte mb-3">
+      <div class="carte-titre"><h2><i class="bi bi-clock"></i> {% translate "حصصي اليوم" %}</h2></div>
+      {% for s in seances %}
+      <div class="seance"><span class="heure code">{{ s.debut|time:"H:i" }} – {{ s.fin|time:"H:i" }}</span>
+        <div><b>{{ s.classe }}</b><br><small class="text-muted">{% translate s.matiere %} | {% translate "القاعة" %} {{ s.salle }}</small></div></div>
+      {% empty %}
+      <div class="vide"><i class="bi bi-cup-hot"></i>{% translate "لا توجد حصص اليوم." %}</div>
+      {% endfor %}
+    </div>
+    {% include "_vacances_a_venir.html" %}
+  </div>
+  <div class="col-xl-8"><div class="row g-3">
+    {% for c in stats %}
+    <div class="col-md-6"><div class="carte classe-carte">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><h3>{{ c.nom }}</h3><small class="text-muted">{% translate "التلاميذ" %}: {{ c.eleves }}</small></div>
+        <a class="btn btn-doux btn-sm" href="{% url 'prof_classe' c.id %}">{% translate "التفاصيل" %} <i class="bi bi-chevron-{% if LANG == 'ar' %}left{% else %}right{% endif %}"></i></a>
+      </div>
+      {% if c.aujourdhui.cours %}
+      <div class="chips">
+        <span class="etiquette ok"><i class="bi bi-person-check"></i> {% translate "الحاضرون" %}: {{ c.aujourdhui.presents }}</span>
+        <span class="etiquette absent"><i class="bi bi-person-dash"></i> {% translate "الغائبون" %}: {{ c.aujourdhui.absents }}</span>
+        <span class="etiquette retard"><i class="bi bi-alarm"></i> {% translate "المتأخرون" %}: {{ c.aujourdhui.retards }}</span>
+      </div>
+      {% else %}<span class="text-muted small"><i class="bi bi-calendar-x"></i> {% translate "لا توجد حصص لهذا القسم اليوم." %}</span>{% endif %}
+      {% if c.veille.date %}
+      <div class="absents-hier"><small><i class="bi bi-clock-history"></i> {% translate "غابوا في آخر حصة" %} ({{ c.veille.date|date:"l j F" }})</small>
+        <div class="chips">{% for nom in c.veille.absents %}<span class="etiquette absent">{{ nom }}</span>{% empty %}<span class="etiquette ok">{% translate "لا أحد" %}</span>{% endfor %}</div></div>
+      {% endif %}
+      <div>
+        <div class="d-flex justify-content-between small mb-1"><span>{% translate "نسبة الغياب (آخر 30 يوماً)" %}</span><b class="chiffre-ltr">{{ c.mois.taux|unlocalize }}%</b></div>
+        <div class="barre"><span style="width: {{ c.mois.taux|unlocalize }}%"></span></div>
+        <small class="text-muted">{% translate "أيام الدراسة" %}: {{ c.mois.jours }} | {% translate "مجموع ساعات الغياب" %}: {{ c.mois.absences }}</small>
+      </div>
+    </div></div>
+    {% empty %}
+    <div class="col-12"><div class="carte"><div class="vide"><i class="bi bi-easel2"></i>{% translate "لا توجد أقسام مرتبطة بحسابك في استعمال الزمن." %}</div></div></div>
+    {% endfor %}
+  </div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% load i18n %}{% if etat == "present" %}<span class="etiquette ok"><i class="bi bi-check2"></i> {% translate "دخل اليوم" %}</span>
+{% elif etat == "retard" %}<span class="etiquette retard"><i class="bi bi-alarm"></i> {% translate "دخل متأخراً" %}</span>
+{% elif etat == "pas_encore" %}<span class="etiquette absent"><i class="bi bi-hourglass-split"></i> {% translate "لم يدخل بعد" %}</span>
+{% else %}<span class="etiquette neutre">{% translate "لا حصة اليوم" %}</span>{% endif %}

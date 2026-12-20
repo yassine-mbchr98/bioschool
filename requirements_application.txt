@@ -1,0 +1,3 @@
+# Application mobile BioSchool ID (Flet) : pip install -r requirements_application.txt
+flet[all]==1.0.5
+requests

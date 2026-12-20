@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "الرموز السرية" %}{% endblock %}
+{% block entete %}{% translate "الرموز السرية" %}{% endblock %}
+{% block contenu %}
+<style>
+  .pin { font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace; font-size: 1.2rem; font-weight: 700;
+         letter-spacing: .22em; direction: ltr; unicode-bidi: isolate; }
+  .fiches { display: none; }
+  @media print {
+    .side, .topbar, .toasts, .ecran-seulement { display: none !important; }
+    .main { margin: 0 !important; padding: 0 !important; }
+    .contenu { padding: 0 !important; }
+    .fiches { display: grid; grid-template-columns: 1fr 1fr; }
+    .fiche { border: 1px dashed #888; padding: 14px 16px; break-inside: avoid; color: #000; }
+    .fiche b { font-size: 1.05rem; }
+    .fiche .pin { font-size: 1.6rem; display: block; margin-top: 6px; }
+  }
+</style>
+
+<div class="page-tete ecran-seulement">
+  <div><h1>{% translate "الرموز السرية" %}</h1>
+    <p>{% if profs %}{% translate "الأساتذة" %} · {% blocktranslate with n=eleves|length %}عدد الأساتذة: {{ n }}{% endblocktranslate %}{% else %}{{ classe }} · {% blocktranslate with n=eleves|length %}عدد التلاميذ: {{ n }}{% endblocktranslate %}{% endif %}</p></div>
+  <div class="d-flex gap-2 flex-wrap">
+    <form method="get">
+      <select class="form-select" style="min-width:170px" name="voir" onchange="this.form.submit()" aria-label="{% translate 'القسم' %}">
+        {% for c in classes %}<option value="{{ c.pk }}"{% if not profs and c.pk == classe.pk %} selected{% endif %}>{{ c }}</option>{% endfor %}
+        <option value="profs"{% if profs %} selected{% endif %}>{% translate "الأساتذة" %}</option>
+      </select>
+      <noscript><button class="btn btn-doux mt-2">{% translate "عرض" %}</button></noscript>
+    </form>
+    {% if eleves %}<button type="button" class="btn btn-or" onclick="window.print()"><i class="bi bi-printer"></i> {% if profs %}{% translate "طباعة ورقة لكل أستاذ" %}{% else %}{% translate "طباعة ورقة لكل تلميذ" %}{% endif %}</button>{% endif %}
+  </div>
+</div>
+
+<div class="carte mb-3 ecran-seulement">
+  <p class="mb-1"><i class="bi bi-key"></i>
+    {% if profs %}{% translate "كل أستاذ عنده رمز سري من 6 أرقام. يكتبه في شاشة الباب فيُفتح له الباب دائماً." %}{% else %}{% translate "كل تلميذ عنده رمز سري من 6 أرقام. يكتبه في شاشة الباب إذا لم تعمل البصمة ولا الوجه، والحضور يُسجَّل بنفس القواعد." %}{% endif %}</p>
+  <p class="text-muted small mb-0"><i class="bi bi-shield-lock"></i>
+    {% translate "أعطِ كل تلميذ رمزه وحده: من يعرف رمز تلميذ آخر يستطيع تسجيل الحضور مكانه. إذا عرفه أحد، اضغط «رمز جديد»." %}</p>
+</div>
+
+<div class="carte ecran-seulement"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th class="d-none d-sm-table-cell">#</th><th>{% translate "الاسم الكامل" %}</th>
+    <th class="d-none d-md-table-cell">{% if profs %}{% translate "رقم التأجير (PPR)" %}{% else %}{% translate "رقم مسار (CNE)" %}{% endif %}</th><th>{% translate "الرمز السري" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for e in eleves %}
+  <tr id="e{{ e.pk }}">
+    <td class="text-muted d-none d-sm-table-cell">{{ forloop.counter }}</td>
+    <td><div class="nom-eleve"><span class="avatar bleu">{% if profs %}{{ e.user.first_name|slice:":1" }}{% else %}{{ e.prenom|slice:":1" }}{% endif %}</span>{{ e }}</div></td>
+    <td class="code d-none d-md-table-cell">{% if profs %}{{ e.ppr }}{% else %}{{ e.cne }}{% endif %}</td>
+    <td><span class="pin">{{ e.code_pin }}</span></td>
+    <td class="text-end">
+      <form method="post" action="{% if profs %}{% url 'code_nouveau_prof' e.pk %}{% else %}{% url 'code_nouveau' e.pk %}{% endif %}" data-confirmer="{% if profs %}{% translate 'إعطاء رمز سري جديد لهذا الأستاذ؟ الرمز القديم لن يعمل.' %}{% else %}{% translate 'إعطاء رمز سري جديد لهذا التلميذ؟ الرمز القديم لن يعمل.' %}{% endif %}">{% csrf_token %}
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}#e{{ e.pk }}">
+        <button class="btn btn-fantome btn-sm text-nowrap"><i class="bi bi-arrow-repeat"></i><span class="d-none d-sm-inline"> {% translate "رمز جديد" %}</span></button>
+      </form></td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5"><div class="vide"><i class="bi bi-people"></i>{% if profs %}{% translate "لا يوجد أي أستاذ." %}{% else %}{% translate "لا يوجد أي تلميذ." %}{% endif %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+
+<div class="fiches">
+  {% for e in eleves %}<div class="fiche">BioSchool ID · {% if profs %}{% translate "الأساتذة" %}{% else %}{{ classe }}{% endif %}<br><b>{{ e }}</b>
+    <span class="pin">{{ e.code_pin }}</span><small>{% translate "الرمز السري للباب: لا تعطه لأحد." %}</small></div>{% endfor %}
+</div>
+{% endblock %}

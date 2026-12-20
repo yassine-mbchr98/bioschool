@@ -1,0 +1,68 @@
+{% load i18n %}{# v7: «فتح الباب» عن بعد (الأستاذ والإدارة). الجهاز كيسول الموقع كل 2 ثواني. #}
+<div class="carte mb-3 porte-distance">
+  <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+    <div>
+      <h2 class="h6 mb-1"><i class="bi bi-door-open"></i> {% translate "فتح الباب" %}</h2>
+      <span class="etiquette {% if en_ligne %}ok{% else %}neutre{% endif %} porte-connexion"><i class="bi bi-wifi"></i>
+        {% if en_ligne %}{% translate "الباب متصل" %}{% else %}{% translate "الباب غير متصل الآن" %}{% endif %}</span>
+    </div>
+    {% if autorise %}
+    <form method="post" action="{% url 'porte_ouvrir' %}" class="porte-form">
+      <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+      <button type="submit" class="btn btn-or" data-texte="{% translate 'فتح الباب' %}" data-confirmer="{% translate 'اضغط مرة أخرى للتأكيد' %}">
+        <i class="bi bi-unlock"></i> <span>{% translate "فتح الباب" %}</span></button>
+    </form>
+    {% endif %}
+  </div>
+  {% if autorise %}<p class="text-muted small mt-2 mb-0">{% translate "يُفتح القفل 5 ثوانٍ. يُسجَّل اسمك في سجل الباب." %}</p>
+  {% else %}<p class="text-muted small mt-2 mb-0"><i class="bi bi-info-circle"></i> {{ raison }}</p>{% endif %}
+  <div class="porte-message small mt-2" hidden></div>
+  {% if historique %}
+  <div class="mt-2 small">
+    <div class="text-muted mb-1">{% translate "آخر عمليات الفتح عن بعد" %}</div>
+    {% for h in historique %}
+    <div class="d-flex justify-content-between gap-2 border-top py-1"><span>{{ h.nom }} <span class="text-muted">({{ h.source }})</span></span>
+      <span><span class="code">{{ h.quand|date:"d/m H:i" }}</span>
+      {% if h.etat == "ouverte" %}<span class="etiquette ok">{% translate "فُتح" %}</span>{% elif h.etat == "attente" %}<span class="etiquette attente">{% translate "في الانتظار" %}</span>{% else %}<span class="etiquette neutre">{% translate "لم يصل الأمر" %}</span>{% endif %}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% if autorise %}
+<script>
+(function () {
+  const form = document.currentScript.previousElementSibling.querySelector(".porte-form");
+  if (!form) return;
+  const carte = form.closest(".porte-distance"), bouton = form.querySelector("button"), texte = bouton.querySelector("span");
+  const msg = carte.querySelector(".porte-message");
+  const MSG = {attente: "{% translate 'جاري فتح الباب...' %}", ouverte: "{% translate 'تم فتح الباب.' %}",
+               expiree: "{% translate 'لم يستلم الباب الأمر: تأكد أن الجهاز متصل بالشبكة.' %}",
+               erreur: "{% translate 'تعذر الاتصال بالموقع.' %}"};
+  let arme = null;
+  function montrer(t, classe) { msg.hidden = false; msg.className = "porte-message small mt-2 " + classe; msg.textContent = t; }
+  function suivre(id, n) {
+    fetch("{% url 'porte_etat' 0 %}".replace("/0/", "/" + id + "/"), {credentials: "same-origin"})
+      .then(r => r.json()).then(d => {
+        if (d.etat === "attente" && n < 12) { setTimeout(() => suivre(id, n + 1), 1000); return; }
+        montrer(MSG[d.etat === "attente" ? "expiree" : d.etat], d.etat === "ouverte" ? "text-success" : "text-danger");
+        bouton.disabled = false;
+      }).catch(() => { montrer(MSG.erreur, "text-danger"); bouton.disabled = false; });
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!arme) {                                     // أول ضغطة: كنطلبو التأكيد (4 ثواني)
+      texte.textContent = bouton.dataset.confirmer;
+      arme = setTimeout(() => { texte.textContent = bouton.dataset.texte; arme = null; }, 4000);
+      return;
+    }
+    clearTimeout(arme); arme = null; texte.textContent = bouton.dataset.texte;
+    bouton.disabled = true; montrer(MSG.attente, "text-muted");
+    fetch(form.action, {method: "POST", body: new FormData(form), credentials: "same-origin"})
+      .then(r => r.json().then(d => ({ok: r.ok, d}))).then(({ok, d}) => {
+        if (!ok) { montrer(d.message || MSG.erreur, "text-danger"); bouton.disabled = false; return; }
+        suivre(d.id, 0);
+      }).catch(() => { montrer(MSG.erreur, "text-danger"); bouton.disabled = false; });
+  });
+})();
+</script>
+{% endif %}

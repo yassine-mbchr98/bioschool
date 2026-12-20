@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "التقارير" %}{% endblock %}
+{% block entete %}{% translate "التقارير" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "التقارير" %}</h1></div>
+  <div class="d-flex gap-2">
+    <form class="d-flex gap-2" method="get"><select class="form-select" name="mois">
+      {% for numero, nom in mois_liste %}<option value="{{ numero }}" {% if numero == mois %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+    </select><button class="btn btn-doux">{% translate "عرض" %}</button></form>
+    <a class="btn btn-or" href="{% url 'export_excel' %}?mois={{ mois }}"><i class="bi bi-file-earmark-excel"></i> {% translate "تصدير إلى Excel" %}</a>
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="carte kpi"><div class="bulle jaune"><i class="bi bi-alarm"></i></div><div><b>{{ total }}</b><span>{% translate "التأخرات" %}</span></div></div></div>
+  <div class="col-md-4"><div class="carte kpi"><div class="bulle or"><i class="bi bi-hourglass-split"></i></div><div><b>{{ minutes }}</b><span>{% translate "دقائق التأخر" %}</span></div></div></div>
+  <div class="col-md-4"><div class="carte kpi"><div class="bulle rouge"><i class="bi bi-person-dash"></i></div><div><b>{{ absences }}</b><span>{% translate "ساعات الغياب" %}</span></div></div></div>
+</div>
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "القسم" %}</th><th>{% translate "عدد التأخرات" %}</th><th>{% translate "مجموع الدقائق" %}</th><th>{% translate "ساعات الغياب" %}</th></tr></thead>
+  <tbody>{% for nom, nombre, minutes_c, absences_c in lignes %}
+  <tr><td><b>{{ nom }}</b></td><td>{{ nombre }}</td><td>{{ minutes_c }}</td><td>{% if absences_c %}<span class="etiquette absent">{{ absences_c }}</span>{% else %}0{% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

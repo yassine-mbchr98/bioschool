@@ -1,0 +1,6 @@
+Django>=4.2,<5
+mysqlclient>=2.2
+openpyxl>=3.1
+polib>=1.2
+anthropic>=2.6
+opencv-python-headless==4.14.0.94

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% if eleve %}{% translate "تعديل تلميذ" %}{% else %}{% translate "إضافة تلميذ" %}{% endif %}{% endblock %}
+{% block entete %}{% translate "التلاميذ" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete"><div><h1>{% if eleve %}{% translate "تعديل تلميذ" %}{% else %}{% translate "إضافة تلميذ" %}{% endif %}</h1></div></div>
+<div class="row g-3">
+  <div class="col-lg-8 col-xl-7"><div class="carte">
+    <form method="post">{% csrf_token %}
+      {% include "champs.html" %}
+      <div class="d-flex gap-2"><button class="btn btn-primary"><i class="bi bi-check2"></i> {% translate "حفظ" %}</button>
+        <a class="btn btn-fantome" href="{% url 'eleves' %}">{% translate "إلغاء" %}</a></div>
+    </form>
+  </div></div>
+</div>
+{% endblock %}

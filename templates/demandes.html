@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "طلبات الباب" %}{% endblock %}
+{% block entete %}{% translate "طلبات الباب" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "طلبات الباب" %}</h1></div>
+  <form class="d-flex gap-2" method="get"><input type="hidden" name="statut" value="{{ statut }}">
+    <input class="form-control" type="date" name="date" value="{{ jour }}"><button class="btn btn-doux">{% translate "عرض" %}</button></form>
+</div>
+<ul class="nav nav-pills gap-2 mb-3">
+  <li class="nav-item"><a class="btn {% if not statut %}btn-primary{% else %}btn-fantome{% endif %}" href="?date={{ jour }}">{% translate "الكل" %}</a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'en_attente' %}btn-or{% else %}btn-fantome{% endif %}" href="?date={{ jour }}&statut=en_attente">{% translate "في الانتظار" %} <span class="etiquette attente">{{ nb.en_attente }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'accepte' %}btn-primary{% else %}btn-fantome{% endif %}" href="?date={{ jour }}&statut=accepte">{% translate "مقبول" %} <span class="etiquette ok">{{ nb.accepte }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'refuse' %}btn-primary{% else %}btn-fantome{% endif %}" href="?date={{ jour }}&statut=refuse">{% translate "مرفوض" %} <span class="etiquette absent">{{ nb.refuse }}</span></a></li>
+</ul>
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "الساعة" %}</th><th>{% translate "التلميذ" %}</th><th>{% translate "السبب" %}</th><th>{% translate "الحالة" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for d in liste %}
+  <tr data-demande="{{ d.pk }}"><td class="code">{{ d.heure_arrivee|time:"H:i" }}</td>
+    <td><div class="nom-eleve"><span class="avatar bleu">{{ d.eleve.prenom|slice:":1" }}</span><div>{{ d.eleve }}<br><small class="text-muted">{{ d.eleve.classe }}</small></div></div></td>
+    <td>{% if d.type == "absences" %}<span class="etiquette bloque"><i class="bi bi-slash-circle"></i> {% blocktranslate with n=d.nb_absences %}{{ n }} ساعات غياب{% endblocktranslate %}</span>
+        {% else %}<span class="etiquette retard"><i class="bi bi-alarm"></i> {% blocktranslate with m=d.minutes_retard %}متأخر {{ m }} دقيقة{% endblocktranslate %}</span>{% endif %}</td>
+    <td>{% if d.statut == "en_attente" %}<span class="etiquette attente"><span class="feu jaune" style="width:9px;height:9px"></span> {% translate "في الانتظار" %}</span>
+        {% elif d.statut == "accepte" %}<span class="etiquette ok"><i class="bi bi-door-open"></i> {% translate "مقبول" %}</span>
+        {% else %}<span class="etiquette absent"><i class="bi bi-door-closed"></i> {% translate "مرفوض" %}</span>{% endif %}
+      {% if d.traite_par %}<br><small class="text-muted">{{ d.traite_par.get_full_name|default:d.traite_par.username }} {{ d.traite_le|time:"H:i" }}</small>{% endif %}</td>
+    <td class="text-end text-nowrap">{% if d.statut == "en_attente" %}
+      <form class="d-inline" method="post" action="{% url 'accepter' d.pk %}">{% csrf_token %}<input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+        <button class="btn btn-accepter btn-sm"><i class="bi bi-door-open"></i> {% translate "السماح" %}</button></form>
+      <form class="d-inline" method="post" action="{% url 'refuser' d.pk %}">{% csrf_token %}<input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+        <button class="btn btn-refuser btn-sm"><i class="bi bi-x-lg"></i> {% translate "رفض" %}</button></form>{% endif %}</td></tr>
+  {% empty %}
+  <tr><td colspan="5"><div class="vide"><i class="bi bi-door-closed"></i>{% translate "لا توجد أي طلبات هنا." %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

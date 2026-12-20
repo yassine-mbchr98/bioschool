@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "سجل الدخول" %}{% endblock %}
+{% block entete %}{% translate "سجل الدخول" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "سجل الدخول" %}</h1></div>
+  <form class="d-flex gap-2" method="get"><input class="form-control" type="date" name="date" value="{{ jour }}">
+    <button class="btn btn-doux">{% translate "عرض" %}</button></form>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-xl-3"><div class="carte kpi"><div class="bulle vert"><i class="bi bi-box-arrow-in-left"></i></div><div><b>{{ pointages|length }}</b><span>{% translate "الحضور" %}</span></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="carte kpi"><div class="bulle jaune"><i class="bi bi-alarm"></i></div><div><b>{{ nb_retards }}</b><span>{% translate "التأخر" %}</span></div></div></div>
+</div>
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "الساعة" %}</th><th>{% translate "التلميذ" %}</th><th>{% translate "القسم" %}</th><th>{% translate "الحالة" %}</th></tr></thead>
+  <tbody>
+  {% for p in pointages %}
+  <tr><td class="code">{{ p.date_heure|time:"H:i" }}</td>
+    <td><div class="nom-eleve"><span class="avatar bleu">{{ p.eleve.prenom|slice:":1" }}</span>{{ p.eleve }}</div></td><td>{{ p.eleve.classe }}</td>
+    <td>{% if p.minutes_retard %}<span class="etiquette retard"><i class="bi bi-alarm"></i> {% blocktranslate with m=p.minutes_retard %}متأخر {{ m }} دقيقة{% endblocktranslate %}</span>
+        {% else %}<span class="etiquette ok"><i class="bi bi-check2"></i> {% translate "في الوقت" %}</span>{% endif %}</td></tr>
+  {% empty %}
+  <tr><td colspan="4"><div class="vide"><i class="bi bi-fingerprint"></i>{% translate "لم يُسجَّل أي دخول في هذا اليوم." %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

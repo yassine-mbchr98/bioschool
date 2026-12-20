@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "المبررات" %}{% endblock %}
+{% block entete %}{% translate "المبررات" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "المبررات" %}</h1></div>
+</div>
+<ul class="nav nav-pills gap-2 mb-3">
+  <li class="nav-item"><a class="btn {% if statut == 'en_attente' %}btn-or{% else %}btn-fantome{% endif %}" href="?statut=en_attente">{% translate "في الانتظار" %} <span class="etiquette attente">{{ nb.en_attente }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'accepte' %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=accepte">{% translate "مقبول" %} <span class="etiquette ok">{{ nb.accepte }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'refuse' %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=refuse">{% translate "مرفوض" %} <span class="etiquette absent">{{ nb.refuse }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if not statut %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=">{% translate "الكل" %}</a></li>
+</ul>
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "التاريخ" %}</th><th>{% translate "التلميذ" %}</th><th>{% translate "ولي الأمر" %}</th><th>{% translate "السبب" %}</th><th>{% translate "الملف" %}</th><th>{% translate "الحالة" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for j in liste %}
+  <tr><td class="code">{{ j.envoye_le|date:"d/m/Y H:i" }}
+      {% if j.delai %}<br>{% if j.delai.1 %}<span class="etiquette ok">{% blocktranslate with n=j.delai.0 %}داخل الأجل ({{ n }} يوم){% endblocktranslate %}</span>
+      {% else %}<span class="etiquette absent" title="{% blocktranslate with m=delai_max %}الأجل: {{ m }} أيام من أول غياب. يمكن استثنائياً قبول شهادة طبية.{% endblocktranslate %}">{% blocktranslate with n=j.delai.0 %}خارج الأجل ({{ n }} يوم){% endblocktranslate %}</span>{% endif %}{% endif %}</td>
+    <td><div class="nom-eleve"><span class="avatar bleu">{{ j.eleve.prenom|slice:":1" }}</span><div>{{ j.eleve }}<br><small class="text-muted">{{ j.eleve.classe }} | {% blocktranslate with n=j.nb_absences %}{{ n }} ساعات غياب{% endblocktranslate %}</small></div></div></td>
+    <td>{{ j.parent|default:"–" }}{% if j.parent.telephone %}<br><small class="code">{{ j.parent.telephone }}</small>{% endif %}</td>
+    <td style="max-width:260px">{{ j.motif|default:"–"|linebreaksbr }}</td>
+    <td><a class="btn btn-doux btn-sm" href="{% url 'justif_fichier' j.pk %}" target="_blank"><i class="bi bi-paperclip"></i> {% translate "فتح" %}</a></td>
+    <td>{% if j.statut == "en_attente" %}<span class="etiquette attente">{% translate "في الانتظار" %}</span>
+        {% elif j.statut == "accepte" %}<span class="etiquette ok"><i class="bi bi-check2"></i> {% translate "مقبول" %}</span>
+        {% else %}<span class="etiquette absent"><i class="bi bi-x"></i> {% translate "مرفوض" %}</span>{% endif %}
+      {% if j.traite_par %}<br><small class="text-muted">{{ j.traite_par.get_full_name|default:j.traite_par.username }} {{ j.traite_le|date:"d/m H:i" }}</small>{% endif %}
+      {% if j.remarque %}<br><small>{{ j.remarque }}</small>{% endif %}</td>
+    <td class="text-end">{% if j.statut == "en_attente" %}
+      <form method="post" class="d-flex flex-column gap-1" style="min-width:180px">{% csrf_token %}
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+        <input class="form-control form-control-sm" name="remarque" maxlength="200" placeholder="{% translate 'ملاحظة (اختياري)' %}">
+        <div class="d-flex gap-1">
+          <button class="btn btn-accepter btn-sm flex-fill" formaction="{% url 'justif_accepter' j.pk %}"><i class="bi bi-check2"></i> {% translate "قبول" %}</button>
+          <button class="btn btn-refuser btn-sm flex-fill" formaction="{% url 'justif_refuser' j.pk %}"><i class="bi bi-x-lg"></i> {% translate "رفض" %}</button>
+        </div></form>{% endif %}</td></tr>
+  {% empty %}
+  <tr><td colspan="7"><div class="vide"><i class="bi bi-file-earmark-check"></i>{% translate "لا توجد أي مبررات هنا." %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

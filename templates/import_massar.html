@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "استيراد من مسار" %}{% endblock %}
+{% block entete %}{% translate "التلاميذ" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete"><div><h1>{% translate "استيراد قسم من مسار" %}</h1></div></div>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="carte">
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <label class="depot d-block mb-3">
+        <i class="bi bi-file-earmark-excel"></i>
+        <h5 class="mt-2 mb-1" id="nom-fichier">{% translate "اختر ملف Excel أو اسحبه إلى هنا" %}</h5>
+        <span class="text-muted small">Export_…_1APIC-1_….xlsx</span>
+        <input type="file" name="fichier" accept=".xlsx" required onchange="document.getElementById('nom-fichier').textContent = this.files[0] ? this.files[0].name : ''">
+      </label>
+      {% for e in form.fichier.errors %}<div class="text-danger small mb-2"><i class="bi bi-exclamation-circle"></i> {{ e }}</div>{% endfor %}
+      <label class="form-label">{{ form.classe.label }}</label>{{ form.classe }}
+      {% for e in form.classe.errors %}<div class="text-danger small mt-1"><i class="bi bi-exclamation-circle"></i> {{ e }}</div>{% endfor %}
+      <button class="btn btn-or mt-3"><i class="bi bi-upload"></i> {% translate "استيراد" %}</button>
+    </form>
+  </div></div>
+  <div class="col-lg-5"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-list-ol"></i> {% translate "كيف؟" %}</h2></div>
+    <ol class="etapes">
+      <li><b>{% translate "من مسار" %}</b><br><span class="text-muted">{% translate "صدّر لائحة القسم (ملف Excel)، كما تفعل لإدخال النقط." %}</span></li>
+      <li><b>{% translate "هنا" %}</b><br><span class="text-muted">{% translate "التلاميذ الجدد يُضافون، والموجودون يُحدَّثون. رقم البصمة لا يتغير." %}</span></li>
+      <li><b>{% translate "أرقام البصمات" %}</b><br><span class="text-muted">{% translate "بعد الاستيراد تفتح صفحة القسم لتضع رقم البصمة لكل تلميذ." %}</span></li>
+    </ol>
+  </div></div>
+</div>
+{% endblock %}

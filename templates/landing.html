@@ -1,0 +1,46 @@
+{% load i18n static %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if LANG == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#0D1526">
+  <link rel="stylesheet" href="{% if LANG == 'ar' %}{% static 'css/bootstrap.rtl.min.css' %}{% else %}{% static 'css/bootstrap.min.css' %}{% endif %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+  <link rel="icon" href="{% static 'img/favicon.png' %}">
+  <title>BioSchool ID</title>
+</head>
+<body class="landing">
+  <div class="fond-halos"><div class="halo halo-or"></div><div class="halo halo-bleu"></div></div>
+  <header class="landing-haut">
+    <a class="marque" href="/"><img src="{% static 'img/logo.png' %}" alt=""><b>BioSchool <span>ID</span></b></a>
+    {% with classe_btn="btn-side btn-sm" %}<form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANG == "ar" %}<button class="btn {{ classe_btn }}" name="language" value="fr">Français</button>
+        {% else %}<button class="btn {{ classe_btn }}" name="language" value="ar">العربية</button>{% endif %}
+      </form>{% endwith %}
+  </header>
+  <main class="landing-hero">
+    <img class="landing-logo" src="{% static 'img/logo.png' %}" alt="BioSchool ID">
+    <h1>{% translate "الحضور" %} <span>{% translate "بالبصمة" %}</span></h1>
+    <div class="espaces">
+      <a class="espace" href="{% url 'login' %}?espace=admin">
+        <div class="icone or"><i class="bi bi-building-gear"></i></div>
+        <h2>{% translate "فضاء الإدارة" %}</h2>
+        <span class="aller">{% translate "الدخول" %} <i class="bi bi-arrow-{% if LANG == 'ar' %}left{% else %}right{% endif %}"></i></span>
+      </a>
+      <a class="espace" href="{% url 'login' %}?espace=prof">
+        <div class="icone bleu"><i class="bi bi-person-video3"></i></div>
+        <h2>{% translate "فضاء الأستاذ" %}</h2>
+        <span class="aller">{% translate "الدخول" %} <i class="bi bi-arrow-{% if LANG == 'ar' %}left{% else %}right{% endif %}"></i></span>
+      </a>
+      <a class="espace" href="{% url 'login' %}?espace=parent">
+        <div class="icone vert"><i class="bi bi-house-heart"></i></div>
+        <h2>{% translate "فضاء ولي الأمر" %}</h2>
+        <span class="aller">{% translate "الدخول" %} <i class="bi bi-arrow-{% if LANG == 'ar' %}left{% else %}right{% endif %}"></i></span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{{ objet }} – {{ m.eleve }}</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { font-family: "Traditional Arabic", "Amiri", "Segoe UI", Tahoma, sans-serif; font-size: 17px; line-height: 1.9;
+         color: #111; max-width: 780px; margin: 24px auto; padding: 0 16px; }
+  .tete { display: flex; justify-content: space-between; align-items: flex-start; font-size: 15px; }
+  .tete div { line-height: 1.6; }
+  h1 { text-align: center; font-size: 22px; margin: 34px 0 6px; text-decoration: underline; }
+  .sous { text-align: center; color: #555; font-size: 14px; margin-bottom: 26px; }
+  .ligne { margin: 6px 0; }
+  .corps { margin: 22px 0; text-align: justify; }
+  .signatures { display: flex; justify-content: space-between; margin-top: 50px; }
+  .signatures div { width: 45%; text-align: center; min-height: 90px; }
+  .pied { margin-top: 40px; font-size: 12px; color: #666; border-top: 1px solid #ccc; padding-top: 6px; }
+  .outils { text-align: center; margin-bottom: 20px; }
+  .outils button { font: inherit; font-size: 15px; padding: 6px 22px; cursor: pointer; }
+  @media print { .outils { display: none; } body { margin: 0; } }
+</style>
+</head>
+<body>
+<div class="outils"><button onclick="window.print()">🖨 طباعة</button></div>
+
+<div class="tete">
+  <div>المملكة المغربية<br>وزارة التربية الوطنية<br>المؤسسة: ............................</div>
+  <div>بتاريخ: {{ aujourdhui|date:"d/m/Y" }}<br>رقم المراسلة: ........{% if recommandee %}<br><b>رسالة مضمونة</b>{% endif %}</div>
+</div>
+
+<h1>{{ objet }}</h1>
+<div class="sous">مسطرة معالجة الغياب غير المبرر – {{ m.get_etape_display }}</div>
+
+{% if not engagement %}
+<div class="ligne">إلى السيد(ة): <b>{% for p in parents %}{{ p.user.get_full_name|default:p.user.username }}{% if not forloop.last %} / {% endif %}{% empty %}........................................{% endfor %}</b>، ولي أمر التلميذ(ة) <b>{{ m.eleve }}</b></div>
+<div class="ligne">القسم: <b>{{ m.eleve.classe }}</b> – رقم مسار: <b>{{ m.eleve.cne }}</b></div>
+<div class="ligne">الموضوع: <b>{{ objet }}</b></div>
+<div class="corps">سلام تام بوجود مولانا الإمام،<br>وبعد، {{ texte }}</div>
+<div class="ligne">والسلام.</div>
+<div class="signatures"><div></div><div>توقيع المدير(ة)</div></div>
+{% else %}
+<div class="corps">{{ texte }}</div>
+<div class="ligne">رقم البطاقة الوطنية: ....................  الهاتف: {% for p in parents %}{{ p.telephone|default:"...................." }}{% empty %}....................{% endfor %}</div>
+<div class="signatures"><div>توقيع ولي الأمر</div><div>توقيع المدير(ة)</div></div>
+{% endif %}
+
+<div class="pied">تحفظ نسخة من هذه المراسلة في الملف المدرسي للتلميذ(ة). المرجع: دليل الحياة المدرسية (2008)، مسطرة معالجة الغياب.</div>
+</body>
+</html>

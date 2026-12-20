@@ -1,0 +1,82 @@
+{% load i18n %}
+<button class="assistant-btn" id="assistant-btn" type="button" aria-controls="assistant-panneau" aria-expanded="false"
+        title="{% translate 'المساعد' %}" aria-label="{% translate 'المساعد' %}"><i class="bi bi-chat-dots-fill"></i></button>
+<section class="assistant-panneau" id="assistant-panneau" hidden aria-label="{% translate 'المساعد' %}">
+  <div class="assistant-tete">
+    <i class="bi bi-robot fs-5"></i><b>{% translate "المساعد" %}</b>
+    <button type="button" id="assistant-effacer" title="{% translate 'محادثة جديدة' %}" aria-label="{% translate 'محادثة جديدة' %}"><i class="bi bi-arrow-counterclockwise"></i></button>
+    <button type="button" id="assistant-fermer" aria-label="{% translate 'إغلاق' %}"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="assistant-fil" id="assistant-fil" aria-live="polite">
+    <div class="msg bot">{% translate "مرحباً! أنا مساعد BioSchool ID. كيف يمكنني مساعدتك بخصوص أبنائك؟" %}</div>
+    {% for m in assistant_historique %}<div class="msg {% if m.role == 'user' %}moi{% else %}bot{% endif %}">{{ m.content }}{% if m.liens %}<div class="msg-liens">{% for l in m.liens %}<a class="btn btn-doux btn-sm" href="{{ l.url }}">{{ l.texte }}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
+  </div>
+  <div class="assistant-suggestions" id="assistant-suggestions">
+    <button type="button" class="btn btn-doux btn-sm">{% translate "ابني غاب، أين أرسل المبرر؟" %}</button>
+    <button type="button" class="btn btn-doux btn-sm">{% translate "كم عدد غيابات ابني؟" %}</button>
+    <button type="button" class="btn btn-doux btn-sm">{% translate "ما هي حصص الغد؟" %}</button>
+    <button type="button" class="btn btn-doux btn-sm">{% translate "لماذا لا يُفتح الباب لابني؟" %}</button>
+  </div>
+  <form class="assistant-saisie" id="assistant-form">
+    <textarea class="form-control form-control-sm" id="assistant-message" rows="1" maxlength="1000" placeholder="{% translate 'اكتب سؤالك...' %}"></textarea>
+    <button class="btn btn-primary btn-sm" aria-label="{% translate 'إرسال' %}"><i class="bi bi-send"></i></button>
+  </form>
+</section>
+<script id="assistant-textes" type="application/json">{"attente": "{% translate 'المساعد يكتب...' %}", "erreur": "{% translate 'تعذر الاتصال بالمساعد. حاول بعد قليل.' %}", "url": "{% url 'parent_assistant' %}"}</script>
+<script>
+(function () {
+  "use strict";
+  var btn = document.getElementById("assistant-btn"), panneau = document.getElementById("assistant-panneau"),
+      fil = document.getElementById("assistant-fil"), form = document.getElementById("assistant-form"),
+      champ = document.getElementById("assistant-message"), T = JSON.parse(document.getElementById("assistant-textes").textContent),
+      csrf = document.querySelector('meta[name="csrf-token"]').content, occupe = false, CLE = "assistant-ouvert";
+  function ouvrir(oui) {
+    panneau.hidden = !oui; btn.setAttribute("aria-expanded", oui ? "true" : "false");
+    btn.innerHTML = oui ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-chat-dots-fill"></i>';
+    try { sessionStorage.setItem(CLE, oui ? "1" : ""); } catch (e) {}
+    if (oui) { fil.scrollTop = fil.scrollHeight; champ.focus(); }
+  }
+  function message(texte, classe, liens) {
+    var d = document.createElement("div"); d.className = "msg " + classe; d.textContent = texte;
+    if (liens && liens.length) {
+      var zone = document.createElement("div"); zone.className = "msg-liens";
+      liens.forEach(function (l) {
+        var a = document.createElement("a"); a.className = "btn btn-doux btn-sm"; a.href = l.url; a.textContent = l.texte;
+        zone.appendChild(a);
+      });
+      d.appendChild(zone);
+    }
+    fil.appendChild(d); fil.scrollTop = fil.scrollHeight; return d;
+  }
+  function poster(donnees) {
+    var corps = new FormData();
+    Object.keys(donnees).forEach(function (k) { corps.append(k, donnees[k]); });
+    return fetch(T.url, {method: "POST", body: corps, headers: {"X-CSRFToken": csrf}}).then(function (r) { return r.json(); });
+  }
+  function envoyer(texte) {
+    texte = texte.trim();
+    if (!texte || occupe) return;
+    occupe = true; message(texte, "moi"); champ.value = "";
+    var attente = message(T.attente, "bot attente");
+    poster({message: texte})
+      .then(function (d) { attente.remove(); message(d.reponse || d.erreur || T.erreur, d.reponse ? "bot" : "bot erreur", d.liens); })
+      .catch(function () { attente.remove(); message(T.erreur, "bot erreur"); })
+      .finally(function () { occupe = false; champ.focus(); });
+  }
+  btn.addEventListener("click", function () { ouvrir(panneau.hidden); });
+  document.getElementById("assistant-fermer").addEventListener("click", function () { ouvrir(false); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); envoyer(champ.value); });
+  champ.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); envoyer(champ.value); }
+  });
+  document.querySelectorAll("#assistant-suggestions button").forEach(function (b) {
+    b.addEventListener("click", function () { envoyer(b.textContent); });
+  });
+  document.getElementById("assistant-effacer").addEventListener("click", function () {
+    poster({effacer: "1"}).then(function () {
+      fil.querySelectorAll(".msg:not(:first-child)").forEach(function (m) { m.remove(); });
+    });
+  });
+  try { if (sessionStorage.getItem(CLE)) ouvrir(true); } catch (e) {}
+})();
+</script>

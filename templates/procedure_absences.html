@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "مسطرة الغياب" %}{% endblock %}
+{% block entete %}{% translate "مسطرة الغياب" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "مسطرة معالجة الغياب غير المبرر" %}</h1>
+    <p>{% translate "حسب دليل الحياة المدرسية (2008، ص 98-101). يُحسب الغياب غير المبرر بالأيام منذ آخر مبرر مقبول: يوم كامل = 1، صباح أو مساء كامل = نصف يوم. «الأسبوع» = عدد أيام الدراسة في الأسبوع حسب استعمال زمن القسم." %}</p></div>
+  <a class="btn btn-fantome" href="{% url 'rapport_absences' %}"><i class="bi bi-file-earmark-bar-graph"></i> {% translate "التقرير الشهري" %}</a>
+</div>
+
+<details class="carte mb-3">
+  <summary class="fw-bold" style="cursor:pointer"><i class="bi bi-journal-text"></i> {% translate "المرجع: الإجراءات حسب مدة الغياب" %}</summary>
+  <div class="table-responsive mt-3"><table class="tableau">
+    <thead><tr><th>{% translate "مدة الغياب غير المبرر" %}</th><th>{% translate "الإجراء" %}</th></tr></thead>
+    <tbody>
+      <tr><td>{% translate "يوم واحد (متقطع أو متصل)" %}</td><td>{% translate "التوعية والتنبيه، يستأنف التلميذ الدراسة بعد التبرير، إخبار ولي الأمر." %}</td></tr>
+      <tr><td>{% translate "يومان" %}</td><td>{% translate "البحث في الأسباب وتتبعها من طرف أحد الأطر، واستدعاء ولي الأمر. عند التكرار: استدعاء ولي الأمر من جديد والتوقيع على التزام كتابي." %}</td></tr>
+      <tr><td>{% translate "أسبوع (متقطع أو متصل)" %}</td><td>{% translate "لجنة تتبع الغياب تلتقي التلميذ وولي أمره، ورسالة عادية إلى ولي الأمر. إذا رجع قبل اليوم العاشر: إنذار وخصم 5 نقط من نقطة المواظبة والسلوك." %}</td></tr>
+      <tr><td>{% translate "أسبوعان" %}</td><td>{% translate "رسالة تذكيرية. إذا رجع قبل نهاية الأسبوع الثالث: توبيخ وخصم 10 نقط." %}</td></tr>
+      <tr><td>{% translate "3 أسابيع متصلة" %}</td><td>{% translate "اجتماع لجنة تتبع الغياب، ورسالة مضمونة تنذر بالتشطيب إذا لم يلتحق التلميذ خلال أسبوع." %}</td></tr>
+      <tr><td>{% translate "شهر" %}</td><td>{% translate "رسالة مضمونة تخبر بالتشطيب. يصبح نهائياً بقرار مجلس القسم في آخر السنة، ويمكن التراجع عنه." %}</td></tr>
+      <tr><td>{% translate "الغياب المبرر" %}</td><td>{% translate "يُبرَّر خلال الأيام الثلاثة الأولى من وقوعه. يمكن للإدارة استثنائياً قبول شهادة طبية بعد هذا الأجل. ويُطلب الإدلاء بشهادة طبية لاستئناف الدراسة بعد مرض معدٍ." %}</td></tr>
+    </tbody>
+  </table></div>
+  <p class="text-muted small mb-0 mt-2">{% translate "تُحفظ جميع المراسلات في الملف المدرسي للتلميذ. قبول مبرر يلغي المراحل التي لم تُنجز بعد لنفس الفترة." %}</p>
+</details>
+
+<form class="d-flex flex-wrap gap-2 mb-3" method="get">
+  <input type="hidden" name="statut" value="{{ statut }}">
+  <select class="form-select" name="classe" style="max-width:200px" onchange="this.form.submit()">
+    <option value="">{% translate "كل الأقسام" %}</option>
+    {% for c in classes %}<option value="{{ c.pk }}" {% if classe == c.pk|stringformat:"s" %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  {% if eleve_choisi %}<a class="btn btn-doux" href="?statut={{ statut }}&classe={{ classe }}"><i class="bi bi-x"></i> {{ eleve_choisi }}</a>{% endif %}
+</form>
+
+<div class="carte mb-3">
+  <div class="carte-titre"><h2>{% translate "تتبع التلاميذ (الفترة الحالية)" %}</h2></div>
+  <div class="table-responsive"><table class="tableau">
+    <thead><tr><th>{% translate "التلميذ" %}</th><th>{% translate "أيام الغياب غير المبرر" %}</th><th>{% translate "أيام متصلة الآن" %}</th><th>{% translate "آخر مرحلة" %}</th><th>{% translate "النقط المخصومة" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for s in suivi %}
+    <tr>
+      <td><div class="nom-eleve"><span class="avatar bleu">{{ s.eleve.prenom|slice:":1" }}</span><div>{{ s.eleve }}<br><small class="text-muted">{{ s.eleve.classe }} | {% blocktranslate with d=s.eleve.absences_depuis|date:"d/m/Y" %}منذ {{ d }}{% endblocktranslate %}</small></div></div></td>
+      <td><b>{{ s.total }}</b> <small class="text-muted">/ {% blocktranslate with w=s.semaine %}أسبوع = {{ w }} أيام{% endblocktranslate %}</small></td>
+      <td>{{ s.serie }}</td>
+      <td>{{ s.derniere_nom }}{% if s.attente %}<br><span class="etiquette attente">{% translate "مبرر في الانتظار" %}</span>{% endif %}</td>
+      <td>{% if s.points %}<span class="etiquette absent">-{{ s.points }}</span>{% else %}–{% endif %}</td>
+      <td class="text-end"><a class="btn btn-fantome btn-sm" href="?statut=tout&eleve={{ s.eleve.pk }}"><i class="bi bi-folder2-open"></i> {% translate "الملف" %}</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6"><div class="vide"><i class="bi bi-emoji-smile"></i>{% translate "لا يوجد غياب غير مبرر بأيام كاملة حالياً." %}</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+
+<ul class="nav nav-pills gap-2 mb-3">
+  <li class="nav-item"><a class="btn {% if statut == 'a_faire' %}btn-or{% else %}btn-fantome{% endif %}" href="?statut=a_faire&classe={{ classe }}&eleve={{ eleve }}">{% translate "إجراءات للإنجاز" %} <span class="etiquette attente">{{ nb.a_faire }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'fait' %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=fait&classe={{ classe }}&eleve={{ eleve }}">{% translate "منجزة" %} <span class="etiquette ok">{{ nb.fait }}</span></a></li>
+  <li class="nav-item"><a class="btn {% if statut == 'tout' %}btn-primary{% else %}btn-fantome{% endif %}" href="?statut=tout&classe={{ classe }}&eleve={{ eleve }}">{% translate "الكل" %}</a></li>
+</ul>
+
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th>{% translate "التاريخ" %}</th><th>{% translate "التلميذ" %}</th><th>{% translate "المرحلة" %}</th><th>{% translate "الإجراء المطلوب" %}</th><th>{% translate "الحالة" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for m in lignes %}
+  <tr>
+    <td class="code">{{ m.jour|date:"d/m/Y" }}</td>
+    <td>{{ m.eleve }}<br><small class="text-muted">{{ m.eleve.classe }}</small></td>
+    <td><b>{{ m.get_etape_display }}</b><br><small class="text-muted">{% blocktranslate with n=m.jours|floatformat:"-1" %}{{ n }} أيام غير مبررة{% endblocktranslate %}</small>
+      {% if m.points %}<br><span class="etiquette absent">-{{ m.points }} {% translate "نقط" %}</span>{% endif %}</td>
+    <td style="max-width:320px"><small>{{ m.action }}</small>
+      {% if m.justif_attente %}<br><span class="etiquette attente"><i class="bi bi-hourglass-split"></i> {% translate "مبرر في الانتظار" %}</span>{% endif %}</td>
+    <td>{% if m.fait %}<span class="etiquette ok"><i class="bi bi-check2"></i> {% translate "منجز" %}</span>
+        <br><small class="text-muted">{{ m.fait_par.get_full_name|default:m.fait_par.username }} {{ m.fait_le|date:"d/m H:i" }}</small>
+        {% if m.note %}<br><small>{{ m.note }}</small>{% endif %}
+      {% else %}<span class="etiquette attente">{% translate "للإنجاز" %}</span>{% endif %}</td>
+    <td class="text-end">
+      <a class="btn btn-doux btn-sm mb-1" href="{% url 'courrier_absence' m.pk %}" target="_blank"><i class="bi bi-printer"></i> {% translate "المراسلة" %}</a>
+      {% if not m.fait %}
+      <form method="post" action="{% url 'mesure_fait' m.pk %}" class="d-flex gap-1" style="min-width:200px">{% csrf_token %}
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+        <input class="form-control form-control-sm" name="note" maxlength="255" placeholder="{% translate 'ملاحظة (اختياري)' %}">
+        <button class="btn btn-accepter btn-sm"><i class="bi bi-check2"></i> {% translate "تم" %}</button>
+      </form>{% endif %}
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6"><div class="vide"><i class="bi bi-clipboard-check"></i>{% translate "لا توجد إجراءات هنا." %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

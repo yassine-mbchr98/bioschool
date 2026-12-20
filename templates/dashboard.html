@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n porte %}
+{% block titre %}{% translate "لوحة التحكم" %}{% endblock %}
+{% block entete %}{% translate "لوحة التحكم" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "مرحباً" %} {{ user.first_name|default:user.username }}</h1></div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-or" href="{% url 'importer_massar' %}"><i class="bi bi-file-earmark-arrow-up"></i> {% translate "استيراد من مسار" %}</a>
+    <a class="btn btn-primary" href="{% url 'eleve_ajouter' %}"><i class="bi bi-person-plus"></i> {% translate "إضافة تلميذ" %}</a>
+  </div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="carte kpi"><div class="bulle vert"><i class="bi bi-person-check"></i></div><div><b>{{ presents }}</b><span>{% translate "الحاضرون" %}</span></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="carte kpi"><div class="bulle rouge"><i class="bi bi-person-dash"></i></div><div><b>{{ pas_encore }}</b><span>{% translate "الغائبون" %}</span></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="carte kpi"><div class="bulle jaune"><i class="bi bi-alarm"></i></div><div><b>{{ retards }}</b><span>{% translate "المتأخرون" %}</span></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="carte kpi"><div class="bulle nuit"><i class="bi bi-slash-circle"></i></div><div><b>{{ nb_bloques }}</b><span>{% translate "الممنوعون (3 ساعات غياب)" %}</span></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-xl-5">
+    {% bouton_porte %}
+    <div class="carte porte">
+      <div class="carte-titre"><h2><span class="point"></span> {% translate "أمام الباب الآن" %}</h2>
+        <a class="small" href="{% url 'demandes' %}">{% translate "كل الطلبات" %}</a></div>
+      <div id="panneau-attente">
+        {% for d in en_attente %}
+        <div class="attente-item" data-demande="{{ d.pk }}"><span class="feu {% if d.type == 'absences' %}rouge{% else %}jaune{% endif %}"></span>
+          <div class="info"><b>{{ d.eleve }} ({{ d.eleve.classe }})</b><small>{{ d.heure_arrivee|time:"H:i" }}</small></div></div>
+        {% empty %}
+        <div class="vide"><i class="bi bi-door-closed"></i>{% translate "لا أحد ينتظر أمام الباب." %}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-7">
+    <div class="carte h-100">
+      <div class="carte-titre"><h2><i class="bi bi-fingerprint"></i> {% translate "آخر عمليات الدخول" %}</h2>
+        <a class="small" href="{% url 'pointages' %}">{% translate "سجل الدخول" %}</a></div>
+      <div class="table-responsive"><table class="tableau">
+        <thead><tr><th>{% translate "الساعة" %}</th><th>{% translate "التلميذ" %}</th><th>{% translate "القسم" %}</th><th>{% translate "الحالة" %}</th></tr></thead>
+        <tbody>
+        {% for p in derniers %}
+        <tr><td class="code">{{ p.date_heure|time:"H:i" }}</td>
+          <td><div class="nom-eleve"><span class="avatar bleu">{{ p.eleve.prenom|slice:":1" }}</span>{{ p.eleve }}</div></td>
+          <td>{{ p.eleve.classe }}</td>
+          <td>{% if p.minutes_retard %}<span class="etiquette retard"><i class="bi bi-alarm"></i> {% blocktranslate with m=p.minutes_retard %}متأخر {{ m }} دقيقة{% endblocktranslate %}</span>
+              {% else %}<span class="etiquette ok"><i class="bi bi-check2"></i> {% translate "في الوقت" %}</span>{% endif %}</td></tr>
+        {% empty %}
+        <tr><td colspan="4"><div class="vide"><i class="bi bi-fingerprint"></i>{% translate "لم يُسجَّل أي دخول اليوم." %}</div></td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-7">
+    <div class="carte h-100">
+      <div class="carte-titre"><h2><i class="bi bi-bar-chart-line"></i> {% translate "نسبة الغياب حسب القسم (آخر 30 يوماً)" %}</h2></div>
+      <div style="height:280px"><canvas id="graphe"></canvas></div>
+    </div>
+  </div>
+  <div class="col-xl-5">
+    <div class="carte h-100">
+      <div class="carte-titre"><h2><i class="bi bi-slash-circle"></i> {% translate "ممنوعون من الدخول" %}</h2>
+        <a class="small" href="{% url 'eleves' %}?bloques=1">{% translate "الكل" %}</a></div>
+      {% for e, n in bloques %}
+      <div class="attente-item"><span class="feu rouge"></span>
+        <div class="info"><b>{{ e }}</b><small>{{ e.classe }} | {% blocktranslate with n=n %}{{ n }} ساعات غياب{% endblocktranslate %}</small></div>
+        <form method="post" action="{% url 'eleve_debloquer' e.pk %}">{% csrf_token %}<input type="hidden" name="suivant" value="/">
+          <button class="btn btn-doux btn-sm"><i class="bi bi-unlock"></i> {% translate "السماح" %}</button></form>
+      </div>
+      {% empty %}
+      <div class="vide"><i class="bi bi-emoji-smile"></i>{% translate "لا يوجد أي تلميذ ممنوع." %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{{ graphe|json_script:"graphe-donnees" }}
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'vendor/chart.umd.js' %}"></script>{% endblock %}

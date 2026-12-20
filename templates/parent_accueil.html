@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block titre %}{% translate "أبنائي" %}{% endblock %}
+{% block entete %}{% translate "فضاء ولي الأمر" %}{% endblock %}
+{% block contenu %}
+<div class="bienvenue">
+  <img src="{% static 'img/logo.png' %}" alt="">
+  <div><h1>{% translate "مرحباً" %} {{ user.get_full_name|default:user.username }}</h1></div>
+</div>
+{% for c in enfants %}{% if c.justificatif %}
+<div class="alert alert-danger d-flex align-items-center gap-3 flex-wrap">
+  <i class="bi bi-exclamation-octagon fs-4"></i>
+  <div class="flex-fill"><b>{{ c.eleve }}</b>: {% blocktranslate with n=c.absences %}بلغ {{ n }} ساعات غياب. لن يُفتح له الباب حتى ترسل مبرراً وتقبله الإدارة.{% endblocktranslate %}</div>
+  <a class="btn btn-danger" href="{% url 'parent_enfant' c.eleve.pk %}#mobarrir"><i class="bi bi-upload"></i> {% translate "إرسال مبرر" %}</a>
+</div>
+{% endif %}{% endfor %}
+<div class="row g-3">
+  <div class="col-xl-7"><div class="row g-3">
+    {% for c in enfants %}
+    <div class="col-md-6"><div class="carte classe-carte">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><h3>{{ c.eleve }}</h3><small class="text-muted">{{ c.eleve.classe }}</small></div>
+        <a class="btn btn-doux btn-sm" href="{% url 'parent_enfant' c.eleve.pk %}">{% translate "التفاصيل" %} <i class="bi bi-chevron-{% if LANG == 'ar' %}left{% else %}right{% endif %}"></i></a>
+      </div>
+      <div class="chips">{% include "_etat_eleve.html" with etat=c.aujourdhui %}</div>
+      <div class="chips">
+        {% if c.bloque %}<span class="etiquette bloque"><i class="bi bi-slash-circle"></i> {% blocktranslate with n=c.absences %}ممنوع: {{ n }} ساعات غياب{% endblocktranslate %}</span>
+        {% else %}<span class="etiquette {% if c.absences %}absent{% else %}ok{% endif %}">{% translate "ساعات الغياب الحالية" %}: {{ c.absences }}</span>{% endif %}
+        <span class="etiquette neutre">{% translate "منذ بداية السنة" %}: {{ c.annee }}</span>
+      </div>
+      <a class="btn btn-fantome btn-sm" href="{% url 'parent_enfant' c.eleve.pk %}#emploi"><i class="bi bi-calendar3-week"></i> {% translate "استعمال الزمن" %}</a>
+    </div></div>
+    {% empty %}
+    <div class="col-12"><div class="carte"><div class="vide"><i class="bi bi-people"></i>{% translate "لا يوجد أي تلميذ مرتبط بحسابك. تواصل مع الإدارة." %}</div></div></div>
+    {% endfor %}
+  </div></div>
+  <div class="col-xl-5">{% include "_vacances_a_venir.html" %}<div class="carte" id="notifications">
+    <div class="carte-titre"><h2><i class="bi bi-bell"></i> {% translate "الإشعارات" %}</h2></div>
+    {% for n in notifications %}
+    <div class="seance{% if not n.lu %} fw-bold{% endif %}">
+      <span class="heure">
+        {% if n.type == "absence" %}<i class="bi bi-person-dash text-danger fs-5"></i>
+        {% elif n.type == "justificatif" %}<i class="bi bi-exclamation-octagon text-danger fs-5"></i>
+        {% elif n.type == "justif_accepte" %}<i class="bi bi-check-circle text-success fs-5"></i>
+        {% elif n.type == "prof_absent" %}<i class="bi bi-person-x text-primary fs-5"></i>
+        {% elif n.type == "prof_non_arrive" %}<i class="bi bi-person-exclamation text-warning fs-5"></i>
+        {% elif n.type == "entree" %}<i class="bi bi-door-open text-success fs-5"></i>
+        {% elif n.type == "retard" %}<i class="bi bi-clock-history text-warning fs-5"></i>
+        {% elif n.type == "bloque" %}<i class="bi bi-slash-circle text-danger fs-5"></i>
+        {% elif n.type == "avertissement" %}<i class="bi bi-exclamation-triangle text-warning fs-5"></i>
+        {% elif n.type == "entree_refusee" %}<i class="bi bi-door-closed text-danger fs-5"></i>
+        {% elif n.type == "mesure_absence" %}<i class="bi bi-journal-check text-danger fs-5"></i>
+        {% else %}<i class="bi bi-x-circle text-warning fs-5"></i>{% endif %}</span>
+      <div>
+        {% if n.type == "absence" %}{% blocktranslate with nom=n.eleve jour=n.jour|date:"l j F" h=n.minutes %}{{ nom }} تغيب {{ h }} ساعات يوم {{ jour }}.{% endblocktranslate %}
+        {% elif n.type == "justificatif" %}{% blocktranslate with nom=n.eleve %}{{ nom }} بلغ الحد الأقصى لساعات الغياب: أرسل مبرراً.{% endblocktranslate %}
+          <a href="{% url 'parent_enfant' n.eleve_id %}#mobarrir">{% translate "إرسال مبرر" %}</a>
+        {% elif n.type == "prof_absent" %}{% blocktranslate with nom=n.eleve prof=n.absence_prof.prof matiere=n.matieres debut=n.absence_prof.date_debut|date:"l j F" fin=n.absence_prof.date_fin|date:"l j F" %}الأستاذ(ة) {{ prof }} غائب(ة) من {{ debut }} إلى {{ fin }}: لن يدرس {{ nom }} مادة {{ matiere }} خلال هذه المدة.{% endblocktranslate %}
+          {% if n.seances %}<br>{% translate "الحصص التي لن تُدرَّس:" %}
+          <ul class="mb-1 ps-3 small">{% for jour, debut, fin, matiere in n.seances %}
+            <li>{{ jour|date:"l j F" }}: <span class="chiffre-ltr">{{ debut|time:"H:i" }}–{{ fin|time:"H:i" }}</span> ({% translate matiere %})</li>{% endfor %}</ul>{% endif %}
+        {% elif n.type == "prof_non_arrive" %}{% blocktranslate with nom=n.eleve prof=n.alerte_prof.prof matiere=n.alerte_prof.horaire.matiere debut=n.alerte_prof.horaire.debut|time:"H:i" fin=n.alerte_prof.horaire.fin|time:"H:i" %}{{ nom }} لم يدرس حصة {{ matiere }} ({{ debut }}–{{ fin }}) لأن الأستاذ(ة) {{ prof }} لم يحضر. لن تُحسب هذه الحصة غياباً.{% endblocktranslate %}
+          {% if n.alerte_prof.arrive_le %}<br><small>{% blocktranslate with h=n.alerte_prof.arrive_le|time:"H:i" %}وصل متأخراً على الساعة {{ h }}.{% endblocktranslate %}</small>{% endif %}
+        {% elif n.type == "justif_accepte" %}{% blocktranslate with nom=n.eleve %}تم قبول مبرر {{ nom }}. سيُفتح له الباب.{% endblocktranslate %}
+        {% elif n.type == "mesure_absence" and n.mesure %}<b class="text-danger">{% translate "مسطرة الغياب" %}: {{ n.mesure.get_etape_display }}</b> –
+          {% blocktranslate with nom=n.eleve j=n.mesure.jours|floatformat:"-1" %}{{ nom }}: {{ j }} أيام غياب غير مبرر.{% endblocktranslate %}
+          <br><small>{{ n.action }}</small>
+        {% elif n.type == "entree" %}{% blocktranslate with nom=n.eleve heure=n.heure|time:"H:i" %}{{ nom }} دخل إلى المؤسسة في الوقت على الساعة {{ heure }}.{% endblocktranslate %}
+        {% elif n.type == "retard" %}{% blocktranslate with nom=n.eleve heure=n.heure|time:"H:i" m=n.minutes %}{{ nom }} وصل متأخراً بـ {{ m }} دقائق (الساعة {{ heure }}). سمحت له الإدارة بالدخول.{% endblocktranslate %}
+        {% elif n.type == "bloque" %}<b class="text-danger">{% translate "ممنوع من الدخول" %}</b>:
+          {% blocktranslate with nom=n.eleve m=n.minutes %}{{ nom }} تغيب {{ m }} ساعات:{% endblocktranslate %}
+          {% include "_details_absences.html" with details=n.details %}
+          {% blocktranslate with heure=n.heure|time:"H:i" %}هو أمام الباب منذ الساعة {{ heure }}، ولن يُفتح له حتى ترسلوا مبرراً وتقبله الإدارة. لم يتم الإدلاء بالمبرر بعد.{% endblocktranslate %}
+          <a href="{% url 'parent_enfant' n.eleve_id %}#mobarrir">{% translate "إرسال مبرر" %}</a>
+        {% elif n.type == "avertissement" %}<b class="text-warning-emphasis">{% translate "إنذار" %}</b>:
+          {% blocktranslate with nom=n.eleve m=n.minutes %}{{ nom }} تغيب {{ m }} ساعات:{% endblocktranslate %}
+          {% include "_details_absences.html" with details=n.details %}
+          {% blocktranslate with heure=n.heure|time:"H:i" %}سمحت له الإدارة بالدخول على الساعة {{ heure }} مع إنذار. المرة القادمة يجب إرسال مبرر.{% endblocktranslate %}
+        {% elif n.type == "entree_refusee" %}{% blocktranslate with nom=n.eleve heure=n.heure|time:"H:i" %}رفضت الإدارة دخول {{ nom }} على الساعة {{ heure }}.{% endblocktranslate %}
+        {% else %}{% blocktranslate with nom=n.eleve %}تم رفض مبرر {{ nom }}. اطّلع على الملاحظة وأرسل مبرراً آخر.{% endblocktranslate %}{% endif %}
+        <br><small class="text-muted">{{ n.cree_le|date:"d/m/Y H:i" }}</small>
+      </div>
+    </div>
+    {% empty %}
+    <div class="vide"><i class="bi bi-bell-slash"></i>{% translate "لا توجد إشعارات." %}</div>
+    {% endfor %}
+  </div></div>
+</div>
+{% endblock %}

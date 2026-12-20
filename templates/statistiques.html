@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block titre %}{% translate "الإحصائيات" %}{% endblock %}
+{% block entete %}{% translate "الإحصائيات" %}{% endblock %}
+{% block contenu %}
+<style>
+  .viz { --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s7: #6a4ce2;
+         --bon: #0aac23; --attention: #fbb315; --critique: #dc3c3d; --grille: #EEF1F6; }
+  .viz .zone { position: relative; height: 300px; }
+  .viz .zone.haute { height: 340px; }
+  .viz .sous { color: var(--muted); font-size: .85rem; margin: -6px 0 12px; }
+  .viz details { margin-top: 10px; }
+  .viz details summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
+  .viz details table { margin-top: 8px; font-size: .85rem; }
+</style>
+
+<div class="page-tete">
+  <div><h1>{% translate "الإحصائيات" %}</h1>
+    <p>{% translate "منذ بداية السنة الدراسية حتى البارحة. أيام العطل لا تُحسب." %}</p></div>
+  <a class="btn btn-fantome" href="{% url 'rapports' %}"><i class="bi bi-table"></i> {% translate "التقارير الشهرية" %}</a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="carte kpi"><div class="bulle vert"><i class="bi bi-person-check"></i></div><div><b class="chiffre-ltr">{{ kpi.taux }}%</b><span>{% translate "نسبة الحضور" %}</span></div></div></div>
+  <div class="col-6 col-lg-3"><div class="carte kpi"><div class="bulle jaune"><i class="bi bi-alarm"></i></div><div><b>{{ kpi.retards }}</b><span>{% translate "التأخرات" %}</span></div></div></div>
+  <div class="col-6 col-lg-3"><div class="carte kpi"><div class="bulle rouge"><i class="bi bi-person-dash"></i></div><div><b>{{ kpi.heures }}</b><span>{% translate "ساعات الغياب" %}</span></div></div></div>
+  <div class="col-6 col-lg-3"><a class="carte kpi text-decoration-none" href="{% url 'justificatifs' %}"><div class="bulle or"><i class="bi bi-file-earmark-medical"></i></div><div><b>{{ kpi.justificatifs }}</b><span>{% translate "مبررات في الانتظار" %}</span></div></a></div>
+</div>
+
+<div class="viz">
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-graph-up"></i> {% translate "نسبة الحضور كل أسبوع حسب القسم" %}</h2></div>
+    <p class="sous">{% translate "نسبة التلاميذ الذين دخلوا من الباب في أيام الدراسة." %}</p>
+    <div class="zone haute"><canvas id="g-classes" role="img" aria-label="{% translate 'نسبة الحضور كل أسبوع حسب القسم' %}"></canvas></div>
+    <details><summary>{% translate "عرض الجدول" %}</summary><div class="table-responsive"><table class="tableau" id="t-classes"></table></div></details>
+  </div></div>
+  <div class="col-xl-4"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-bar-chart-steps"></i> {% translate "الدخول حسب القسم" %}</h2></div>
+    <p class="sous">{% translate "كل يوم دراسة لكل تلميذ: في الوقت، متأخر، أو غاب حصة على الأقل." %}</p>
+    <div class="zone haute"><canvas id="g-repartition" role="img" aria-label="{% translate 'الدخول حسب القسم' %}"></canvas></div>
+    <details><summary>{% translate "عرض الجدول" %}</summary><div class="table-responsive"><table class="tableau" id="t-repartition"></table></div></details>
+  </div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-person-dash"></i> {% translate "ساعات الغياب كل شهر" %}</h2></div>
+    <div class="zone"><canvas id="g-heures" role="img" aria-label="{% translate 'ساعات الغياب كل شهر' %}"></canvas></div>
+  </div></div>
+  <div class="col-md-6"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-alarm"></i> {% translate "التأخرات كل شهر" %}</h2></div>
+    <div class="zone"><canvas id="g-retards" role="img" aria-label="{% translate 'التأخرات كل شهر' %}"></canvas></div>
+  </div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-clock"></i> {% translate "وقت الوصول إلى الباب" %}</h2></div>
+    <p class="sous">{% blocktranslate with m=graphes.arrivees.marge %}بالدقائق قبل أو بعد بداية الحصة الأولى. بعد {{ m }} دقائق يكون التلميذ متأخراً.{% endblocktranslate %}</p>
+    <div class="zone"><canvas id="g-arrivees" role="img" aria-label="{% translate 'وقت الوصول إلى الباب' %}"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-list-ol"></i> {% translate "ساعات الغياب حسب التلميذ" %}</h2></div>
+    <p class="sous">{% translate "التلاميذ الذين غابوا ولو ساعة واحدة." %}</p>
+    <div class="zone"><canvas id="g-eleves" role="img" aria-label="{% translate 'ساعات الغياب حسب التلميذ' %}"></canvas></div>
+  </div></div>
+</div>
+
+<div class="carte mb-3">
+  <div class="carte-titre"><h2><i class="bi bi-person-check"></i> {% translate "حضور الأساتذة كل أسبوع" %}</h2></div>
+  <p class="sous">{% translate "نسبة الحصص التي فتح فيها الأستاذ الباب (دون الغياب المقبول)." %}</p>
+  <div class="zone"><canvas id="g-profs" role="img" aria-label="{% translate 'حضور الأساتذة كل أسبوع' %}"></canvas></div>
+</div>
+</div>
+
+{{ graphes|json_script:"stats-donnees" }}
+<script id="stats-textes" type="application/json">{"a_l_heure": "{% translate 'في الوقت' %}", "retard": "{% translate 'متأخر' %}",
+ "absent": "{% translate 'غاب حصة على الأقل' %}", "semaine": "{% translate 'أسبوع' %}", "heures": "{% translate 'ساعات' %}",
+ "retards": "{% translate 'تأخرات' %}", "eleves": "{% translate 'تلاميذ' %}", "profs": "{% translate 'حضور الأساتذة' %}",
+ "minutes": "{% translate 'دقيقة' %}", "classe": "{% translate 'القسم' %}", "avant": "{% translate 'قبل البداية' %}",
+ "apres": "{% translate 'بعد البداية' %}", "aucune": "{% translate 'لا يوجد أي غياب.' %}"}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/statistiques.js' %}?v=3"></script>
+{% endblock %}

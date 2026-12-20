@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "طلبات الغياب" %}{% endblock %}
+{% block entete %}{% translate "فضاء الأستاذ" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "طلبات الغياب" %}</h1></div>
+</div>
+{% include "_alertes_prof.html" %}
+{% for a in nouvelles %}
+<div class="alert {% if a.statut == 'accepte' %}alert-success{% else %}alert-warning{% endif %} d-flex align-items-center gap-3">
+  <i class="bi bi-{% if a.statut == 'accepte' %}check-circle{% else %}x-circle{% endif %} fs-4"></i>
+  <div>{% if a.statut == "accepte" %}{% blocktranslate with debut=a.date_debut|date:"d/m/Y" fin=a.date_fin|date:"d/m/Y" %}تم قبول طلب غيابك من {{ debut }} إلى {{ fin }}. تم إشعار أولياء الأمور.{% endblocktranslate %}
+    {% else %}{% blocktranslate with debut=a.date_debut|date:"d/m/Y" fin=a.date_fin|date:"d/m/Y" %}تم رفض طلب غيابك من {{ debut }} إلى {{ fin }}.{% endblocktranslate %}{% endif %}
+    {% if a.remarque %}<br><small>{% translate "ملاحظة الإدارة" %}: {{ a.remarque }}</small>{% endif %}</div>
+</div>
+{% endfor %}
+<div class="row g-3">
+  <div class="col-xl-4">
+    <div class="carte" id="demande">
+      <div class="carte-titre"><h2><i class="bi bi-calendar-plus"></i> {% translate "طلب غياب جديد" %}</h2></div>
+      {% if form.non_field_errors %}<div class="alert alert-danger small">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+      <form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "champs.html" %}
+        <button class="btn btn-primary w-100"><i class="bi bi-send"></i> {% translate "إرسال الطلب" %}</button></form>
+    </div>
+  </div>
+  <div class="col-xl-8">
+    <div class="carte">
+      <div class="carte-titre"><h2><i class="bi bi-clock-history"></i> {% translate "طلباتي" %}</h2></div>
+      <div class="table-responsive"><table class="tableau">
+        <thead><tr><th>{% translate "المدة" %}</th><th>{% translate "السبب" %}</th><th>{% translate "الأقسام المعنية" %}</th><th>{% translate "الحالة" %}</th></tr></thead>
+        <tbody>
+        {% for a in liste %}
+        <tr><td><span class="code">{{ a.date_debut|date:"d/m/Y" }} → {{ a.date_fin|date:"d/m/Y" }}</span><br>
+            <small class="text-muted">{% translate "عدد الأيام" %}: {{ a.nb_jours }}</small></td>
+          <td style="max-width:240px">{{ a.motif|linebreaksbr }}<br><a class="small" href="{% url 'absence_prof_fichier' a.pk %}" target="_blank"><i class="bi bi-paperclip"></i> {% translate "الوثيقة" %}</a></td>
+          <td><div class="chips">{% for c in a.classes %}<span class="etiquette neutre">{{ c }}</span>{% empty %}<small class="text-muted">{% translate "لا توجد حصص في هذه المدة." %}</small>{% endfor %}</div></td>
+          <td>{% include "_statut.html" with statut=a.statut %}
+            {% if a.remarque %}<br><small class="text-muted">{{ a.remarque }}</small>{% endif %}</td></tr>
+        {% empty %}
+        <tr><td colspan="4"><div class="vide"><i class="bi bi-inbox"></i>{% translate "لم ترسل أي طلب غياب بعد." %}</div></td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

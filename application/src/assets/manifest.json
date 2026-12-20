@@ -1,0 +1,37 @@
+{
+  "name": "BioSchool ID",
+  "short_name": "BioSchool ID",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F2F5FA",
+  "theme_color": "#031740",
+  "description": "BioSchool ID: الإدارة والأساتذة وأولياء الأمور",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,997 @@
+[
+{
+  "model": "ecole.classe",
+  "pk": 1,
+  "fields": {
+    "niveau": "1APIC",
+    "nom": "1APIC-1"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 2,
+  "fields": {
+    "niveau": "1APIC",
+    "nom": "1APIC-2"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 3,
+  "fields": {
+    "niveau": "1APIC",
+    "nom": "1APIC-3"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 4,
+  "fields": {
+    "niveau": "1APIC",
+    "nom": "1APIC-4"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 5,
+  "fields": {
+    "niveau": "2APIC",
+    "nom": "2APIC-1"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 6,
+  "fields": {
+    "niveau": "2APIC",
+    "nom": "2APIC-2"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 7,
+  "fields": {
+    "niveau": "2APIC",
+    "nom": "2APIC-3"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 8,
+  "fields": {
+    "niveau": "2APIC",
+    "nom": "2APIC-4"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 9,
+  "fields": {
+    "niveau": "3APIC",
+    "nom": "3APIC-1"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 10,
+  "fields": {
+    "niveau": "3APIC",
+    "nom": "3APIC-2"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 11,
+  "fields": {
+    "niveau": "3APIC",
+    "nom": "3APIC-3"
+  }
+},
+{
+  "model": "ecole.classe",
+  "pk": 12,
+  "fields": {
+    "niveau": "3APIC",
+    "nom": "3APIC-4"
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 1,
+  "fields": {
+    "prenom": "عمر",
+    "nom": "بناني",
+    "cne": "J136433012",
+    "classe": 1,
+    "empreinte_id": 1
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 2,
+  "fields": {
+    "prenom": "سلمى",
+    "nom": "العلوي",
+    "cne": "J133530829",
+    "classe": 1,
+    "empreinte_id": 2
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 3,
+  "fields": {
+    "prenom": "ياسين",
+    "nom": "بركة",
+    "cne": "J137624039",
+    "classe": 1,
+    "empreinte_id": 3
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 4,
+  "fields": {
+    "prenom": "هبة",
+    "nom": "الرشيدي",
+    "cne": "J131810111",
+    "classe": 2,
+    "empreinte_id": 4
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 5,
+  "fields": {
+    "prenom": "آدم",
+    "nom": "الإدريسي",
+    "cne": "J132215279",
+    "classe": 2,
+    "empreinte_id": 5
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 6,
+  "fields": {
+    "prenom": "مريم",
+    "nom": "الحسني",
+    "cne": "J139990608",
+    "classe": 2,
+    "empreinte_id": 6
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 7,
+  "fields": {
+    "prenom": "يوسف",
+    "nom": "التازي",
+    "cne": "J132579240",
+    "classe": 3,
+    "empreinte_id": 7
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 8,
+  "fields": {
+    "prenom": "خديجة",
+    "nom": "الفاسي",
+    "cne": "J137135241",
+    "classe": 3,
+    "empreinte_id": 8
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 9,
+  "fields": {
+    "prenom": "إلياس",
+    "nom": "العلمي",
+    "cne": "J131973060",
+    "classe": 3,
+    "empreinte_id": 9
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 10,
+  "fields": {
+    "prenom": "زينب",
+    "nom": "الزياني",
+    "cne": "J139513358",
+    "classe": 4,
+    "empreinte_id": 10
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 11,
+  "fields": {
+    "prenom": "أنس",
+    "nom": "المنصوري",
+    "cne": "J134602037",
+    "classe": 4,
+    "empreinte_id": 11
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 12,
+  "fields": {
+    "prenom": "فاطمة",
+    "nom": "الشاوي",
+    "cne": "J131629072",
+    "classe": 4,
+    "empreinte_id": 12
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 13,
+  "fields": {
+    "prenom": "حمزة",
+    "nom": "الكتاني",
+    "cne": "J132441955",
+    "classe": 5,
+    "empreinte_id": 13
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 14,
+  "fields": {
+    "prenom": "سارة",
+    "nom": "البقالي",
+    "cne": "J138275367",
+    "classe": 5,
+    "empreinte_id": 14
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 15,
+  "fields": {
+    "prenom": "مهدي",
+    "nom": "السوسي",
+    "cne": "J138015764",
+    "classe": 5,
+    "empreinte_id": 15
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 16,
+  "fields": {
+    "prenom": "نور",
+    "nom": "الريفي",
+    "cne": "J132171979",
+    "classe": 6,
+    "empreinte_id": 16
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 17,
+  "fields": {
+    "prenom": "بلال",
+    "nom": "الجبلي",
+    "cne": "J135037655",
+    "classe": 6,
+    "empreinte_id": 17
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 18,
+  "fields": {
+    "prenom": "إيمان",
+    "nom": "الدكالي",
+    "cne": "J132521911",
+    "classe": 6,
+    "empreinte_id": 18
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 19,
+  "fields": {
+    "prenom": "أيوب",
+    "nom": "بناني",
+    "cne": "J138122250",
+    "classe": 7,
+    "empreinte_id": 19
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 20,
+  "fields": {
+    "prenom": "رانيا",
+    "nom": "العلوي",
+    "cne": "J131991709",
+    "classe": 7,
+    "empreinte_id": 20
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 21,
+  "fields": {
+    "prenom": "زكرياء",
+    "nom": "بركة",
+    "cne": "J133077052",
+    "classe": 7,
+    "empreinte_id": 21
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 22,
+  "fields": {
+    "prenom": "ملاك",
+    "nom": "الرشيدي",
+    "cne": "J134745328",
+    "classe": 8,
+    "empreinte_id": 22
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 23,
+  "fields": {
+    "prenom": "طه",
+    "nom": "الإدريسي",
+    "cne": "J132037872",
+    "classe": 8,
+    "empreinte_id": 23
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 24,
+  "fields": {
+    "prenom": "هاجر",
+    "nom": "الحسني",
+    "cne": "J137655194",
+    "classe": 8,
+    "empreinte_id": 24
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 25,
+  "fields": {
+    "prenom": "إسماعيل",
+    "nom": "التازي",
+    "cne": "J131831970",
+    "classe": 9,
+    "empreinte_id": 25
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 26,
+  "fields": {
+    "prenom": "أسماء",
+    "nom": "الفاسي",
+    "cne": "J134709137",
+    "classe": 9,
+    "empreinte_id": 26
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 27,
+  "fields": {
+    "prenom": "عثمان",
+    "nom": "العلمي",
+    "cne": "J131781527",
+    "classe": 9,
+    "empreinte_id": 27
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 28,
+  "fields": {
+    "prenom": "لينا",
+    "nom": "الزياني",
+    "cne": "J133234302",
+    "classe": 10,
+    "empreinte_id": 28
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 29,
+  "fields": {
+    "prenom": "سفيان",
+    "nom": "المنصوري",
+    "cne": "J135858837",
+    "classe": 10,
+    "empreinte_id": 29
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 30,
+  "fields": {
+    "prenom": "دعاء",
+    "nom": "الشاوي",
+    "cne": "J138031986",
+    "classe": 10,
+    "empreinte_id": 30
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 31,
+  "fields": {
+    "prenom": "نزار",
+    "nom": "الكتاني",
+    "cne": "J133420198",
+    "classe": 11,
+    "empreinte_id": 31
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 32,
+  "fields": {
+    "prenom": "وئام",
+    "nom": "البقالي",
+    "cne": "J132976225",
+    "classe": 11,
+    "empreinte_id": 32
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 33,
+  "fields": {
+    "prenom": "رضى",
+    "nom": "السوسي",
+    "cne": "J136175466",
+    "classe": 11,
+    "empreinte_id": 33
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 34,
+  "fields": {
+    "prenom": "شيماء",
+    "nom": "الريفي",
+    "cne": "J134032085",
+    "classe": 12,
+    "empreinte_id": 34
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 35,
+  "fields": {
+    "prenom": "معاذ",
+    "nom": "الجبلي",
+    "cne": "J132728987",
+    "classe": 12,
+    "empreinte_id": 35
+  }
+},
+{
+  "model": "ecole.eleve",
+  "pk": 36,
+  "fields": {
+    "prenom": "ياسمين",
+    "nom": "الدكالي",
+    "cne": "J134151952",
+    "classe": 12,
+    "empreinte_id": 36
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 1,
+  "fields": {
+    "classe": 2,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 2,
+  "fields": {
+    "classe": 2,
+    "jour": 1,
+    "debut": "10:00:00",
+    "fin": "12:00:00",
+    "matiere": "اللغة العربية",
+    "prof": 2,
+    "salle": "7"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 3,
+  "fields": {
+    "classe": 2,
+    "jour": 1,
+    "debut": "14:00:00",
+    "fin": "16:00:00",
+    "matiere": "علوم الحياة والأرض",
+    "prof": 3,
+    "salle": "15"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 4,
+  "fields": {
+    "classe": 2,
+    "jour": 2,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الفرنسية",
+    "prof": 4,
+    "salle": "9"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 5,
+  "fields": {
+    "classe": 2,
+    "jour": 2,
+    "debut": "10:00:00",
+    "fin": "12:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 6,
+  "fields": {
+    "classe": 2,
+    "jour": 2,
+    "debut": "14:00:00",
+    "fin": "16:00:00",
+    "matiere": "التربية البدنية",
+    "prof": 5,
+    "salle": "الملعب"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 7,
+  "fields": {
+    "classe": 2,
+    "jour": 2,
+    "debut": "16:00:00",
+    "fin": "18:00:00",
+    "matiere": "الإنجليزية",
+    "prof": 6,
+    "salle": "4"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 8,
+  "fields": {
+    "classe": 2,
+    "jour": 3,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الاجتماعيات",
+    "prof": 7,
+    "salle": "6"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 9,
+  "fields": {
+    "classe": 2,
+    "jour": 3,
+    "debut": "10:00:00",
+    "fin": "12:00:00",
+    "matiere": "الفيزياء",
+    "prof": 8,
+    "salle": "11"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 10,
+  "fields": {
+    "classe": 1,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 11,
+  "fields": {
+    "classe": 3,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 12,
+  "fields": {
+    "classe": 4,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 13,
+  "fields": {
+    "classe": 5,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 14,
+  "fields": {
+    "classe": 6,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 15,
+  "fields": {
+    "classe": 7,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 16,
+  "fields": {
+    "classe": 8,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 17,
+  "fields": {
+    "classe": 9,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 18,
+  "fields": {
+    "classe": 10,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 19,
+  "fields": {
+    "classe": 11,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "ecole.horaire",
+  "pk": 20,
+  "fields": {
+    "classe": 12,
+    "jour": 1,
+    "debut": "08:00:00",
+    "fin": "10:00:00",
+    "matiere": "الرياضيات",
+    "prof": 1,
+    "salle": "12"
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$2EZ9fnffcSsFm7BUIcdQOR$HTxzvR8QUnp9i2L3Fk7GDoyeg1jiZuU/OSMyPQE5gVs=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.benali",
+    "first_name": "أحمد",
+    "last_name": "بنعلي",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:21.659",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$LxcE0AOcBdArdaj3ObQw2b$YYvYW+sfmhJ3XOC9+GXSRQ9CzOM4cEs9Or/TF64C/Tw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.sekkali",
+    "first_name": "سعاد",
+    "last_name": "الصقلي",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:22.058",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$UG54YWczr9IAuexBfIuR0L$nrYCUvlvzdZgbPFuHPUPxsC2L/AAY8KzcUXx5+ld2Jg=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.merini",
+    "first_name": "كريم",
+    "last_name": "المريني",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:22.625",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$lxp8PvLR8oFK8MnsLZntGt$4wdZqTS8dDv9gj2mXZ+yYs2ieO6egwpnjpM3jVCsK3A=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.amrani",
+    "first_name": "نادية",
+    "last_name": "العمراني",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:23.003",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$RdiGjFgzL5NfqBfMUjz2bm$EkW4B4FwxM2X25UqHKw9m/b+1BmQwNmfzRF6L0m05fg=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.ouazzani",
+    "first_name": "يوسف",
+    "last_name": "الوزاني",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:23.350",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$Wlj0Z7FrNzB7EXHhEzp1F0$Op64RmNFHqpL7Hn9RwrX/SNTJtB9tiS1R+w6zKBDf4w=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.cherkaoui",
+    "first_name": "ليلى",
+    "last_name": "الشرقاوي",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:23.837",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$cmnluns0VuKz8rdjkKof78$XtqlEKTZzU0C6Kx0q+eV+G7wCWvGh/DjLn3xk2+/ygM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.kettani",
+    "first_name": "هشام",
+    "last_name": "الكتاني",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:24.334",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$idL2df8effRkeOBw7r47Cb$kpuTubV5rKGpgjSn2XcSiZiDI2QSJ1VbkXztH5TkgMU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.semlali",
+    "first_name": "سناء",
+    "last_name": "السملالي",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:24.933",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$bfPQKSlAVvdFYow6UQyQft$OiZKIXoTVdIWzlvMhPQCssw+2H8p9iUV/6jRoVG5Ys0=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "prof.harizi",
+    "first_name": "رشيد",
+    "last_name": "الحريزي",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T10:31:25.385",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "prof.benali"
+    ],
+    "ppr": "1284563"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "prof.sekkali"
+    ],
+    "ppr": "1356720"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "prof.merini"
+    ],
+    "ppr": "1421897"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "prof.amrani"
+    ],
+    "ppr": "1198034"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "prof.ouazzani"
+    ],
+    "ppr": "1563208"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "prof.cherkaoui"
+    ],
+    "ppr": "1307645"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "prof.kettani"
+    ],
+    "ppr": "1489152"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "prof.semlali"
+    ],
+    "ppr": "1275380"
+  }
+},
+{
+  "model": "ecole.professeur",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "prof.harizi"
+    ],
+    "ppr": "1612937"
+  }
+}
+]

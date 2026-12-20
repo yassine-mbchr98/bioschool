@@ -1,0 +1,57 @@
+{% load i18n static %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if LANG == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#0D1526">
+  <link rel="stylesheet" href="{% if LANG == 'ar' %}{% static 'css/bootstrap.rtl.min.css' %}{% else %}{% static 'css/bootstrap.min.css' %}{% endif %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+  <link rel="icon" href="{% static 'img/favicon.png' %}">
+  <title>{% translate "تسجيل الدخول" %} | BioSchool ID</title>
+</head>
+<body class="page-login">
+  <div class="fond-halos"><div class="halo halo-or"></div><div class="halo halo-bleu"></div></div>
+  {% with espace=request.GET.espace %}
+  <div class="login-grille">
+    <section class="login-marque">
+      <a href="/"><img src="{% static 'img/logo.png' %}" alt="BioSchool ID"></a>
+      <h1>BioSchool <span style="color:var(--or-2)">ID</span></h1>
+    </section>
+    <section class="login-panneau">
+      <div class="login-carte">
+        <a href="/" class="text-decoration-none text-muted small"><i class="bi bi-arrow-{% if LANG == 'ar' %}right{% else %}left{% endif %}"></i> {% translate "الرجوع" %}</a>
+        {# اختيار الفضاء: الإدارة / الأستاذ / ولي الأمر (نفس تسجيل الدخول، غير الشكل كيتبدل) #}
+        <nav class="onglets-espace mt-3" aria-label="{% translate 'الفضاء' %}">
+          <a href="?espace=admin" class="{% if espace == 'admin' %}actif{% endif %}"><i class="bi bi-building-gear"></i> {% translate "الإدارة" %}</a>
+          <a href="?espace=prof" class="{% if espace == 'prof' %}actif{% endif %}"><i class="bi bi-person-video3"></i> {% translate "الأستاذ" %}</a>
+          <a href="?espace=parent" class="{% if espace == 'parent' %}actif{% endif %}"><i class="bi bi-house-heart"></i> {% translate "ولي الأمر" %}</a>
+        </nav>
+        <h2 class="mb-4">{% translate "تسجيل الدخول" %}</h2>
+        {% if user.is_authenticated and user.professeur and not user.is_staff %}
+        <div class="alert alert-warning">{% translate "هذه الصفحة خاصة بالإدارة." %} <a href="{% url 'prof_accueil' %}">{% translate "فضاء الأستاذ" %}</a></div>
+        {% elif user.is_authenticated and user.parent and not user.is_staff %}
+        <div class="alert alert-warning">{% translate "هذه الصفحة خاصة بالإدارة." %} <a href="{% url 'parent_accueil' %}">{% translate "فضاء ولي الأمر" %}</a></div>
+        {% endif %}
+        {% if form.errors %}<div class="alert alert-danger"><i class="bi bi-exclamation-circle"></i> {% translate "اسم المستخدم أو كلمة المرور غير صحيحة." %}</div>{% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next }}">
+          <label class="form-label">{% translate "اسم المستخدم" %}</label>
+          <div class="champ-icone mb-3"><i class="bi bi-person"></i><input class="form-control" name="username" autofocus required></div>
+          <label class="form-label">{% translate "كلمة المرور" %}</label>
+          <div class="champ-icone mb-4"><i class="bi bi-lock"></i><input class="form-control" type="password" name="password" required></div>
+          <button class="btn {% if espace == 'prof' %}btn-primary{% else %}btn-or{% endif %} w-100 py-2">{% translate "دخول" %}</button>
+        </form>
+        <div class="text-center mt-4">{% with classe_btn="btn-fantome btn-sm" %}<form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANG == "ar" %}<button class="btn {{ classe_btn }}" name="language" value="fr">Français</button>
+        {% else %}<button class="btn {{ classe_btn }}" name="language" value="ar">العربية</button>{% endif %}
+      </form>{% endwith %}</div>
+      </div>
+    </section>
+  </div>
+  {% endwith %}
+</body>
+</html>

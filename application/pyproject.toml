@@ -1,0 +1,29 @@
+[project]
+name = "bioschool"
+version = "2.2.0"
+description = "BioSchool ID: تطبيق الإدارة والأساتذة وأولياء الأمور"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.0.5",
+    "requests",
+]
+
+[tool.flet]
+product = "BioSchool ID"
+org = "ma.bioschool"
+# المعرّف ديال التطبيق فـ Google Play: من بعد أول رفع ما بقاش يتبدل أبداً
+bundle_id = "ma.bioschool.app"
+
+[tool.flet.app]
+path = "src"
+
+# التطبيق كيكلم Django بـ http (ماشي https) فالشبكة ديال المؤسسة
+[tool.flet.android.manifest_application]
+usesCleartextTraffic = "true"
+
+# iPhone: التطبيق كيكلم Django بـ http فالشبكة ديال المؤسسة (بحال Android)، وكيختار الصور من الألبوم
+[tool.flet.ios.info]
+NSAppTransportSecurity = { NSAllowsArbitraryLoads = true }
+NSLocalNetworkUsageDescription = "BioSchool ID يتصل بحاسوب المؤسسة في الشبكة المحلية."
+NSPhotoLibraryUsageDescription = "لاختيار صورة الوجه أو المبرر من الألبوم."
+NSCameraUsageDescription = "لتصوير الوجه أو المبرر."

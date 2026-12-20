@@ -1,0 +1,15 @@
+venv/
+media/
+staticfiles/
+__pycache__/
+*.pyc
+*.sqlite3
+.DS_Store
+application/
+esp32/pointage/secrets.h
+cle_claude.txt
+cle_appareil.txt
+aab/
+*.jks
+*.keystore
+.env

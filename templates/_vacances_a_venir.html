@@ -1,0 +1,11 @@
+{% load i18n %}{% if vacances %}
+<div class="carte mb-3" id="vacances">
+  <div class="carte-titre"><h2><i class="bi bi-umbrella"></i> {% translate "العطل المدرسية" %}</h2></div>
+  {% for v in vacances %}
+  <div class="seance">
+    <span class="heure">{% if v.date_debut <= aujourdhui %}<span class="etiquette ok">{% translate "جارية" %}</span>{% else %}<span class="code">{{ v.date_debut|date:"d/m" }}</span>{% endif %}</span>
+    <div><b>{{ v.titre }}</b><br><small class="text-muted">{% if v.date_fin != v.date_debut %}{% blocktranslate with d=v.date_debut|date:"l j F" f=v.date_fin|date:"l j F Y" %}من {{ d }} إلى {{ f }}{% endblocktranslate %}{% else %}{{ v.date_debut|date:"l j F Y" }}{% endif %}</small></div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

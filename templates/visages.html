@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "التعرف بالوجه" %}{% endblock %}
+{% block entete %}{% translate "التعرف بالوجه" %}{% endblock %}
+{% block contenu %}
+<style>
+  .photos-visage { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .photo-visage { position: relative; margin: 0; }
+  .photo-visage img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; display: block;
+                      border: 1px solid var(--bord); background: #EEF1F6; }
+  .photo-visage button { position: absolute; top: -8px; inset-inline-end: -8px; width: 26px; height: 26px; padding: 0;
+                         border: 0; border-radius: 50%; background: #fff; color: var(--rouge); font-size: .7rem;
+                         box-shadow: 0 2px 8px rgba(13, 21, 38, .2); display: flex; align-items: center; justify-content: center; }
+  .photo-visage button:hover { background: var(--rouge); color: #fff; }
+  .etapes-visage { margin: 0 0 12px; padding-inline-start: 1.2rem; color: #3a4459; }
+  .etapes-visage li { margin-bottom: 6px; }
+  .choix-groupe { min-width: 190px; }
+  form.envoi label.btn { pointer-events: none; opacity: .7; }
+  form.envoi .icone-btn { display: none; }
+  form.envoi .spinner-border { display: inline-block !important; }
+  @media (max-width: 575.98px) {
+    .photo-visage img { width: 46px; height: 46px; }
+    .photos-visage { gap: 8px; }
+    .tableau td, .tableau th { padding: 10px 6px; }
+  }
+</style>
+
+<div class="page-tete">
+  <div><h1>{% translate "التعرف بالوجه" %}</h1>
+    <p>{% if voir == "profs" %}{% translate "الأساتذة" %}{% else %}{{ classe }}{% endif %}:
+       {% blocktranslate with n=avec_photo t=lignes|length %}{{ n }} من {{ t }} لديهم صورة الوجه.{% endblocktranslate %}</p></div>
+  <form method="get">
+    <select class="form-select choix-groupe" name="voir" onchange="this.form.submit()" aria-label="{% translate 'القسم' %}">
+      {% for c in classes %}<option value="{{ c.pk }}"{% if voir == c.pk|stringformat:"s" %} selected{% endif %}>{{ c }}</option>{% endfor %}
+      <option value="profs"{% if voir == "profs" %} selected{% endif %}>{% translate "الأساتذة" %}</option>
+    </select>
+    <noscript><button class="btn btn-doux mt-2">{% translate "عرض" %}</button></noscript>
+  </form>
+</div>
+
+{% if probleme %}
+<div class="alert alert-danger d-flex gap-2 align-items-start"><i class="bi bi-exclamation-triangle fs-5"></i>
+  <div><b>{% translate "التعرف بالوجه غير جاهز بعد." %}</b><br>{{ probleme }}</div></div>
+{% endif %}
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="carte h-100">
+    <div class="carte-titre"><h2><i class="bi bi-lightbulb"></i>{% translate "كيف يعمل؟" %}</h2></div>
+    <ol class="etapes-visage">
+      <li>{% translate "أضف صورة واضحة لوجه كل تلميذ وكل أستاذ: من الأمام، في ضوء جيد، وبدون نظارات شمسية. صورتان أفضل من واحدة." %}</li>
+      <li>{% translate "في الباب، يضغط التلميذ على «الدخول بالوجه» في شاشة الهاتف ويصوّر وجهه." %}</li>
+      <li>{% translate "يُسجَّل الحضور بنفس قواعد البصمة: في الوقت، متأخر (قرار الإدارة)، أو ممنوع." %}</li>
+    </ol>
+    <p class="text-muted small mb-0"><i class="bi bi-shield-lock"></i>
+      {% translate "الصور محفوظة في هذا الموقع فقط ولا تراها إلا الإدارة. البصمة تبقى أدق من الوجه." %}</p>
+  </div></div>
+  <div class="col-lg-5"><div class="carte h-100">
+    <div class="carte-titre"><h2><i class="bi bi-search"></i>{% translate "جرّب التعرف" %}</h2></div>
+    <p class="text-muted small">{% translate "صوّر وجهاً لترى من يتعرف عليه الجهاز. لا يُسجَّل أي حضور." %}</p>
+    <form method="post" action="{% url 'visage_tester' %}" enctype="multipart/form-data">{% csrf_token %}
+      <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+      <label class="btn btn-doux"><i class="bi bi-camera icone-btn"></i><span class="spinner-border spinner-border-sm d-none"></span>
+        {% translate "صوّر وجهاً" %}<input type="file" name="photo" accept="image/*" data-photo hidden></label>
+    </form>
+  </div></div>
+</div>
+
+<div class="carte"><div class="table-responsive"><table class="tableau">
+  <thead><tr><th class="d-none d-sm-table-cell">#</th><th>{% translate "الاسم الكامل" %}</th>
+    <th class="d-none d-md-table-cell">{% if voir == "profs" %}{% translate "رقم التأجير (PPR)" %}{% else %}{% translate "رقم مسار (CNE)" %}{% endif %}</th>
+    <th>{% translate "صور الوجه" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for l in lignes %}
+  <tr id="p{{ l.type }}{{ l.personne.pk }}">
+    <td class="text-muted d-none d-sm-table-cell">{{ forloop.counter }}</td>
+    <td><div class="nom-eleve"><span class="avatar bleu">{{ l.personne|stringformat:"s"|slice:":1" }}</span>{{ l.personne }}</div></td>
+    <td class="code d-none d-md-table-cell">{{ l.code }}</td>
+    <td>{% if l.photos %}<div class="photos-visage">
+      {% for v in l.photos %}<form class="photo-visage" method="post" action="{% url 'visage_supprimer' v.pk %}" data-confirmer="{% translate 'حذف هذه الصورة؟' %}">{% csrf_token %}
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}#p{{ l.type }}{{ l.personne.pk }}">
+        <img src="{% url 'visage_photo' v.pk %}" alt="{{ l.personne }}" loading="lazy">
+        <button title="{% translate 'حذف' %}" aria-label="{% translate 'حذف' %}"><i class="bi bi-x-lg"></i></button></form>{% endfor %}
+      </div>{% else %}<span class="etiquette neutre">{% translate "بدون صورة" %}</span>{% endif %}</td>
+    <td class="text-end">{% if l.photos|length < photos_max %}
+      <form method="post" action="{% url 'visage_ajouter' %}" enctype="multipart/form-data">{% csrf_token %}
+        <input type="hidden" name="{{ l.type }}" value="{{ l.personne.pk }}">
+        <input type="hidden" name="suivant" value="{{ request.get_full_path }}#p{{ l.type }}{{ l.personne.pk }}">
+        <label class="btn btn-or btn-sm text-nowrap"><i class="bi bi-camera icone-btn"></i><span class="spinner-border spinner-border-sm d-none"></span>
+          <span class="d-none d-sm-inline">{% translate "إضافة صورة" %}</span><input type="file" name="photo" accept="image/*" data-photo hidden
+          aria-label="{% translate 'إضافة صورة' %}"></label>
+      </form>{% endif %}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5"><div class="vide"><i class="bi bi-people"></i>{% if voir == "profs" %}{% translate "لا يوجد أي أستاذ." %}{% else %}{% translate "لا يوجد أي تلميذ." %}{% endif %}</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  "use strict";
+  // كنصغرو التصويرة فالمتصفح قبل ما نصيفطوها: كتوصل بالزربة، وكتولي واقفة (ماشي ناعسة)
+  function reduire(fichier, fin) {
+    var url = URL.createObjectURL(fichier), im = new Image();
+    im.onload = function () {
+      var s = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight));
+      var c = document.createElement("canvas");
+      c.width = Math.round(im.naturalWidth * s);
+      c.height = Math.round(im.naturalHeight * s);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(fin, "image/jpeg", 0.9);
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); fin(null); };
+    im.src = url;
+  }
+  document.querySelectorAll("input[data-photo]").forEach(function (champ) {
+    champ.addEventListener("change", function () {
+      var f = champ.files && champ.files[0], form = champ.form;
+      if (!f) return;
+      form.classList.add("envoi");
+      reduire(f, function (blob) {
+        if (blob && window.DataTransfer) {
+          try {
+            var dt = new DataTransfer();
+            dt.items.add(new File([blob], "visage.jpg", { type: "image/jpeg" }));
+            champ.files = dt.files;
+          } catch (e) { /* المتصفح قديم: كنصيفطو التصويرة كيفما هي */ }
+        }
+        form.submit();
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

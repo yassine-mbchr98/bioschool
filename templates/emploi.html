@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "استعمال الزمن" %}{% endblock %}
+{% block entete %}{% translate "استعمال الزمن" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "استعمال الزمن" %}</h1></div>
+  <form method="get"><select class="form-select" name="classe" onchange="this.form.submit()">
+    {% for c in classes %}<option value="{{ c.pk }}" {% if c == classe %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select></form>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-calendar3-week"></i> {{ classe|default:"" }}</h2></div>
+    <div class="table-responsive"><table class="tableau">
+      <thead><tr><th>{% translate "اليوم" %}</th><th>{% translate "الساعة" %}</th><th>{% translate "المادة" %}</th><th>{% translate "الأستاذ" %}</th><th>{% translate "القاعة" %}</th></tr></thead>
+      <tbody>
+      {% for s in seances %}
+      <tr><td><b>{{ s.get_jour_display }}</b></td><td><span class="code">{{ s.debut|time:"H:i" }} – {{ s.fin|time:"H:i" }}</span></td>
+        <td>{% translate s.matiere %}</td><td>{{ s.prof|default:"" }}</td><td><span class="etiquette neutre">{{ s.salle }}</span></td></tr>
+      {% empty %}
+      <tr><td colspan="5"><div class="vide"><i class="bi bi-calendar-x"></i>{% translate "لا توجد أي حصة لهذا القسم." %}</div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </div></div>
+  <div class="col-xl-4"><div class="carte">
+    <div class="carte-titre"><h2><i class="bi bi-plus-circle"></i> {% translate "إضافة حصة" %}</h2></div>
+    <form method="post">{% csrf_token %}{% include "champs.html" %}
+      <button class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i> {% translate "إضافة" %}</button></form>
+  </div></div>
+</div>
+{% endblock %}

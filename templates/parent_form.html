@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "تعديل ولي أمر" %}{% endblock %}
+{% block entete %}{% translate "أولياء الأمور" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete"><div><h1>{% translate "تعديل ولي أمر" %}: {{ parent }}</h1></div></div>
+<div class="carte" style="max-width:640px">
+  <form method="post">{% csrf_token %}{% include "champs.html" %}
+    <div class="d-flex gap-2"><button class="btn btn-primary"><i class="bi bi-check2"></i> {% translate "حفظ" %}</button>
+      <a class="btn btn-fantome" href="{% url 'parents' %}">{% translate "إلغاء" %}</a></div>
+  </form>
+</div>
+{% endblock %}

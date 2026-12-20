@@ -1,0 +1,44 @@
+# كيبني التطبيق ديال iPhone (IPA) فـ GitHub على Mac ديالهم (فابور).
+# Actions > "iPhone (IPA)" > Run workflow. من بعد ~30 دقيقة: Artifacts > BioSchool_ID_iPhone.
+# الـ IPA ما موقعاش: Sideloadly كيوقعها بالـ Apple ID ديالك ملي كيثبتها فالـ iPhone.
+name: iPhone (IPA)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Flet
+        run: pip install "flet[all]==1.0.5"
+
+      - name: Build (sans signature)
+        run: flet build ipa --yes --no-rich-output --skip-flutter-doctor --build-number ${{ github.run_number }} -v || true
+
+      - name: IPA
+        run: |
+          ARCHIVE=$(find build -name "*.xcarchive" -type d | head -1)
+          if [ -z "$ARCHIVE" ]; then
+            echo "Pas de .xcarchive : voir les erreurs de l'etape Build."
+            find build -maxdepth 4 | head -80
+            exit 1
+          fi
+          APP=$(find "$ARCHIVE/Products/Applications" -maxdepth 1 -name "*.app" | head -1)
+          echo "App : $APP"
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          cd out && zip -qry BioSchoolID.ipa Payload && ls -la
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BioSchool_ID_iPhone
+          path: out/BioSchoolID.ipa
+          if-no-files-found: error

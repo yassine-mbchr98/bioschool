@@ -1,0 +1,5 @@
+{% load i18n %}{% if details %}<ul class="mb-1 ps-3 small">{% for d in details %}
+  <li>{{ d.jour|date:"l j F" }}:
+    {% if d.genre == "complet" %}{% translate "يوم كامل" %}{% elif d.genre == "matin" %}{% translate "نصف يوم (الصباح)" %}{% elif d.genre == "apres_midi" %}{% translate "نصف يوم (المساء)" %}{% endif %}
+    {% for debut, fin in d.plages %}<span class="chiffre-ltr">{{ debut }}–{{ fin }}</span>{% if not forloop.last %}، {% endif %}{% endfor %}
+    ({% blocktranslate with h=d.heures %}{{ h }} ساعات{% endblocktranslate %})</li>{% endfor %}</ul>{% endif %}
