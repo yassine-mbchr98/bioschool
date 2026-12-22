@@ -34,6 +34,7 @@
         {% elif user.is_authenticated and user.parent and not user.is_staff %}
         <div class="alert alert-warning">{% translate "هذه الصفحة خاصة بالإدارة." %} <a href="{% url 'parent_accueil' %}">{% translate "فضاء ولي الأمر" %}</a></div>
         {% endif %}
+        {% for m in messages %}<div class="alert alert-{% if m.tags == 'success' %}success{% else %}danger{% endif %} small">{{ m }}</div>{% endfor %}
         {% if form.errors %}<div class="alert alert-danger"><i class="bi bi-exclamation-circle"></i> {% translate "اسم المستخدم أو كلمة المرور غير صحيحة." %}</div>{% endif %}
         <form method="post">
           {% csrf_token %}

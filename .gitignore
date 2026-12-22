@@ -18,3 +18,7 @@ cloudflared.exe
 application/storage/
 cle_appareil.txt
 .DS_Store
+
+# v9.2: النسخ الاحتياطية فيها معطيات التلاميذ
+mes_donnees.json
+bioschool_*.json

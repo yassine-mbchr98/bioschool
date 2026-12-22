@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "النسخة الاحتياطية" %}{% endblock %}
+{% block entete %}{% translate "النسخة الاحتياطية" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "النسخة الاحتياطية ونقل المعطيات" %}</h1>
+    <p>{% translate "حمّل كل معطيات هذا الموقع في ملف، أو ضع مكانها معطيات ملف من موقع آخر (مثلاً من الحاسوب إلى الموقع على الإنترنت)." %}</p></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="carte">
+      <h2 class="h5">{% translate "1. تحميل نسخة احتياطية" %}</h2>
+      <p class="text-muted small">{% translate "ملف واحد فيه الحسابات والتلاميذ والأساتذة والأقسام واستعمال الزمن والحضور. الصور والوثائق المرفوعة ليست فيه." %}</p>
+      <a class="btn btn-or" href="{% url 'sauvegarde_exporter' %}"><i class="bi bi-download"></i> {% translate "تحميل" %}</a>
+      <p class="text-muted small mt-3 mb-0"><i class="bi bi-shield-lock"></i> {% translate "في الملف معطيات التلاميذ: احتفظ به لنفسك ولا تنشره." %}</p>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="carte">
+      <h2 class="h5">{% translate "2. استبدال المعطيات من ملف" %}</h2>
+      <div class="alert alert-danger small">
+        <i class="bi bi-exclamation-triangle"></i>
+        {% translate "كل المعطيات الحالية في هذا الموقع ستُحذف، وتُوضع مكانها معطيات الملف. بعد ذلك تسجّل الدخول بحساب من الملف." %}
+      </div>
+      <form method="post" action="{% url 'sauvegarde_importer' %}" enctype="multipart/form-data">{% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="fichier">{% translate "ملف النسخة الاحتياطية (.json)" %}</label>
+          <input class="form-control" type="file" id="fichier" name="fichier" accept=".json,application/json" required>
+          <div class="form-text">{% blocktranslate %}الحد الأقصى: {{ taille_max }} ميغابايت.{% endblocktranslate %}</div>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="confirmer" name="confirmer" value="oui" required>
+          <label class="form-check-label" for="confirmer">{% translate "أفهم أن كل المعطيات الحالية في هذا الموقع ستُحذف." %}</label>
+        </div>
+        <button class="btn btn-danger"><i class="bi bi-arrow-repeat"></i> {% translate "استبدال كل المعطيات" %}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

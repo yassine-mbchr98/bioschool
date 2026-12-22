@@ -3228,3 +3228,134 @@ msgstr "Le numéro de l'empreinte dans le boîtier de la porte. Unique."
 
 msgid "%s: يُفتح الباب."
 msgstr "%s : la porte s'ouvre."
+
+#: ecole/views_sauvegarde.py
+msgid "الملف فارغ أو ليس نسخة احتياطية من BioSchool."
+msgstr "Le fichier est vide ou n’est pas une sauvegarde BioSchool."
+
+#: ecole/views_sauvegarde.py
+msgid "الملف ليس نسخة احتياطية من BioSchool."
+msgstr "Ce fichier n’est pas une sauvegarde BioSchool."
+
+#: ecole/views_sauvegarde.py
+#, python-format
+msgid "الملف فيه معطيات لا يعرفها هذا الموقع (%(m)s). حدّث الموقع أولاً."
+msgstr ""
+"Le fichier contient des données inconnues de ce site (%(m)s). Mettez d’abord"
+" le site à jour."
+
+#: templates/sauvegarde.html
+msgid ""
+"الملف لا يحتوي على حساب مدير (superuser)، فلن يستطيع أحد الدخول بعد "
+"الاستبدال."
+msgstr ""
+"Le fichier ne contient aucun compte administrateur (superuser) : personne ne"
+" pourrait se connecter après le remplacement."
+
+#: templates/sauvegarde.html
+msgid "يجب التأكيد أولاً: كل المعطيات الحالية في هذا الموقع ستُحذف."
+msgstr ""
+"Confirmez d’abord : toutes les données actuelles de ce site seront "
+"supprimées."
+
+#: templates/sauvegarde.html
+msgid "اختر ملف النسخة الاحتياطية (.json)."
+msgstr "Choisissez le fichier de sauvegarde (.json)."
+
+#: templates/sauvegarde.html
+msgid "الملف كبير جداً."
+msgstr "Le fichier est trop volumineux."
+
+#: templates/sauvegarde.html
+msgid "الملف ليس نسخة احتياطية صحيحة (JSON)."
+msgstr "Ce fichier n’est pas une sauvegarde valide (JSON)."
+
+#: ecole/views_sauvegarde.py
+#, python-format
+msgid "لم يتم الاستبدال، والمعطيات الحالية لم تتغير. السبب: %(e)s"
+msgstr ""
+"Rien n’a été remplacé : les données actuelles n’ont pas changé. Raison : "
+"%(e)s"
+
+#: ecole/views_sauvegarde.py
+#, python-format
+msgid ""
+"تم استبدال المعطيات بنجاح (%(n)s عنصراً). الدخول الآن بحسابات النسخة "
+"الاحتياطية."
+msgstr ""
+"Données remplacées avec succès (%(n)s éléments). Connectez-vous maintenant "
+"avec les comptes de la sauvegarde."
+
+#: templates/sauvegarde.html
+msgid "النسخة الاحتياطية"
+msgstr "Sauvegarde"
+
+#: templates/sauvegarde.html
+msgid "النسخة الاحتياطية ونقل المعطيات"
+msgstr "Sauvegarde et transfert des données"
+
+#: templates/sauvegarde.html
+msgid ""
+"حمّل كل معطيات هذا الموقع في ملف، أو ضع مكانها معطيات ملف من موقع آخر (مثلاً"
+" من الحاسوب إلى الموقع على الإنترنت)."
+msgstr ""
+"Téléchargez toutes les données de ce site dans un fichier, ou remplacez-les "
+"par celles d’un fichier venant d’un autre site (par exemple du PC vers le "
+"site en ligne)."
+
+#: templates/sauvegarde.html
+msgid "1. تحميل نسخة احتياطية"
+msgstr "1. Télécharger une sauvegarde"
+
+#: templates/sauvegarde.html
+msgid ""
+"ملف واحد فيه الحسابات والتلاميذ والأساتذة والأقسام واستعمال الزمن والحضور. "
+"الصور والوثائق المرفوعة ليست فيه."
+msgstr ""
+"Un seul fichier avec les comptes, les élèves, les professeurs, les classes, "
+"l’emploi du temps et les présences. Les photos et les documents envoyés n’y "
+"sont pas."
+
+#: templates/sauvegarde.html
+msgid "تحميل"
+msgstr "Télécharger"
+
+#: templates/sauvegarde.html
+msgid "في الملف معطيات التلاميذ: احتفظ به لنفسك ولا تنشره."
+msgstr ""
+"Ce fichier contient les données des élèves : gardez-le pour vous et ne le "
+"publiez pas."
+
+#: templates/sauvegarde.html
+msgid "2. استبدال المعطيات من ملف"
+msgstr "2. Remplacer les données par un fichier"
+
+#: templates/sauvegarde.html
+msgid ""
+"كل المعطيات الحالية في هذا الموقع ستُحذف، وتُوضع مكانها معطيات الملف. بعد "
+"ذلك تسجّل الدخول بحساب من الملف."
+msgstr ""
+"Toutes les données actuelles de ce site seront supprimées et remplacées par "
+"celles du fichier. Ensuite, connectez-vous avec un compte du fichier."
+
+#: templates/sauvegarde.html
+msgid "ملف النسخة الاحتياطية (.json)"
+msgstr "Fichier de sauvegarde (.json)"
+
+#: ecole/views_sauvegarde.py
+#, python-format
+msgid "الحد الأقصى: %(taille_max)s ميغابايت."
+msgstr "Taille maximale : %(taille_max)s Mo."
+
+#: templates/sauvegarde.html
+msgid "أفهم أن كل المعطيات الحالية في هذا الموقع ستُحذف."
+msgstr ""
+"Je comprends que toutes les données actuelles de ce site seront supprimées."
+
+#: templates/sauvegarde.html
+msgid "استبدال كل المعطيات"
+msgstr "Remplacer toutes les données"
+
+#: ecole/views_sauvegarde.py
+msgid "هذه الصفحة للمدير الرئيسي (superuser) فقط."
+msgstr "Cette page est réservée à l’administrateur principal (superuser)."
