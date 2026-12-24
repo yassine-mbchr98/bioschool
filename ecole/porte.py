@@ -1,6 +1,8 @@
 """فتح الباب عن بعد (v7): الأستاذ ولا الإدارة كيضغطو «فتح الباب» فالموقع ولا التطبيق، والجهاز (ESP32) كيسول
 الموقع كل 2 ثواني (/api/porte/commande/) وكيحل القفل 5 ثواني. الأمر اللي ما خداهش الجهاز فـ 20 ثانية كيسالا.
 الأستاذ: خاصو يكون دخل من الباب اليوم (البصمة، الرمز ولا الوجه)، باش ما يتحلش الباب من الدار."""
+import os
+import tempfile
 import time
 from datetime import date, timedelta
 
@@ -14,6 +16,9 @@ from .models import OuverturePorte, PointageProf
 VALIDITE = 20          # ثانية
 EN_LIGNE = 15          # الجهاز كيسول كل 2 ثواني: 15 ثانية بلا سؤال = ماشي متصل
 CLE_CONTACT = "porte:dernier_contact"
+# v10: فـ Railway كاينين بزاف ديال العمّال (gunicorn)، وكل واحد عندو الذاكرة (cache) ديالو: الجهاز كيسول واحد
+# والتطبيق كيسول آخر، فكان كيبان «الباب غير متصل». الوقت ديال آخر سؤال كيتكتب حتى فملف مشترك بيناتهم.
+FICHIER_CONTACT = os.path.join(tempfile.gettempdir(), "bioschool_porte_contact")
 
 
 def autorisation(user):
@@ -37,11 +42,28 @@ def demander(user, source):
 
 
 def noter_contact():
-    cache.set(CLE_CONTACT, time.time(), 3600)
+    maintenant = time.time()
+    cache.set(CLE_CONTACT, maintenant, 3600)
+    try:
+        with open(FICHIER_CONTACT, "a"):
+            pass
+        os.utime(FICHIER_CONTACT, (maintenant, maintenant))
+    except OSError:
+        pass
+
+
+def dernier_contact():
+    """آخر مرة سول فيها الجهاز (أي عامل)، ولا 0."""
+    t = cache.get(CLE_CONTACT) or 0
+    try:
+        t = max(t, os.path.getmtime(FICHIER_CONTACT))
+    except OSError:
+        pass
+    return t
 
 
 def en_ligne():
-    t = cache.get(CLE_CONTACT)
+    t = dernier_contact()
     return bool(t) and time.time() - t < EN_LIGNE
 
 

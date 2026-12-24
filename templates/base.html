@@ -9,15 +9,15 @@
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
   <link rel="icon" href="{% static 'img/favicon.png' %}">
-  <title>{% block titre %}{% endblock %} | BioSchool ID</title>
+  <title>{% block titre %}{% endblock %} | BioIDSchool</title>
 </head>
 <body{% if user.is_staff %} data-notifications="{% url 'notifications' %}"{% endif %}>
 <div class="app">
   <aside class="side offcanvas-lg offcanvas-start" id="menu" tabindex="-1">
     <div class="offcanvas-body">
       <div class="side-brand">
-        <img src="{% static 'img/logo.png' %}" alt="BioSchool ID">
-        <div><b>BioSchool <span>ID</span></b>
+        <img src="{% static 'img/logo.png' %}" alt="BioIDSchool">
+        <div><b>Bio<span>ID</span>School</b>
           <small>{% if user.is_staff %}{% translate "فضاء الإدارة" %}{% elif est_parent %}{% translate "فضاء ولي الأمر" %}{% else %}{% translate "فضاء الأستاذ" %}{% endif %}</small></div>
       </div>
       <nav class="side-nav">

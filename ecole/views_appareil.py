@@ -9,7 +9,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import demo
 from .models import DemandeRetard, Eleve, OuverturePorte, Professeur
-from .porte import nom, prendre_commande
+from .porte import nom, noter_contact, prendre_commande
 from .presence_profs import entree_prof
 from .services import entree_eleve
 
@@ -17,7 +17,10 @@ ARABE = {"ensure_ascii": False}
 
 
 def appareil_autorise(request):
-    return request.headers.get("X-Device-Key") == settings.CLE_APPAREIL
+    ok = request.headers.get("X-Device-Key") == settings.CLE_APPAREIL
+    if ok:
+        noter_contact()      # v10: أي سؤال من الجهاز (البصمة، قرار الإدارة، الوجه...) = الباب متصل
+    return ok
 
 
 @csrf_exempt          # الجهاز ما عندوش CSRF: كيتعرف بالساروت X-Device-Key

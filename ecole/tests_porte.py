@@ -86,3 +86,42 @@ class PorteTests(TestCase):
         p = Client()
         p.login(username="parent1", password="x")
         self.assertEqual(p.post("/porte/ouvrir/").status_code, 403)
+
+
+class EnLigneTousLesProcessusTests(TestCase):
+    """v10: الجهاز كيسول عامل (gunicorn) والتطبيق كيسول عامل آخر: «الباب متصل» خاصها تبان عند الجوج."""
+
+    def test_contact_vu_par_un_autre_processus(self):
+        import os
+        import time
+        from django.core.cache import cache
+        from . import porte
+        porte.noter_contact()
+        cache.delete(porte.CLE_CONTACT)                     # عامل آخر: الذاكرة ديالو خاوية
+        self.assertTrue(porte.en_ligne())
+        vieux = time.time() - 60
+        os.utime(porte.FICHIER_CONTACT, (vieux, vieux))      # الجهاز ما سولش من دقيقة
+        self.assertFalse(porte.en_ligne())
+        porte.noter_contact()
+        self.assertTrue(porte.en_ligne())
+
+    def test_toute_requete_du_boitier_compte(self):
+        """الجهاز كيتسنى قرار الإدارة (3 دقايق) وما كيسولش على «فتح الباب»: يبقى «متصل»."""
+        import os
+        from . import porte
+
+        def oublier():
+            cache.delete(porte.CLE_CONTACT)
+            try:
+                os.remove(porte.FICHIER_CONTACT)
+            except OSError:
+                pass
+        oublier()
+        self.assertFalse(porte.en_ligne())
+        self.client.post("/api/pointages/", json.dumps({"empreinte_id": 999}), content_type="application/json",
+                         HTTP_X_DEVICE_KEY=settings.CLE_APPAREIL)
+        self.assertTrue(porte.en_ligne())
+        oublier()
+        self.client.post("/api/pointages/", json.dumps({"empreinte_id": 999}), content_type="application/json",
+                         HTTP_X_DEVICE_KEY="faux")                      # ساروت غالط: ماشي الجهاز ديالنا
+        self.assertFalse(porte.en_ligne())
