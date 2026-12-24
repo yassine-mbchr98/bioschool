@@ -12,7 +12,7 @@
     {% for p in profs %}
     <tr><td><div class="nom-eleve"><span class="avatar">{{ p.user.first_name|slice:":1" }}</span>{{ p }}</div></td>
       <td class="code">{{ p.ppr }}</td><td class="code">{{ p.user.username }}</td>
-      <td>{% if p.empreinte_id %}<span class="etiquette bleu"><i class="bi bi-fingerprint"></i> {{ p.empreinte_id }}</span>{% else %}<span class="etiquette neutre">{% translate "بدون" %}</span>{% endif %}</td>
+      <td>{% if p.empreinte_id %}<span class="etiquette bleu"><i class="bi bi-fingerprint"></i> {{ p.empreinte_id }}{% if p.empreinte2_id %} · {{ p.empreinte2_id }}{% endif %}</span>{% else %}<span class="etiquette neutre">{% translate "بدون" %}</span>{% endif %}</td>
       <td>{{ p.horaire_set.count }}</td>
       <td class="text-end"><a class="btn btn-fantome btn-sm" href="{% url 'professeur_modifier' p.pk %}"><i class="bi bi-pencil"></i></a></td></tr>
     {% empty %}

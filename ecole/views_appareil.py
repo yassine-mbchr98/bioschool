@@ -1,6 +1,7 @@
 import json
 
 from django.conf import settings
+from django.db.models import Q
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils import timezone
@@ -30,7 +31,8 @@ def pointage_appareil(request):
     except (ValueError, KeyError, TypeError):
         return JsonResponse({"ok": False, "erreur": "json"}, status=400)
 
-    prof = Professeur.objects.select_related("user").filter(empreinte_id=empreinte_id).first()
+    meme = Q(empreinte_id=empreinte_id) | Q(empreinte2_id=empreinte_id)      # v10: البصمة الأولى ولا الثانية
+    prof = Professeur.objects.select_related("user").filter(meme).first()
     if prof:                                   # الأستاذ: الباب كيتحل ليه ديما، والحضور ديالو كيتسجل
         entree_prof(prof)
         return JsonResponse({"ok": True, "type": "prof", "action": "ouvrir", "nom": str(prof)},
@@ -43,7 +45,7 @@ def pointage_appareil(request):
         return JsonResponse({"ok": True, "type": "prof", "role": "admin", "action": "ouvrir",
                              "nom": demo.nom_admin(admin)}, json_dumps_params=ARABE)
 
-    eleve = Eleve.objects.select_related("classe").filter(empreinte_id=empreinte_id).first()
+    eleve = Eleve.objects.select_related("classe").filter(meme).first()
     if eleve is None:
         return JsonResponse({"ok": False, "erreur": "inconnu", "action": "refuse"}, status=404)
 

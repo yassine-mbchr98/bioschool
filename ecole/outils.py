@@ -39,14 +39,25 @@ def verifier_fichier(f):
 
 
 def verifier_empreinte(numero, eleve=None, prof=None):
-    """رقم البصمة ما يتعاودش: لا عند تلميذ آخر، لا عند أستاذ."""
-    from .models import Eleve, Professeur
+    """رقم البصمة ما يتعاودش: لا عند تلميذ آخر، لا عند أستاذ (الرقم الأول ولا الثاني)، لا عند الإدارة."""
+    from django.db.models import Q
+    from .models import Eleve, EmpreinteAdmin, Professeur
     if numero is None:
         return
-    autres_eleves = Eleve.objects.filter(empreinte_id=numero).exclude(pk=getattr(eleve, "pk", None))
-    autres_profs = Professeur.objects.filter(empreinte_id=numero).exclude(pk=getattr(prof, "pk", None))
-    if autres_eleves.exists() or autres_profs.exists():
+    meme = Q(empreinte_id=numero) | Q(empreinte2_id=numero)
+    autres_eleves = Eleve.objects.filter(meme).exclude(pk=getattr(eleve, "pk", None))
+    autres_profs = Professeur.objects.filter(meme).exclude(pk=getattr(prof, "pk", None))
+    if autres_eleves.exists() or autres_profs.exists() or EmpreinteAdmin.objects.filter(empreinte_id=numero).exists():
         raise forms.ValidationError(_("رقم البصمة مستعمل من قبل."))
+
+
+def numeros_secondaires():
+    """v10: الأرقام الثانية ديال التلاميذ والأساتذة، وأرقام الإدارة (ما يتعطاوش لشي حد آخر فالترقيم التلقائي)."""
+    from .models import Eleve, EmpreinteAdmin, Professeur
+    pris = set(Eleve.objects.exclude(empreinte2_id=None).values_list("empreinte2_id", flat=True))
+    pris |= set(Professeur.objects.exclude(empreinte2_id=None).values_list("empreinte2_id", flat=True))
+    pris |= set(EmpreinteAdmin.objects.values_list("empreinte_id", flat=True))
+    return pris
 
 
 def prochain_numero():
@@ -54,6 +65,7 @@ def prochain_numero():
     from .models import Eleve, Professeur
     pris = set(Eleve.objects.exclude(empreinte_id=None).values_list("empreinte_id", flat=True))
     pris |= set(Professeur.objects.exclude(empreinte_id=None).values_list("empreinte_id", flat=True))
+    pris |= numeros_secondaires()
     n = 1
     while n in pris:
         n += 1

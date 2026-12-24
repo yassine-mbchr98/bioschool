@@ -10,20 +10,34 @@ from django.views.decorators.http import require_POST
 
 from .massar import lire_massar
 from .models import Classe, Eleve, Professeur
-from .outils import BootstrapMixin, admin_requis, prochain_numero, verifier_empreinte
+from .outils import BootstrapMixin, admin_requis, numeros_secondaires, prochain_numero, verifier_empreinte
 from .statistiques import absences_annee, bloque
 
 
 class EleveForm(BootstrapMixin, forms.ModelForm):
     class Meta:
         model = Eleve
-        fields = ["prenom", "nom", "sexe", "cne", "classe", "empreinte_id", "date_naissance"]
+        fields = ["prenom", "nom", "sexe", "cne", "classe", "empreinte_id", "empreinte2_id", "date_naissance"]
+        help_texts = {"empreinte2_id": _("اختياري: إصبع ثانٍ لنفس التلميذ، برقم آخر في الجهاز.")}
         widgets = {"date_naissance": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
 
     def clean_empreinte_id(self):
         numero = self.cleaned_data["empreinte_id"]
         verifier_empreinte(numero, eleve=self.instance)
         return numero
+
+    def clean_empreinte2_id(self):
+        if "empreinte2_id" not in self.data:       # التطبيق ما كيصيفطش هاد الخانة: كيبقى الرقم القديم
+            return self.instance.empreinte2_id
+        numero = self.cleaned_data["empreinte2_id"]
+        verifier_empreinte(numero, eleve=self.instance)
+        return numero
+
+    def clean(self):
+        d = super().clean()
+        if d.get("empreinte_id") and d.get("empreinte_id") == d.get("empreinte2_id"):
+            self.add_error("empreinte2_id", _("الرقم الثاني يجب أن يختلف عن الأول."))
+        return d
 
 
 class ImportForm(BootstrapMixin, forms.Form):
@@ -129,6 +143,7 @@ def empreintes(request, pk):
     eleves = list(classe.eleve_set.order_by("nom", "prenom"))
     pris = set(Eleve.objects.exclude(classe=classe).exclude(empreinte_id=None).values_list("empreinte_id", flat=True))
     pris |= set(Professeur.objects.exclude(empreinte_id=None).values_list("empreinte_id", flat=True))
+    pris |= numeros_secondaires()                  # v10: الأرقام الثانية وأرقام الإدارة
     erreurs = {}
     if request.method == "POST":
         if "auto" in request.POST:                 # كل تلميذ بلا رقم كياخد أول رقم خاوي

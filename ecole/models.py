@@ -27,6 +27,8 @@ class Eleve(models.Model):
     cne = models.CharField(_("رقم مسار (CNE)"), max_length=20, unique=True)
     classe = models.ForeignKey(Classe, on_delete=models.PROTECT, verbose_name=_("القسم"))
     empreinte_id = models.PositiveIntegerField(_("رقم البصمة"), unique=True, null=True, blank=True)
+    # v10: إصبع ثاني (اختياري): نفس التلميذ برقم آخر فالجهاز
+    empreinte2_id = models.PositiveIntegerField(_("رقم البصمة الثانية"), unique=True, null=True, blank=True)
     date_naissance = models.DateField(_("تاريخ الازدياد"), null=True, blank=True)
     SEXES = [("M", _("ذكر")), ("F", _("أنثى"))]
     sexe = models.CharField(_("الجنس"), max_length=1, choices=SEXES, blank=True)   # للتقرير الشهري (ذكور/إناث)
@@ -62,6 +64,7 @@ class Professeur(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     ppr = models.CharField(_("رقم التأجير (PPR)"), max_length=20, unique=True)
     empreinte_id = models.PositiveIntegerField(_("رقم البصمة (الباب)"), unique=True, null=True, blank=True)
+    empreinte2_id = models.PositiveIntegerField(_("رقم البصمة الثانية"), unique=True, null=True, blank=True)  # v10
     # الرمز السري (6 أرقام): الأستاذ كيكتبو فشاشة الباب، والباب كيتحل ليه
     code_pin = models.CharField(_("الرمز السري"), max_length=6, unique=True, null=True, blank=True)
 

@@ -35,7 +35,7 @@
     <td><div class="nom-eleve"><span class="avatar bleu">{{ e.prenom|slice:":1" }}</span>{{ e.prenom }} {{ e.nom }}</div></td>
     <td class="code">{{ e.cne }}</td>
     <td>{{ e.classe }}</td>
-    <td>{% if e.empreinte_id %}<span class="etiquette bleu"><i class="bi bi-fingerprint"></i> {{ e.empreinte_id }}</span>
+    <td>{% if e.empreinte_id %}<span class="etiquette bleu"><i class="bi bi-fingerprint"></i> {{ e.empreinte_id }}{% if e.empreinte2_id %} · {{ e.empreinte2_id }}{% endif %}</span>
         {% else %}<span class="etiquette neutre">{% translate "بدون" %}</span>{% endif %}</td>
     <td>{% if est_bloque %}<span class="etiquette bloque"><i class="bi bi-slash-circle"></i> {% blocktranslate with n=n %}ممنوع: {{ n }} ساعات غياب{% endblocktranslate %}</span>
         {% elif n %}<span class="etiquette absent">{{ n }}</span>{% else %}<span class="etiquette ok">0</span>{% endif %}</td>

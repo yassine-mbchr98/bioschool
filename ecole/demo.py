@@ -212,10 +212,11 @@ def compte_admin(username, mot_de_passe):
 # ------------------------------------------------------------------ بصمة الإدارة
 def empreinte_prise(numero, sauf_user=None):
     """واش هاد الرقم ديجا عند تلميذ، أستاذ، ولا حساب إدارة آخر؟ كيرجع السمية ديال اللي عندو، ولا ""."""
-    e = Eleve.objects.filter(empreinte_id=numero).first()
+    meme = Q(empreinte_id=numero) | Q(empreinte2_id=numero)
+    e = Eleve.objects.filter(meme).first()
     if e:
         return str(e)
-    p = Professeur.objects.select_related("user").filter(empreinte_id=numero).first()
+    p = Professeur.objects.select_related("user").filter(meme).first()
     if p:
         return str(p)
     a = EmpreinteAdmin.objects.select_related("user").filter(empreinte_id=numero).exclude(user=sauf_user).first()

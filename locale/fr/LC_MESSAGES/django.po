@@ -3653,3 +3653,28 @@ msgstr "Mode démonstration activé"
 #. v10 competition
 msgid "الأستاذ(ة) الذي تفتح بصمته الدخول للتلاميذ"
 msgstr "Professeur(e) dont l'empreinte ouvre l'entrée aux élèves"
+
+#. v10: deuxième empreinte
+msgid "رقم البصمة الثانية"
+msgstr "N° de la 2e empreinte"
+
+#. v10: deuxième empreinte
+msgid "اختياري: إصبع ثانٍ لنفس التلميذ، برقم آخر في الجهاز."
+msgstr ""
+"Facultatif : un 2e doigt du même élève, avec un autre numéro dans le "
+"capteur."
+
+#. v10: deuxième empreinte
+msgid "اختياري: إصبع ثانٍ لنفس الأستاذ، برقم آخر في الجهاز."
+msgstr ""
+"Facultatif : un 2e doigt du même professeur, avec un autre numéro dans le "
+"capteur."
+
+#. v10: deuxième empreinte
+msgid "الرقم الثاني يجب أن يختلف عن الأول."
+msgstr "Le 2e numéro doit être différent du premier."
+
+#. v10: deuxième empreinte
+#, python-format
+msgid "البصمة الثانية: %(n)s"
+msgstr "2e empreinte : %(n)s"

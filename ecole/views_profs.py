@@ -15,6 +15,8 @@ class ProfForm(BootstrapMixin, forms.Form):
     nom = forms.CharField(label=_("النسب"))
     ppr = forms.CharField(label=_("رقم التأجير (PPR)"))
     empreinte_id = forms.IntegerField(label=_("رقم البصمة (الباب)"), min_value=1, required=False)
+    empreinte2_id = forms.IntegerField(label=_("رقم البصمة الثانية"), min_value=1, required=False,
+                                       help_text=_("اختياري: إصبع ثانٍ لنفس الأستاذ، برقم آخر في الجهاز."))
     username = forms.CharField(label=_("اسم المستخدم"))
     password = forms.CharField(label=_("كلمة المرور"), widget=forms.PasswordInput, required=False)
 
@@ -43,12 +45,26 @@ class ProfForm(BootstrapMixin, forms.Form):
         verifier_empreinte(numero, prof=self.prof)
         return numero
 
+    def clean_empreinte2_id(self):
+        if "empreinte2_id" not in self.data:       # التطبيق ما كيصيفطش هاد الخانة: كيبقى الرقم القديم
+            return self.prof.empreinte2_id if self.prof else None
+        numero = self.cleaned_data["empreinte2_id"]
+        verifier_empreinte(numero, prof=self.prof)
+        return numero
+
+    def clean(self):
+        d = super().clean()
+        if d.get("empreinte_id") and d.get("empreinte_id") == d.get("empreinte2_id"):
+            self.add_error("empreinte2_id", _("الرقم الثاني يجب أن يختلف عن الأول."))
+        return d
+
 
 def creer_prof(d):
     """أستاذ جديد مع الحساب ديالو (الموقع والتطبيق). كلمة المرور خاوية = كتتصاوب بوحدها. كترجع (الأستاذ، كلمة المرور)."""
     user = User.objects.create_user(d["username"], first_name=d["prenom"], last_name=d["nom"])
     mot_de_passe = definir(user, d["password"])                  # كتتحفظ باش تطبعها الإدارة
-    return Professeur.objects.create(user=user, ppr=d["ppr"], empreinte_id=d["empreinte_id"]), mot_de_passe
+    return Professeur.objects.create(user=user, ppr=d["ppr"], empreinte_id=d["empreinte_id"],
+                                     empreinte2_id=d.get("empreinte2_id")), mot_de_passe
 
 
 def modifier_prof(prof, d):
@@ -60,6 +76,7 @@ def modifier_prof(prof, d):
     else:
         u.save()
     prof.ppr, prof.empreinte_id = d["ppr"], d["empreinte_id"]
+    prof.empreinte2_id = d.get("empreinte2_id")
     prof.save()
 
 
@@ -79,7 +96,7 @@ def professeurs(request):
 def professeur_modifier(request, pk):
     prof = get_object_or_404(Professeur.objects.select_related("user"), pk=pk)
     initial = {"prenom": prof.user.first_name, "nom": prof.user.last_name, "ppr": prof.ppr,
-               "empreinte_id": prof.empreinte_id, "username": prof.user.username}
+               "empreinte_id": prof.empreinte_id, "empreinte2_id": prof.empreinte2_id, "username": prof.user.username}
     form = ProfForm(request.POST or None, initial=initial, prof=prof)
     if form.is_valid():
         modifier_prof(prof, form.cleaned_data)

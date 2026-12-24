@@ -22,6 +22,7 @@ from .absences_profs import decider_absence, seances_concernees
 from .identifiants import GENRES, connu, definir, donner_manquants, lire_ids, personne, personnes
 from .models import (AbsenceProf, AlerteProf, Classe, Eleve, Horaire, Justificatif, MesureAbsence, Parent, Pointage,
                      PointageProf, Professeur, Vacance, Visage, nouveau_pin)
+from .outils import numeros_secondaires
 from .parents import decider_justificatif, etat_aujourdhui
 from .presence_profs import justification, presence_du_jour, verifier_absences_profs
 from .procedure_absences import delai_justificatif, parcours
@@ -62,6 +63,7 @@ def _entree(p):
 def _eleve(e, absences=0):
     return {"id": e.pk, "nom": str(e), "prenom": e.prenom, "nom_famille": e.nom, "cne": e.cne, "sexe": e.sexe,
             "classe": e.classe.nom, "classe_id": e.classe_id, "empreinte_id": e.empreinte_id,
+            "empreinte2_id": e.empreinte2_id,
             "absences": absences, "bloque": bloque(absences)}
 
 
@@ -237,6 +239,7 @@ def classe_empreintes(request, pk):
     eleves_classe = list(c.eleve_set.order_by("nom", "prenom"))
     pris = set(Eleve.objects.exclude(classe=c).exclude(empreinte_id=None).values_list("empreinte_id", flat=True))
     pris |= set(Professeur.objects.exclude(empreinte_id=None).values_list("empreinte_id", flat=True))
+    pris |= numeros_secondaires()                  # v10: الأرقام الثانية وأرقام الإدارة
     utilises = pris | {e.empreinte_id for e in eleves_classe if e.empreinte_id}
     n, nouveaux = 1, 0
     for e in eleves_classe:
@@ -255,7 +258,7 @@ def classe_empreintes(request, pk):
 def _prof(p):
     u = p.user
     return {"id": p.pk, "nom": str(p).strip() or u.username, "prenom": u.first_name, "nom_famille": u.last_name,
-            "ppr": p.ppr, "empreinte_id": p.empreinte_id, "username": u.username, "pin": p.code_pin or "",
+            "ppr": p.ppr, "empreinte_id": p.empreinte_id, "empreinte2_id": p.empreinte2_id, "username": u.username, "pin": p.code_pin or "",
             "visages": p.visages.count(), "seances": p.horaire_set.count(), "identifiant": connu(u) is not None}
 
 

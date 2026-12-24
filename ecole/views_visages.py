@@ -4,6 +4,7 @@ import uuid
 from django.contrib import messages
 from django.core.exceptions import RequestDataTooBig
 from django.core.files.base import ContentFile
+from django.db.models import Q
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -258,8 +259,9 @@ def _par_empreinte(request):
         numero = int(request.GET.get("empreinte", ""))
     except ValueError:
         return None
-    return (Professeur.objects.select_related("user").filter(empreinte_id=numero).first()
-            or Eleve.objects.select_related("classe").filter(empreinte_id=numero).first())
+    meme = Q(empreinte_id=numero) | Q(empreinte2_id=numero)                  # v10: البصمة الأولى ولا الثانية
+    return (Professeur.objects.select_related("user").filter(meme).first()
+            or Eleve.objects.select_related("classe").filter(meme).first())
 
 
 @csrf_exempt

@@ -21,6 +21,7 @@
       <td><div class="nom-eleve"><span class="avatar bleu">{{ e.prenom|slice:":1" }}</span>{{ e.prenom }} {{ e.nom }}</div></td>
       <td class="code">{{ e.cne }}</td>
       <td><input class="form-control num-empreinte{% if erreur %} is-invalid{% endif %}" name="e{{ e.pk }}" value="{{ e.empreinte_id|default_if_none:'' }}" inputmode="numeric">
+        {% if e.empreinte2_id %}<div class="small text-muted">{% blocktranslate with n=e.empreinte2_id %}البصمة الثانية: {{ n }}{% endblocktranslate %}</div>{% endif %}
         {% if erreur %}<div class="text-danger small">{{ erreur }}</div>{% endif %}</td></tr>
     {% empty %}
     <tr><td colspan="4"><div class="vide"><i class="bi bi-people"></i>{% translate "لا يوجد أي تلميذ." %}</div></td></tr>
