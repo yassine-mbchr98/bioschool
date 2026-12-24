@@ -1,4 +1,4 @@
-﻿BioIDSchool – أصوات التلاميذ لشاشة الباب (النسخة v13)
+﻿BioIDSchool – أصوات التلاميذ لشاشة الباب (النسخة v14: 32 جملة بالعربية والفرنسية)
 
 ماذا تسمع عند الباب:
   الجملة بالعربية (صوت التلاميذ) ← اسم التلميذ (صوت الهاتف) ← الجملة بالفرنسية (صوت التلاميذ).
@@ -41,16 +41,14 @@
   enregistree.mp3   تم تسجيل البصمة   |   fr/enregistree.mp3   Empreinte enregistrée
   nonenregistree.mp3   لم يتم تسجيل البصمة   |   fr/nonenregistree.mp3   Échec de l'enregistrement de l'empreinte
   dejadoigt.mp3   هذا الإصبع مسجل من قبل   |   fr/dejadoigt.mp3   Ce doigt est déjà enregistré
-
-جمل لم يسجّلها التلاميذ بعد (تبقى بالصوت القديم بالعربية، والهاتف يقرأ الفرنسية):
-  interdit.mp3   الدخول ممنوع: انتظر قرار الإدارة   |   Entrée interdite, attendez la décision de l'administration
-  refuse.mp3   لم تسمح الإدارة بالدخول   |   L'administration refuse l'entrée
-  administration.mp3   توجه إلى الإدارة   |   Présentez-vous à l'administration
-  photo.mp3   الصورة غير صالحة   |   Photo non valide
-  empreinte.mp3   استعمل البصمة   |   Utilisez l'empreinte
-  prof.mp3   انتظر وصول الأستاذ   |   Attendez l'arrivée du professeur
-  pasdecours.mp3   لا توجد حصة الآن   |   Pas de cours maintenant
+  interdit.mp3   الدخول ممنوع: انتظر قرار الإدارة   |   fr/interdit.mp3   Entrée interdite, attendez la décision de l'administration
+  refuse.mp3   لم تسمح الإدارة بالدخول   |   fr/refuse.mp3   L'administration refuse l'entrée
+  administration.mp3   توجه إلى الإدارة   |   fr/administration.mp3   Présentez-vous à l'administration
+  photo.mp3   الصورة غير صالحة   |   fr/photo.mp3   Photo non valide
+  empreinte.mp3   استعمل البصمة   |   fr/empreinte.mp3   Utilisez l'empreinte
+  prof.mp3   انتظر وصول الأستاذ   |   fr/prof.mp3   Attendez l'arrivée du professeur
+  pasdecours.mp3   لا توجد حصة الآن   |   fr/pasdecours.mp3   Pas de cours maintenant
 
 لإضافة جملة: سجّليها بالعربية ثم بالفرنسية، وسمّي الملفين بنفس الاسم:
   static\voix\<الاسم>.mp3 للعربية، و static\voix\fr\<الاسم>.mp3 للفرنسية.
-  إذا كانت الجملة من القائمة الثانية، فالتسجيل الفرنسي يحتاج أيضاً إضافة اسمها إلى FRV في pointage.ino.
+  التسجيل الفرنسي لجملة جديدة يحتاج أيضاً إضافة اسمها إلى FRV في pointage.ino.
