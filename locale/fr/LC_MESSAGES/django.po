@@ -1,7 +1,7 @@
-# Traductions françaises du site BioIDSchool
+# Traductions françaises du site BioSchool ID
 msgid ""
 msgstr ""
-"Project-Id-Version: BioIDSchool\n"
+"Project-Id-Version: BioSchool ID\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 20:03+0000\n"
 "PO-Revision-Date: 2026-10-19 10:30+0100\n"
@@ -1280,9 +1280,9 @@ msgid "إغلاق"
 msgstr "Fermer"
 
 #: templates/_assistant.html:11
-msgid "مرحباً! أنا مساعد BioIDSchool. كيف يمكنني مساعدتك بخصوص أبنائك؟"
+msgid "مرحباً! أنا مساعد BioSchool ID. كيف يمكنني مساعدتك بخصوص أبنائك؟"
 msgstr ""
-"Bonjour ! Je suis l'assistant BioIDSchool. Comment puis-je vous aider au "
+"Bonjour ! Je suis l'assistant BioSchool ID. Comment puis-je vous aider au "
 "sujet de vos enfants ?"
 
 #: templates/_assistant.html:15
@@ -2055,8 +2055,8 @@ msgid "الدخول من الموقع:"
 msgstr "Connexion sur le site :"
 
 #: templates/identifiants_fiches.html:69
-msgid "أو من تطبيق الهاتف BioIDSchool بنفس الحساب."
-msgstr "Ou avec l'application mobile BioIDSchool, avec le même compte."
+msgid "أو من تطبيق الهاتف BioSchool ID بنفس الحساب."
+msgstr "Ou avec l'application mobile BioSchool ID, avec le même compte."
 
 #: templates/identifiants_fiches.html:70
 msgid ""
@@ -3230,12 +3230,12 @@ msgid "%s: يُفتح الباب."
 msgstr "%s : la porte s'ouvre."
 
 #: ecole/views_sauvegarde.py
-msgid "الملف فارغ أو ليس نسخة احتياطية من BioIDSchool."
-msgstr "Le fichier est vide ou n’est pas une sauvegarde BioIDSchool."
+msgid "الملف فارغ أو ليس نسخة احتياطية من BioSchool."
+msgstr "Le fichier est vide ou n’est pas une sauvegarde BioSchool."
 
 #: ecole/views_sauvegarde.py
-msgid "الملف ليس نسخة احتياطية من BioIDSchool."
-msgstr "Ce fichier n’est pas une sauvegarde BioIDSchool."
+msgid "الملف ليس نسخة احتياطية من BioSchool."
+msgstr "Ce fichier n’est pas une sauvegarde BioSchool."
 
 #: ecole/views_sauvegarde.py
 #, python-format
