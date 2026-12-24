@@ -43,6 +43,7 @@
         <a href="{% url 'absences_profs' %}" {% if "/absences-profs/" in request.path %}class="actif"{% endif %}><i class="bi bi-person-x"></i>{% translate "غياب الأساتذة" %}{% if nb_absences_profs %}<span class="side-badge">{{ nb_absences_profs }}</span>{% endif %}</a>
         <a href="{% url 'presence_profs' %}" {% if "/presence-profs/" in request.path %}class="actif"{% endif %}><i class="bi bi-person-check"></i>{% translate "حضور الأساتذة" %}</a>
         <a href="{% url 'vacances' %}" {% if "/vacances/" in request.path %}class="actif"{% endif %}><i class="bi bi-umbrella"></i>{% translate "العطل" %}</a>
+        <a href="{% url 'competition' %}" {% if "/competition/" in request.path %}class="actif"{% endif %}><i class="bi bi-trophy"></i>{% translate "المسابقة (العرض)" %}</a>
         {% if user.is_superuser %}<a href="{% url 'sauvegarde' %}" {% if "/sauvegarde/" in request.path %}class="actif"{% endif %}><i class="bi bi-database-down"></i>{% translate "النسخة الاحتياطية" %}</a>{% endif %}
         {% elif est_parent %}
         <div class="side-label">{% translate "فضائي" %}</div>

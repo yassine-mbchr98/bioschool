@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% translate "المسابقة (العرض)" %}{% endblock %}
+{% block entete %}{% translate "المسابقة (العرض)" %}{% endblock %}
+{% block contenu %}
+<div class="page-tete">
+  <div><h1>{% translate "يوم المسابقة: وضع العرض" %}</h1>
+    <p>{% translate "اختر لكل تلميذ حالته أمام لجنة التحكيم، دون انتظار وقت الحصة. قرار الإدارة، والمبرر، وإشعارات ولي الأمر تبقى كما هي في الحقيقة." %}</p></div>
+</div>
+
+{% if d.actif %}
+<div class="alert alert-success"><i class="bi bi-play-circle"></i> {% translate "وضع العرض مفعّل الآن." %}
+  {% if d.prof %}{% blocktranslate with p=d.prof %}التلاميذ ينتظرون دخول {{ p }} (البصمة أو الرمز أو الوجه).{% endblocktranslate %}{% endif %}</div>
+{% else %}
+<div class="alert alert-secondary"><i class="bi bi-pause-circle"></i> {% translate "وضع العرض غير مفعّل: الباب يعمل بالقواعد العادية." %}</div>
+{% endif %}
+{% if sans_empreinte %}
+<div class="alert alert-warning small"><i class="bi bi-exclamation-triangle"></i>
+  {% translate "هؤلاء التلاميذ ليس لهم رقم بصمة في الموقع، فلن يعرفهم الباب:" %}
+  {% for e in sans_empreinte %}{{ e }}{% if not forloop.last %}، {% endif %}{% endfor %}
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-xl-7">
+    <div class="carte">
+      <h2 class="h5">{% translate "1. حالة كل تلميذ" %}</h2>
+      <form method="post" action="{% url 'competition_scenarios' %}">{% csrf_token %}
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" role="switch" id="actif" name="actif" value="oui" {% if d.actif %}checked{% endif %}>
+          <label class="form-check-label fw-semibold" for="actif">{% translate "تفعيل وضع العرض" %}</label>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-8">
+            <label class="form-label" for="prof">{% translate "الأستاذ(ة) الذي يفتح الدخول للتلاميذ" %}</label>
+            <select class="form-select" id="prof" name="prof">
+              <option value="">{% translate "بدون (التلاميذ لا ينتظرون أحداً)" %}</option>
+              {% for p in profs %}<option value="{{ p.pk }}" {% if d.prof_id == p.pk %}selected{% endif %}>{{ p }}{% if p.empreinte_id %} — {% translate "البصمة" %} {{ p.empreinte_id }}{% endif %}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="minutes_retard">{% translate "دقائق التأخر" %}</label>
+            <input class="form-control" type="number" min="1" max="120" id="minutes_retard" name="minutes_retard" value="{{ d.minutes_retard }}">
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>{% translate "التلميذ" %}</th><th>{% translate "القسم" %}</th><th>{% translate "البصمة" %}</th><th>{% translate "الحالة في العرض" %}</th></tr></thead>
+            <tbody>
+            {% for l in lignes %}
+              <tr>
+                <td>{{ l.eleve }}
+                  {% if l.encore_bloque is True %}<span class="badge bg-danger-subtle text-danger-emphasis">{% translate "ممنوع الآن" %}</span>
+                  {% elif l.encore_bloque is False %}<span class="badge bg-success-subtle text-success-emphasis">{% translate "رُفع المنع" %}</span>{% endif %}</td>
+                <td>{{ l.eleve.classe.nom }}</td>
+                <td>{% if l.eleve.empreinte_id %}{{ l.eleve.empreinte_id }}{% else %}<span class="text-danger">—</span>{% endif %}</td>
+                <td>
+                  <select class="form-select form-select-sm" name="sc_{{ l.eleve.pk }}" aria-label="{% translate 'الحالة في العرض' %}">
+                    <option value="">{% translate "بدون (القواعد العادية)" %}</option>
+                    {% for v, nom in choix %}<option value="{{ v }}" {% if l.scenario == v %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+                  </select>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">{% translate "لا يوجد تلاميذ بعد." %}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn-or"><i class="bi bi-check2-circle"></i> {% translate "حفظ" %}</button>
+      </form>
+      <hr>
+      <h3 class="h6">{% translate "ما يحدث أمام الباب" %}</h3>
+      <ul class="small mb-0">
+        <li>{% translate "قبل أن يدخل الأستاذ(ة) المختار(ة): «انتظر وصول الأستاذ» لكل التلاميذ." %}</li>
+        <li><b>{% translate "حاضر في الوقت" %}</b>: {% translate "الضوء الأخضر، ويصل لولي الأمر إشعار الدخول." %}</li>
+        <li><b>{% translate "متأخر" %}</b>: {% translate "الضوء الأصفر، والإدارة تقبل أو ترفض من التطبيق. ثم يصل لولي الأمر إشعار التأخر." %}</li>
+        <li><b>{% translate "ممنوع بسبب الغياب" %}</b>: {% translate "الضوء الأحمر، والإدارة تقرر. ولولي الأمر أن يرسل مبرراً: إذا قبلته الإدارة رُفع المنع ودخل التلميذ." %}</li>
+        <li><b>{% translate "غائب" %}</b>: {% translate "يصل لولي الأمر إشعار غياب اليوم." %}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="carte mb-3">
+      <h2 class="h5">{% translate "2. حسابات لجنة التحكيم" %}</h2>
+      <p class="text-muted small">{% translate "حساب ولي أمر مرتبط بكل تلاميذ العرض، وحساب للإدارة. يدخل بهما أعضاء اللجنة في التطبيق. اترك كلمة السر فارغة للإبقاء على القديمة." %}</p>
+      <form method="post" action="{% url 'competition_comptes' %}" autocomplete="off">{% csrf_token %}
+        <div class="row g-2 mb-2">
+          <div class="col-6"><label class="form-label small" for="parent_username">{% translate "ولي الأمر: اسم المستخدم" %}</label>
+            <input class="form-control" id="parent_username" name="parent_username" value="{% if jury_parent %}{{ jury_parent.user.username }}{% else %}jury{% endif %}"></div>
+          <div class="col-6"><label class="form-label small" for="parent_password">{% translate "كلمة السر" %}</label>
+            <input class="form-control" type="password" id="parent_password" name="parent_password" autocomplete="new-password"></div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6"><label class="form-label small" for="admin_username">{% translate "الإدارة: اسم المستخدم" %}</label>
+            <input class="form-control" id="admin_username" name="admin_username" value="{% if jury_admin %}{{ jury_admin.username }}{% else %}jury_admin{% endif %}"></div>
+          <div class="col-6"><label class="form-label small" for="admin_password">{% translate "كلمة السر" %}</label>
+            <input class="form-control" type="password" id="admin_password" name="admin_password" autocomplete="new-password"></div>
+        </div>
+        <button class="btn btn-or"><i class="bi bi-person-check"></i> {% translate "حفظ الحسابين" %}</button>
+      </form>
+      <p class="small mt-2 mb-0">
+        {% if jury_parent %}<i class="bi bi-check-circle text-success"></i> {% blocktranslate with n=jury_parent.user.username c=nb_scenarios %}ولي الأمر «{{ n }}» مرتبط بكل تلاميذ العرض ({{ c }}).{% endblocktranslate %}<br>{% endif %}
+        {% if jury_admin %}<i class="bi bi-check-circle text-success"></i> {% blocktranslate with n=jury_admin.username %}حساب الإدارة «{{ n }}» جاهز.{% endblocktranslate %}{% endif %}
+      </p>
+    </div>
+
+    <div class="carte mb-3">
+      <h2 class="h5">{% translate "3. بصمة الإدارة" %}</h2>
+      <p class="text-muted small">{% translate "الباب يُفتح دائماً لحساب الإدارة الذي له رقم بصمة، ويُسجَّل ذلك في سجل فتح الباب. اختر رقماً لا يستعمله تلميذ ولا أستاذ، مثلاً 100." %}</p>
+      <form method="post" action="{% url 'competition_empreintes' %}">{% csrf_token %}
+        <table class="table table-sm align-middle">
+          <tbody>
+          {% for a in admins %}
+            <tr><td>{{ a.user.get_full_name|default:a.user.username }} <span class="text-muted small">({{ a.user.username }})</span></td>
+              <td style="width:40%"><input class="form-control form-control-sm" type="number" min="1" max="1000" name="emp_{{ a.user.pk }}" value="{{ a.numero }}" placeholder="—" aria-label="{% translate 'رقم البصمة' %}"></td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <button class="btn btn-or"><i class="bi bi-fingerprint"></i> {% translate "حفظ البصمات" %}</button>
+      </form>
+      <p class="small text-muted mt-2 mb-0">{% translate "ثم في الباب: افتح Serial Monitor، واكتب الرقم نفسه (مثلاً 100) ثم Entrée، وضع الإصبع مرتين." %}</p>
+    </div>
+
+    <div class="carte">
+      <h2 class="h5">{% translate "4. إعادة العرض من البداية" %}</h2>
+      <p class="text-muted small">{% translate "بعد التجربة وقبل وصول اللجنة: يحذف دخول اليوم وطلبات الباب والإشعارات والمبررات لتلاميذ العرض، ويعيد الممنوعين ممنوعين." %}</p>
+      <form method="post" action="{% url 'competition_reinitialiser' %}">{% csrf_token %}
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="prof_aussi" name="prof_aussi" value="oui" checked>
+          <label class="form-check-label small" for="prof_aussi">{% translate "وحذف دخول الأستاذ(ة) المختار(ة) اليوم أيضاً (التلاميذ ينتظرونه من جديد)" %}</label>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="confirmer_reset" name="confirmer" value="oui" required>
+          <label class="form-check-label small" for="confirmer_reset">{% translate "أفهم أن معطيات اليوم لتلاميذ العرض ستُحذف." %}</label>
+        </div>
+        <button class="btn btn-outline-danger"><i class="bi bi-arrow-counterclockwise"></i> {% translate "إعادة العرض" %}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

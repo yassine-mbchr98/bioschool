@@ -301,7 +301,7 @@ class Identifiant(models.Model):
 
 # v7: فتح الباب عن بعد (الأستاذ ولا الإدارة، من الموقع ولا التطبيق). الجهاز (ESP32) كيسول كل 2 ثواني وكياخد الأمر.
 class OuverturePorte(models.Model):
-    SOURCES = [("site", _("الموقع")), ("app", _("التطبيق"))]
+    SOURCES = [("site", _("الموقع")), ("app", _("التطبيق")), ("empreinte", _("البصمة"))]   # v10: بصمة الإدارة
     par = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name="ouvertures_porte")
     source = models.CharField(max_length=10, choices=SOURCES, default="site")
     cree_le = models.DateTimeField(auto_now_add=True)
@@ -312,3 +312,37 @@ class OuverturePorte(models.Model):
 
     def __str__(self):
         return f"{self.par} {self.cree_le:%d/%m %H:%M}"
+
+
+# v10 (المسابقة): بصمة الإدارة. الباب كيتحل لحساب الإدارة بحال الأستاذ، وكيتسجل فسجل فتح الباب.
+class EmpreinteAdmin(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="empreinte_admin")
+    empreinte_id = models.PositiveIntegerField(_("رقم البصمة (الباب)"), unique=True)
+
+    def __str__(self):
+        return f"{self.user.get_full_name() or self.user.username} ({self.empreinte_id})"
+
+
+# v10 (المسابقة): وضع العرض. كل تلميذ عندو حالة محددة (حاضر، متأخر، ممنوع، غائب) بلا ما نتسناو الوقت ديال استعمال
+# الزمن. القرار ديال الإدارة، المبرر ديال ولي الأمر والإشعارات كيبقاو بالقواعد الحقيقية.
+class ModeDemo(models.Model):
+    actif = models.BooleanField(_("وضع العرض مفعّل"), default=False)
+    prof = models.ForeignKey(Professeur, verbose_name=_("الأستاذ(ة) الذي تفتح بصمته الدخول للتلاميذ"),
+                             null=True, blank=True, on_delete=models.SET_NULL)
+    minutes_retard = models.PositiveIntegerField(_("دقائق التأخر"), default=12)
+    # حساب ولي الأمر ديال اللجنة: مربوط ديما بكل تلاميذ العرض
+    parent = models.ForeignKey(Parent, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    modifie_le = models.DateTimeField(auto_now=True)
+
+
+class ScenarioDemo(models.Model):
+    SCENARIOS = [("present", _("حاضر في الوقت")), ("retard", _("متأخر")),
+                 ("bloque", _("ممنوع بسبب الغياب")), ("absent", _("غائب"))]
+    eleve = models.OneToOneField(Eleve, on_delete=models.CASCADE, related_name="scenario_demo")
+    scenario = models.CharField(max_length=10, choices=SCENARIOS)
+    # «ممنوع»: absences_depuis ديال التلميذ ملي تحددات الحالة. ملي كيتبدل (مبرر مقبول، ولا الإدارة قبلات فالباب)
+    # كيرجع التلميذ عادي، بحال الحقيقة.
+    depuis = models.DateField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.eleve} : {self.get_scenario_display()}"

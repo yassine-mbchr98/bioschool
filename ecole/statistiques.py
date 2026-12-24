@@ -85,6 +85,10 @@ def heures_par_eleve(classe, debut, fin, eleves=None):
 
 def absences_detail(eleve, debut, fin):
     """[(نهار, ساعات الغياب)] ديال تلميذ واحد."""
+    from .demo import absences_detail as detail_demo        # v10: وضع العرض (المسابقة)
+    demo_jours = detail_demo(eleve)
+    if demo_jours is not None:
+        return [(j, h) for j, h in demo_jours if debut <= j <= fin]
     jours = heures_par_eleve(eleve.classe, debut, fin, [eleve])[0][eleve.pk]
     return [(j, en_heures(m)) for j, m in sorted(jours.items())]
 
@@ -145,7 +149,9 @@ def absences_eleve(eleve, aujourdhui=None):
     """ساعات الغياب ديال تلميذ واحد (للباب)."""
     aujourdhui = aujourdhui or date.today()
     debut = max(debut_annee(aujourdhui), eleve.absences_depuis)
-    return en_heures(sum(heures_par_eleve(eleve.classe, debut, aujourdhui, [eleve])[0][eleve.pk].values()))
+    reelles = en_heures(sum(heures_par_eleve(eleve.classe, debut, aujourdhui, [eleve])[0][eleve.pk].values()))
+    from .demo import absences as absences_demo      # v10: وضع العرض (المسابقة)
+    return absences_demo(eleve, reelles)
 
 
 def absences_periode(classe, debut, fin):

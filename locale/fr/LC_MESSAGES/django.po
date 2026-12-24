@@ -3359,3 +3359,297 @@ msgstr "Remplacer toutes les données"
 #: ecole/views_sauvegarde.py
 msgid "هذه الصفحة للمدير الرئيسي (superuser) فقط."
 msgstr "Cette page est réservée à l’administrateur principal (superuser)."
+
+#. v10 competition
+msgid "المسابقة (العرض)"
+msgstr "Concours (démo)"
+
+#. v10 competition
+msgid "يوم المسابقة: وضع العرض"
+msgstr "Jour du concours : mode démonstration"
+
+#. v10 competition
+msgid ""
+"اختر لكل تلميذ حالته أمام لجنة التحكيم، دون انتظار وقت الحصة. قرار الإدارة، "
+"والمبرر، وإشعارات ولي الأمر تبقى كما هي في الحقيقة."
+msgstr ""
+"Choisissez la situation de chaque élève devant le jury, sans attendre "
+"l'heure de la séance. La décision de l'administration, le justificatif et "
+"les notifications aux parents restent réels."
+
+#. v10 competition
+msgid "وضع العرض مفعّل الآن."
+msgstr "Le mode démonstration est activé."
+
+#. v10 competition
+msgid "وضع العرض غير مفعّل: الباب يعمل بالقواعد العادية."
+msgstr ""
+"Mode démonstration désactivé : la porte applique les règles habituelles."
+
+#. v10 competition
+msgid "هؤلاء التلاميذ ليس لهم رقم بصمة في الموقع، فلن يعرفهم الباب:"
+msgstr ""
+"Ces élèves n'ont pas de numéro d'empreinte sur le site, la porte ne les "
+"reconnaîtra pas :"
+
+#. v10 competition
+msgid "1. حالة كل تلميذ"
+msgstr "1. Situation de chaque élève"
+
+#. v10 competition
+msgid "تفعيل وضع العرض"
+msgstr "Activer le mode démonstration"
+
+#. v10 competition
+msgid "الأستاذ(ة) الذي يفتح الدخول للتلاميذ"
+msgstr "Professeur(e) qui ouvre l'entrée aux élèves"
+
+#. v10 competition
+msgid "بدون (التلاميذ لا ينتظرون أحداً)"
+msgstr "Aucun (les élèves n'attendent personne)"
+
+#. v10 competition
+msgid "البصمة"
+msgstr "Empreinte"
+
+#. v10 competition
+msgid "الحالة في العرض"
+msgstr "Situation (démo)"
+
+#. v10 competition
+msgid "ممنوع الآن"
+msgstr "Bloqué"
+
+#. v10 competition
+msgid "رُفع المنع"
+msgstr "Débloqué"
+
+#. v10 competition
+msgid "بدون (القواعد العادية)"
+msgstr "Aucune (règles habituelles)"
+
+#. v10 competition
+msgid "لا يوجد تلاميذ بعد."
+msgstr "Aucun élève pour l'instant."
+
+#. v10 competition
+msgid "ما يحدث أمام الباب"
+msgstr "Ce qui se passe à la porte"
+
+#. v10 competition
+msgid "قبل أن يدخل الأستاذ(ة) المختار(ة): «انتظر وصول الأستاذ» لكل التلاميذ."
+msgstr ""
+"Avant l'entrée du/de la professeur(e) choisi(e) : « Attendez l'arrivée du "
+"professeur » pour tous les élèves."
+
+#. v10 competition
+msgid "حاضر في الوقت"
+msgstr "Présent à l'heure"
+
+#. v10 competition
+msgid "الضوء الأخضر، ويصل لولي الأمر إشعار الدخول."
+msgstr "Voyant vert, et le parent reçoit la notification d'entrée."
+
+#. v10 competition
+msgid ""
+"الضوء الأصفر، والإدارة تقبل أو ترفض من التطبيق. ثم يصل لولي الأمر إشعار "
+"التأخر."
+msgstr ""
+"Voyant jaune : l'administration accepte ou refuse depuis l'application, puis"
+" le parent reçoit la notification de retard."
+
+#. v10 competition
+msgid "ممنوع بسبب الغياب"
+msgstr "Bloqué pour absences"
+
+#. v10 competition
+msgid ""
+"الضوء الأحمر، والإدارة تقرر. ولولي الأمر أن يرسل مبرراً: إذا قبلته الإدارة "
+"رُفع المنع ودخل التلميذ."
+msgstr ""
+"Voyant rouge : l'administration décide. Le parent peut envoyer un "
+"justificatif : s'il est accepté, l'élève est débloqué et peut entrer."
+
+#. v10 competition
+msgid "غائب"
+msgstr "Absent"
+
+#. v10 competition
+msgid "يصل لولي الأمر إشعار غياب اليوم."
+msgstr "Le parent reçoit la notification d'absence du jour."
+
+#. v10 competition
+msgid "2. حسابات لجنة التحكيم"
+msgstr "2. Comptes du jury"
+
+#. v10 competition
+msgid ""
+"حساب ولي أمر مرتبط بكل تلاميذ العرض، وحساب للإدارة. يدخل بهما أعضاء اللجنة "
+"في التطبيق. اترك كلمة السر فارغة للإبقاء على القديمة."
+msgstr ""
+"Un compte parent lié à tous les élèves de la démo, et un compte "
+"administration. Le jury s'en sert dans l'application. Laissez le mot de "
+"passe vide pour garder l'ancien."
+
+#. v10 competition
+msgid "ولي الأمر: اسم المستخدم"
+msgstr "Parent : nom d'utilisateur"
+
+#. v10 competition
+msgid "كلمة السر"
+msgstr "Mot de passe"
+
+#. v10 competition
+msgid "الإدارة: اسم المستخدم"
+msgstr "Administration : nom d'utilisateur"
+
+#. v10 competition
+msgid "حفظ الحسابين"
+msgstr "Enregistrer les deux comptes"
+
+#. v10 competition
+msgid "3. بصمة الإدارة"
+msgstr "3. Empreinte de l'administration"
+
+#. v10 competition
+msgid ""
+"الباب يُفتح دائماً لحساب الإدارة الذي له رقم بصمة، ويُسجَّل ذلك في سجل فتح "
+"الباب. اختر رقماً لا يستعمله تلميذ ولا أستاذ، مثلاً 100."
+msgstr ""
+"La porte s'ouvre toujours pour un compte de l'administration qui a un numéro"
+" d'empreinte, et c'est noté dans l'historique d'ouverture. Choisissez un "
+"numéro qu'aucun élève ni professeur n'utilise, par exemple 100."
+
+#. v10 competition
+msgid "حفظ البصمات"
+msgstr "Enregistrer les empreintes"
+
+#. v10 competition
+msgid ""
+"ثم في الباب: افتح Serial Monitor، واكتب الرقم نفسه (مثلاً 100) ثم Entrée، "
+"وضع الإصبع مرتين."
+msgstr ""
+"Puis à la porte : ouvrez le Serial Monitor, tapez le même numéro (par "
+"exemple 100) puis Entrée, et posez le doigt deux fois."
+
+#. v10 competition
+msgid "4. إعادة العرض من البداية"
+msgstr "4. Recommencer la démo"
+
+#. v10 competition
+msgid ""
+"بعد التجربة وقبل وصول اللجنة: يحذف دخول اليوم وطلبات الباب والإشعارات "
+"والمبررات لتلاميذ العرض، ويعيد الممنوعين ممنوعين."
+msgstr ""
+"Après la répétition et avant l'arrivée du jury : supprime les entrées du "
+"jour, les demandes de la porte, les notifications et les justificatifs des "
+"élèves de la démo, et bloque à nouveau les élèves bloqués."
+
+#. v10 competition
+msgid ""
+"وحذف دخول الأستاذ(ة) المختار(ة) اليوم أيضاً (التلاميذ ينتظرونه من جديد)"
+msgstr ""
+"Supprimer aussi l'entrée du jour du/de la professeur(e) choisi(e) (les "
+"élèves l'attendent à nouveau)"
+
+#. v10 competition
+msgid "أفهم أن معطيات اليوم لتلاميذ العرض ستُحذف."
+msgstr ""
+"Je comprends que les données du jour des élèves de la démo seront "
+"supprimées."
+
+#. v10 competition
+msgid "إعادة العرض"
+msgstr "Recommencer"
+
+#. v10 competition
+#, python-format
+msgid "التلاميذ ينتظرون دخول %(p)s (البصمة أو الرمز أو الوجه)."
+msgstr "Les élèves attendent l'entrée de %(p)s (empreinte, code ou visage)."
+
+#. v10 competition
+#, python-format
+msgid "ولي الأمر «%(n)s» مرتبط بكل تلاميذ العرض (%(c)s)."
+msgstr "Le parent « %(n)s » est lié à tous les élèves de la démo (%(c)s)."
+
+#. v10 competition
+#, python-format
+msgid "حساب الإدارة «%(n)s» جاهز."
+msgstr "Le compte administration « %(n)s » est prêt."
+
+#. v10 competition
+msgid "تم الحفظ. وضع العرض مفعّل: الباب يطبّق الحالات المختارة."
+msgstr ""
+"Enregistré. Mode démonstration activé : la porte applique les situations "
+"choisies."
+
+#. v10 competition
+msgid "تم الحفظ. وضع العرض غير مفعّل: الباب يعمل بالقواعد العادية."
+msgstr ""
+"Enregistré. Mode démonstration désactivé : la porte applique les règles "
+"habituelles."
+
+#. v10 competition
+msgid "حساب ولي الأمر"
+msgstr "Compte parent"
+
+#. v10 competition
+msgid "حساب الإدارة"
+msgstr "Compte administration"
+
+#. v10 competition
+#, python-format
+msgid "%(c)s: اسم المستخدم غير صالح (حروف وأرقام بدون فراغات)."
+msgstr ""
+"%(c)s : nom d'utilisateur invalide (lettres et chiffres, sans espaces)."
+
+#. v10 competition
+#, python-format
+msgid "%(c)s: كلمة السر قصيرة (6 حروف على الأقل)."
+msgstr "%(c)s : mot de passe trop court (6 caractères au moins)."
+
+#. v10 competition
+#, python-format
+msgid "%(c)s: الاسم %(n)s مستعمل لحساب من نوع آخر. اختر اسماً آخر."
+msgstr ""
+"%(c)s : le nom %(n)s est déjà utilisé par un autre type de compte. "
+"Choisissez un autre nom."
+
+#. v10 competition
+#, python-format
+msgid "%(c)s جاهز: %(n)s"
+msgstr "%(c)s prêt : %(n)s"
+
+#. v10 competition
+#, python-format
+msgid "رقم البصمة غير صالح: %(n)s"
+msgstr "Numéro d'empreinte invalide : %(n)s"
+
+#. v10 competition
+#, python-format
+msgid "الرقم %(n)s مستعمل من قبل: %(q)s"
+msgstr "Le numéro %(n)s est déjà utilisé : %(q)s"
+
+#. v10 competition
+msgid "تم حفظ بصمات الإدارة."
+msgstr "Empreintes de l'administration enregistrées."
+
+#. v10 competition
+msgid "ضع علامة على التأكيد أولاً."
+msgstr "Cochez d'abord la confirmation."
+
+#. v10 competition
+msgid ""
+"تمت إعادة العرض من البداية: دخول اليوم وطلبات الباب والإشعارات والمبررات "
+"حُذفت، والممنوعون ممنوعون من جديد."
+msgstr ""
+"La démo recommence : entrées du jour, demandes de la porte, notifications et"
+" justificatifs supprimés ; les élèves bloqués le sont à nouveau."
+
+#. v10 competition
+msgid "وضع العرض مفعّل"
+msgstr "Mode démonstration activé"
+
+#. v10 competition
+msgid "الأستاذ(ة) الذي تفتح بصمته الدخول للتلاميذ"
+msgstr "Professeur(e) dont l'empreinte ouvre l'entrée aux élèves"

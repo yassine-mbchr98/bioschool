@@ -4,6 +4,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.utils import timezone
 
+from . import demo
 from .models import DemandeRetard, Horaire, Notification, Pointage, PointageProf
 from .parents import notifier_porte
 from .presence_profs import arrivee
@@ -40,6 +41,9 @@ def seance_en_cours(classe, maintenant):
 
 def minutes_retard(eleve, maintenant):
     """دقائق التأخر على بداية الحصة. 0 إلا كان فالوقت (الهامش) ولا ما كاينة حصة."""
+    sc = demo.scenario(eleve)
+    if sc is not None:                            # v10: وضع العرض (المسابقة)
+        return demo.minutes_retard(sc)
     seance = seance_en_cours(eleve.classe, maintenant)
     if seance is None:
         return 0
@@ -63,13 +67,21 @@ def entree_eleve(eleve, maintenant=None):
     maintenant = maintenant or timezone.now()
     demandes = DemandeRetard.objects.filter(eleve=eleve, heure_arrivee__date=maintenant.date())
     attente = demandes.filter(statut="en_attente").first()
+    if attente and attente.type == "absences" and not bloque(absences_eleve(eleve, maintenant.date())):
+        # v10: المبرر تقبل من بعد الطلب: الطلب القديم ما بقاش عندو معنى، والتلميذ كيدوز بالقواعد العادية
+        attente.statut, attente.traite_le = "accepte", maintenant
+        attente.save(update_fields=["statut", "traite_le"])
+        attente = None
     if attente:                                   # عاود حط صبعو وهو كيتسنى: نفس الطلب
         return {"action": "attendre" if attente.type == "retard" else "bloque", "demande": attente}
     if demandes.filter(statut="refuse", traite_le__gte=maintenant - timedelta(minutes=10)).exists():
         return {"action": "refuse"}               # الإدارة رفضات دابا: ما نعاودوش نزعجوها
     if Pointage.objects.filter(eleve=eleve, date_heure__gte=maintenant - timedelta(minutes=2)).exists():
         return {"action": "ouvrir", "deja": True}  # دخل قبل شوية: ما نسجلوش مرتين
-    if attendre_prof():                           # v8: حتى يدخل الأستاذ (ولا ما كايناش حصة دابا)
+    if demo.scenario(eleve) is not None:          # v10: وضع العرض: حتى يدخل الأستاذ(ة) ديال العرض
+        if attendre_prof() and not demo.prof_entre(maintenant):
+            return {"action": "prof", "raison": "prof_absent"}
+    elif attendre_prof():                         # v8: حتى يدخل الأستاذ (ولا ما كايناش حصة دابا)
         seance = seance_pour_entree(eleve.classe, maintenant)
         if seance is None:
             return {"action": "prof", "raison": "pas_de_seance"}

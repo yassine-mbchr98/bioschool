@@ -3,9 +3,11 @@ import json
 from django.conf import settings
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from .models import DemandeRetard, Eleve, Professeur
+from . import demo
+from .models import DemandeRetard, Eleve, OuverturePorte, Professeur
 from .porte import nom, prendre_commande
 from .presence_profs import entree_prof
 from .services import entree_eleve
@@ -33,6 +35,13 @@ def pointage_appareil(request):
         entree_prof(prof)
         return JsonResponse({"ok": True, "type": "prof", "action": "ouvrir", "nom": str(prof)},
                             json_dumps_params=ARABE)
+
+    admin = demo.admin_par_empreinte(empreinte_id)
+    if admin:                                  # v10: بصمة الإدارة: الباب كيتحل، وكيتسجل فسجل فتح الباب
+        OuverturePorte.objects.create(par=admin, source="empreinte", executee_le=timezone.now())
+        # type "prof": حتى البرنامج القديم ديال الجهاز كيحل الباب. role كيخلي البرنامج الجديد يكتب «الإدارة».
+        return JsonResponse({"ok": True, "type": "prof", "role": "admin", "action": "ouvrir",
+                             "nom": demo.nom_admin(admin)}, json_dumps_params=ARABE)
 
     eleve = Eleve.objects.select_related("classe").filter(empreinte_id=empreinte_id).first()
     if eleve is None:

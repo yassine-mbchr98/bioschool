@@ -92,6 +92,9 @@ def parcours(eleve, aujourdhui=None):
 
 def synchroniser_eleve(eleve, aujourdhui=None):
     """كيزيد المراحل الجداد ديال التلميذ وكيصيفط إشعار لأولياء الأمور. كيرجع المراحل الجداد."""
+    from .demo import scenario
+    if scenario(eleve) is not None:                  # v10: وضع العرض: ما كاينش مسطرة الغياب لتلاميذ العرض
+        return []
     nouvelles = []
     for etape, jour, total in parcours(eleve, aujourdhui)["etapes"]:
         if MesureAbsence.objects.filter(eleve=eleve, depuis=eleve.absences_depuis, etape=etape).exists():

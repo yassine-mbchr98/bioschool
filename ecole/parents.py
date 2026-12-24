@@ -3,7 +3,7 @@ from datetime import date, timedelta
 
 from django.utils import timezone
 
-from .models import Horaire, Justificatif, Notification, Pointage
+from .models import DemandeRetard, Horaire, Justificatif, Notification, Pointage
 from .statistiques import absences_detail, absences_eleve, bloque
 
 JOURS_NOTIFIES = 30       # ملي كيتصاوب الحساب، ما كنصيفطوش إشعارات على الغياب القديم بزاف
@@ -69,11 +69,27 @@ def decider_justificatif(justificatif, accepte, utilisateur, remarque=""):
         annuler_si_justifie(justificatif)          # الغياب ولى مبرر: المراحل اللي ما تداروش كيتحيدو
         eleve.absences_depuis = timezone.now().date()
         eleve.save(update_fields=["absences_depuis"])
+        ouvrir_si_attend(eleve, utilisateur)
     for parent in eleve.parents.all():
         Notification.objects.update_or_create(parent=parent, eleve=eleve, jour=timezone.now().date(),
                                               type="justif_accepte" if accepte else "justif_refuse",
                                               defaults={"lu": False})
     return justificatif
+
+
+ATTENTE_PORTE = timedelta(minutes=10)
+
+
+def ouvrir_si_attend(eleve, utilisateur):
+    """v10: المبرر تقبل والتلميذ واقف قدام الباب (ممنوع، كيتسنى من أقل من 10 دقائق): الباب كيتحل ليه دابا."""
+    from .services import enregistrer_pointage
+    maintenant = timezone.now()
+    for d in DemandeRetard.objects.filter(eleve=eleve, type="absences", statut="en_attente",
+                                          heure_arrivee__gte=maintenant - ATTENTE_PORTE):
+        d.statut, d.traite_par, d.traite_le = "accepte", utilisateur, maintenant
+        d.save(update_fields=["statut", "traite_par", "traite_le"])
+        enregistrer_pointage(eleve, d.heure_arrivee, d.minutes_retard)
+        notifier_porte(eleve, "retard" if d.minutes_retard else "entree", d.heure_arrivee, d.minutes_retard)
 
 
 def etat_aujourdhui(eleve, aujourdhui):

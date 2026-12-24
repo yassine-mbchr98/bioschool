@@ -13,6 +13,7 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("mot-de-passe/", views_compte.mot_de_passe, name="mot_de_passe"),     # كل حساب كيبدل كلمة المرور ديالو
     path("sauvegarde/", include("ecole.urls_sauvegarde")),                        # v9.2: نسخة احتياطية ونقل المعطيات (المدير)
+    path("competition/", include("ecole.urls_competition")),                      # v10: يوم المسابقة (وضع العرض، بصمة الإدارة)
     path("porte/ouvrir/", views_porte.ouvrir, name="porte_ouvrir"),               # v7: فتح الباب عن بعد
     path("porte/ouvrir/<int:pk>/", views_porte.etat_ouverture, name="porte_etat"),
     path("api/porte/commande/", views_appareil.commande_porte, name="commande_porte"),   # الجهاز كيسول كل 2 ثواني
