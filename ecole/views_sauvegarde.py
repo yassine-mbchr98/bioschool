@@ -64,11 +64,11 @@ def exporter(request):
 def verifier_contenu(donnees):
     """الشكل ديال الملف: لائحة، كل عنصر عندو model كاين فهاد الموقع، وفيه حساب مدير نشيط. كترجع رسالة الخطأ ولا None."""
     if not isinstance(donnees, list) or not donnees:
-        return _("الملف فارغ أو ليس نسخة احتياطية من BioSchool.")
+        return _("الملف فارغ أو ليس نسخة احتياطية من BioIDSchool.")
     inconnus = set()
     for objet in donnees:
         if not isinstance(objet, dict) or not isinstance(objet.get("model"), str) or not isinstance(objet.get("fields"), dict):
-            return _("الملف ليس نسخة احتياطية من BioSchool.")
+            return _("الملف ليس نسخة احتياطية من BioIDSchool.")
         try:
             apps.get_model(objet["model"])
         except (LookupError, ValueError):

@@ -1,4 +1,4 @@
-/* BioSchool ID: الإشعارات ديال الباب، القبول والرفض بلا ما تتعاود الصفحة، والمبيان. */
+/* BioIDSchool: الإشعارات ديال الباب، القبول والرفض بلا ما تتعاود الصفحة، والمبيان. */
 (function () {
   "use strict";
   const T = JSON.parse(document.getElementById("textes-js").textContent);
@@ -103,7 +103,7 @@
     toasts.prepend(t);
     bip();
     if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
-      new Notification("BioSchool ID", { body: `${d.eleve} (${d.classe}): ${texte(d)}`, icon: "/static/img/logo.png" });
+      new Notification("BioIDSchool", { body: `${d.eleve} (${d.classe}): ${texte(d)}`, icon: "/static/img/logo.png" });
     }
   }
 

@@ -63,7 +63,7 @@
 </table></div></div>
 
 <div class="fiches">
-  {% for e in eleves %}<div class="fiche">BioSchool ID · {% if profs %}{% translate "الأساتذة" %}{% else %}{{ classe }}{% endif %}<br><b>{{ e }}</b>
+  {% for e in eleves %}<div class="fiche">BioIDSchool · {% if profs %}{% translate "الأساتذة" %}{% else %}{{ classe }}{% endif %}<br><b>{{ e }}</b>
     <span class="pin">{{ e.code_pin }}</span><small>{% translate "الرمز السري للباب: لا تعطه لأحد." %}</small></div>{% endfor %}
 </div>
 {% endblock %}

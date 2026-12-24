@@ -9,12 +9,12 @@
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
   <link rel="icon" href="{% static 'img/favicon.png' %}">
-  <title>BioSchool ID</title>
+  <title>BioIDSchool</title>
 </head>
 <body class="landing">
   <div class="fond-halos"><div class="halo halo-or"></div><div class="halo halo-bleu"></div></div>
   <header class="landing-haut">
-    <a class="marque" href="/"><img src="{% static 'img/logo.png' %}" alt=""><b>BioSchool <span>ID</span></b></a>
+    <a class="marque" href="/"><img src="{% static 'img/logo.png' %}" alt=""><b>Bio<span>ID</span>School</b></a>
     {% with classe_btn="btn-side btn-sm" %}<form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         {% if LANG == "ar" %}<button class="btn {{ classe_btn }}" name="language" value="fr">Français</button>
@@ -22,7 +22,7 @@
       </form>{% endwith %}
   </header>
   <main class="landing-hero">
-    <img class="landing-logo" src="{% static 'img/logo.png' %}" alt="BioSchool ID">
+    <img class="landing-logo" src="{% static 'img/logo.png' %}" alt="BioIDSchool">
     <h1>{% translate "الحضور" %} <span>{% translate "بالبصمة" %}</span></h1>
     <div class="espaces">
       <a class="espace" href="{% url 'login' %}?espace=admin">

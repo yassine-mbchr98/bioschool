@@ -229,7 +229,7 @@ def aide(langue):
 
 
 # ---------------------------------------------------------------- Claude (اختياري)
-CONSIGNES = """You are the assistant in the parent space of BioSchool ID, a fingerprint attendance system \
+CONSIGNES = """You are the assistant in the parent space of BioIDSchool, a fingerprint attendance system \
 used by a Moroccan middle school (collège). You talk with one parent about their own children.
 
 How the school system works:

@@ -8,7 +8,7 @@
     <button type="button" id="assistant-fermer" aria-label="{% translate 'إغلاق' %}"><i class="bi bi-x-lg"></i></button>
   </div>
   <div class="assistant-fil" id="assistant-fil" aria-live="polite">
-    <div class="msg bot">{% translate "مرحباً! أنا مساعد BioSchool ID. كيف يمكنني مساعدتك بخصوص أبنائك؟" %}</div>
+    <div class="msg bot">{% translate "مرحباً! أنا مساعد BioIDSchool. كيف يمكنني مساعدتك بخصوص أبنائك؟" %}</div>
     {% for m in assistant_historique %}<div class="msg {% if m.role == 'user' %}moi{% else %}bot{% endif %}">{{ m.content }}{% if m.liens %}<div class="msg-liens">{% for l in m.liens %}<a class="btn btn-doux btn-sm" href="{{ l.url }}">{{ l.texte }}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
   </div>
   <div class="assistant-suggestions" id="assistant-suggestions">

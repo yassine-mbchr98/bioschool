@@ -1,4 +1,4 @@
-/* BioSchool ID: المبيانات ديال صفحة الإحصائيات (Chart.js). */
+/* BioIDSchool: المبيانات ديال صفحة الإحصائيات (Chart.js). */
 (function () {
   "use strict";
   if (!window.Chart) return;

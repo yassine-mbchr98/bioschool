@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>{% translate "أوراق الدخول" %} | BioSchool ID</title>
+  <title>{% translate "أوراق الدخول" %} | BioIDSchool</title>
   <style>
     @font-face { font-family: Plex; font-weight: 400; src: url("{% static 'fonts/plex-arabic-400.woff2' %}") format("woff2"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
     @font-face { font-family: Plex; font-weight: 700; src: url("{% static 'fonts/plex-arabic-700.woff2' %}") format("woff2"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
@@ -58,7 +58,7 @@
 <div class="fiches">
   {% for d in fiches %}
   <div class="fiche">
-    <div class="haut"><img src="{% static 'img/logo.png' %}" alt=""><b>BioSchool ID</b>
+    <div class="haut"><img src="{% static 'img/logo.png' %}" alt=""><b>BioIDSchool</b>
       <span class="role{% if d.genre == 'parent' %} parent{% endif %}">{% if d.genre == "prof" %}{% translate "أستاذ(ة)" %}{% else %}{% translate "ولي الأمر" %}{% endif %}</span></div>
     <div class="nom">{{ d.nom }}</div>
     {% if d.enfants %}<div class="enfants">{% translate "الأبناء" %}: {% for e in d.enfants %}{{ e.nom }} ({{ e.classe }}){% if not forloop.last %}، {% endif %}{% endfor %}</div>{% endif %}
@@ -66,7 +66,7 @@
       <tr><th>{% translate "اسم المستخدم" %}</th><td class="code">{{ d.username }}</td></tr>
       <tr><th>{% translate "كلمة المرور" %}</th><td class="code">{{ d.mot_de_passe }}</td></tr>
     </table>
-    <div class="adresse">{% translate "الدخول من الموقع:" %} <span class="lien">{{ adresse }}</span><br>{% translate "أو من تطبيق الهاتف BioSchool ID بنفس الحساب." %}</div>
+    <div class="adresse">{% translate "الدخول من الموقع:" %} <span class="lien">{{ adresse }}</span><br>{% translate "أو من تطبيق الهاتف BioIDSchool بنفس الحساب." %}</div>
     <div class="bas">{% translate "احتفظ بهذه الورقة ولا تعطِ كلمة المرور لأحد. إذا ضاعت، اطلب كلمة مرور جديدة من الإدارة." %}</div>
   </div>
   {% empty %}
